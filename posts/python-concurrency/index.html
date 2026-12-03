@@ -31,9 +31,9 @@
 
   <link href="/assets/images/suhan.png" rel="icon">
   <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="/assets/css/themes.css?v=1eb77a0cb0" rel="stylesheet">
-  <link href="/assets/css/main.css?v=1eb77a0cb0" rel="stylesheet">
-  <link href="/assets/css/markdown.css?v=1eb77a0cb0" rel="stylesheet">
+  <link href="/assets/css/themes.css?v=3b4463b8c8" rel="stylesheet">
+  <link href="/assets/css/main.css?v=3b4463b8c8" rel="stylesheet">
+  <link href="/assets/css/markdown.css?v=3b4463b8c8" rel="stylesheet">
   <link href="/assets/vendor/katex/katex.min.css" rel="stylesheet">
 </head>
 <body>
@@ -621,44 +621,44 @@
 </tbody>
 </table>
 <h2 id="可视化理解异步任务调度流程">可视化理解：异步任务调度流程</h2>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">flowchart</span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#E36209;--shiki-dark:#FFAB70">    A</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"程序开始 asyncio.run"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span><span style="color:#D73A49;--shiki-dark:#F97583"> --></span><span style="color:#E36209;--shiki-dark:#FFAB70"> B</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"创建事件循环"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#E36209;--shiki-dark:#FFAB70">    B </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> C</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"执行主协程 main"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#E36209;--shiki-dark:#FFAB70">    C </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> D</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"创建任务 Task1, Task2, Task3"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">5</span><span style="color:#E36209;--shiki-dark:#FFAB70">    D </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> E</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"任务进入事件循环队列"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">6</span><span style="color:#E36209;--shiki-dark:#FFAB70">    E </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> F</span><span style="color:#D73A49;--shiki-dark:#F97583">{</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"事件循环开始调度"</span><span style="color:#D73A49;--shiki-dark:#F97583">}</span></span>
-<span class="line"><span class="line-number">7</span><span style="color:#E36209;--shiki-dark:#FFAB70">    F </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> G</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"执行 Task1 直到遇到 await"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">8</span><span style="color:#E36209;--shiki-dark:#FFAB70">    G </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> H</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Task1 因 I/O 挂起"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">9</span><span style="color:#E36209;--shiki-dark:#FFAB70">    H </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> I</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"事件循环切换到就绪的 Task2"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">10</span><span style="color:#E36209;--shiki-dark:#FFAB70">    I </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> J</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"执行 Task2 直到遇到 await"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">11</span><span style="color:#E36209;--shiki-dark:#FFAB70">    J </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> K</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Task2 因 I/O 挂起"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">12</span><span style="color:#E36209;--shiki-dark:#FFAB70">    K </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> L</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"事件循环切换到就绪的 Task3"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">13</span><span style="color:#E36209;--shiki-dark:#FFAB70">    L </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> M</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"执行 Task3..."</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">14</span><span style="color:#E36209;--shiki-dark:#FFAB70">    M </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> N</span><span style="color:#D73A49;--shiki-dark:#F97583">{</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"所有任务完成?"</span><span style="color:#D73A49;--shiki-dark:#F97583">}</span></span>
-<span class="line"><span class="line-number">15</span><span style="color:#E36209;--shiki-dark:#FFAB70">    N </span><span style="color:#D73A49;--shiki-dark:#F97583">-->|</span><span style="color:#032F62;--shiki-dark:#9ECBFF">否</span><span style="color:#D73A49;--shiki-dark:#F97583">|</span><span style="color:#E36209;--shiki-dark:#FFAB70"> O</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"I/O 操作完成, e.g., Task1"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">16</span><span style="color:#E36209;--shiki-dark:#FFAB70">    O </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> P</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Task1 状态变为就绪"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">17</span><span style="color:#E36209;--shiki-dark:#FFAB70">    P </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> F</span></span>
-<span class="line"><span class="line-number">18</span><span style="color:#E36209;--shiki-dark:#FFAB70">    N </span><span style="color:#D73A49;--shiki-dark:#F97583">-->|</span><span style="color:#032F62;--shiki-dark:#9ECBFF">是</span><span style="color:#D73A49;--shiki-dark:#F97583">|</span><span style="color:#E36209;--shiki-dark:#FFAB70"> Q</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"收集所有结果"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">19</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Q </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> R</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"结束事件循环, 程序退出"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">20</span></span>
-<span class="line"><span class="line-number">21</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style A fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ffe4e6</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">333</span></span>
-<span class="line"><span class="line-number">22</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style B fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">e0f7fa</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">333</span></span>
-<span class="line"><span class="line-number">23</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style C fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">f3e5f5</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">333</span></span>
-<span class="line"><span class="line-number">24</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style D fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">e0f7fa</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">333</span></span>
-<span class="line"><span class="line-number">25</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style E fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fff9c4</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">333</span></span>
-<span class="line"><span class="line-number">26</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style F fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">f3e5f5</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">333</span></span>
-<span class="line"><span class="line-number">27</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style G fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">e8f5e9</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">333</span></span>
-<span class="line"><span class="line-number">28</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style H fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fce4ec</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">333</span></span>
-<span class="line"><span class="line-number">29</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style I fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">f3e5f5</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">333</span></span>
-<span class="line"><span class="line-number">30</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style J fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fff9c4</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">333</span></span>
-<span class="line"><span class="line-number">31</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style K fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fce4ec</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">333</span></span>
-<span class="line"><span class="line-number">32</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style L fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">f3e5f5</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">333</span></span>
-<span class="line"><span class="line-number">33</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style M fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fce4ec</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">333</span></span>
-<span class="line"><span class="line-number">34</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style N fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">e8f5e9</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">333</span></span>
-<span class="line"><span class="line-number">35</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style O fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fff9c4</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">333</span></span>
-<span class="line"><span class="line-number">36</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style P fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">e8f5e9</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">333</span></span>
-<span class="line"><span class="line-number">37</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style Q fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fce4ec</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">333</span></span>
-<span class="line"><span class="line-number">38</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style R fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">f3e5f5</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">333</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">flowchart
+    A[&quot;程序开始 asyncio.run&quot;] --&gt; B[&quot;创建事件循环&quot;]
+    B --&gt; C[&quot;执行主协程 main&quot;]
+    C --&gt; D[&quot;创建任务 Task1, Task2, Task3&quot;]
+    D --&gt; E[&quot;任务进入事件循环队列&quot;]
+    E --&gt; F{&quot;事件循环开始调度&quot;}
+    F --&gt; G[&quot;执行 Task1 直到遇到 await&quot;]
+    G --&gt; H[&quot;Task1 因 I/O 挂起&quot;]
+    H --&gt; I[&quot;事件循环切换到就绪的 Task2&quot;]
+    I --&gt; J[&quot;执行 Task2 直到遇到 await&quot;]
+    J --&gt; K[&quot;Task2 因 I/O 挂起&quot;]
+    K --&gt; L[&quot;事件循环切换到就绪的 Task3&quot;]
+    L --&gt; M[&quot;执行 Task3...&quot;]
+    M --&gt; N{&quot;所有任务完成?&quot;}
+    N --&gt;|否| O[&quot;I/O 操作完成, e.g., Task1&quot;]
+    O --&gt; P[&quot;Task1 状态变为就绪&quot;]
+    P --&gt; F
+    N --&gt;|是| Q[&quot;收集所有结果&quot;]
+    Q --&gt; R[&quot;结束事件循环, 程序退出&quot;]
+
+    style A fill:#ffe4e6,stroke:#333
+    style B fill:#e0f7fa,stroke:#333
+    style C fill:#f3e5f5,stroke:#333
+    style D fill:#e0f7fa,stroke:#333
+    style E fill:#fff9c4,stroke:#333
+    style F fill:#f3e5f5,stroke:#333
+    style G fill:#e8f5e9,stroke:#333
+    style H fill:#fce4ec,stroke:#333
+    style I fill:#f3e5f5,stroke:#333
+    style J fill:#fff9c4,stroke:#333
+    style K fill:#fce4ec,stroke:#333
+    style L fill:#f3e5f5,stroke:#333
+    style M fill:#fce4ec,stroke:#333
+    style N fill:#e8f5e9,stroke:#333
+    style O fill:#fff9c4,stroke:#333
+    style P fill:#e8f5e9,stroke:#333
+    style Q fill:#fce4ec,stroke:#333
+    style R fill:#f3e5f5,stroke:#333</pre></div>
 <p><strong>图解说明</strong>： 这个流程图展示了事件循环如何像调度员一样工作。它维护一个任务队列，当一个任务执行到 <code>await</code>（例如等待网络响应）时，它会被挂起，事件循环立即从队列中找出下一个可以运行（就绪）的任务来执行。当被挂起任务的 I/O 操作完成后，事件循环会收到通知，将该任务状态改回就绪，并在未来某个时刻继续执行它。通过这种方式，在 I/O 等待期间，CPU 被充分利用来执行其他任务，实现了单线程内的并发。</p>
 <h2 id="异步队列">异步队列</h2>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">async</span><span style="color:#D73A49;--shiki-dark:#F97583"> def</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> producer</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(queue):</span></span>
@@ -754,5 +754,6 @@
 
   <script src="/assets/js/theme.js"></script>
   <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/mermaid.js" defer></script>
 </body>
 </html>

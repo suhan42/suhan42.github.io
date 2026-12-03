@@ -1,6 +1,20 @@
 
 [
   {
+    "title": "RelayKit：Go 模块在四种LLM大模型协议间完成请求、响应与流式转换",
+    "url": "/posts/relaykit/",
+    "date": "2026-12-03",
+    "category": "it",
+    "tags": ["llm"],
+    "summary": "RelayKit 是 new-api 拆出的独立 Go 模块，在 OpenAI Chat Completions、OpenAI Responses、Anthropic Messages 与 Gemini generateContent 之间完成请求、响应和流式转换。"
+  },  {
+    "title": "权限模型：从ACL到RBAC、ABAC、PBAC，到权限设计落地",
+    "url": "/posts/permission-model/",
+    "date": "2026-12-03",
+    "category": "it",
+    "tags": ["security"],
+    "summary": "从 ACL 的维护痛点出发，梳理 RBAC、ABAC、PBAC 的适用边界，并落到权限模型与数据权限的设计取舍。"
+  },  {
     "title": "数据库基础",
     "url": "/posts/database-basics/",
     "date": "2026-11-18",
@@ -326,7 +340,7 @@
     "title": "成本与成本分类",
     "url": "/posts/cost-classification/",
     "date": "2026-11-18",
-    "category": "it",
+    "category": "essay",
     "tags": ["operations-research"],
     "summary": "说明工业产品成本的六项构成，以及固定成本、可变成本、显性成本和隐性成本等分类。"
   },  {

@@ -31,9 +31,9 @@
 
   <link href="/assets/images/suhan.png" rel="icon">
   <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="/assets/css/themes.css?v=1eb77a0cb0" rel="stylesheet">
-  <link href="/assets/css/main.css?v=1eb77a0cb0" rel="stylesheet">
-  <link href="/assets/css/markdown.css?v=1eb77a0cb0" rel="stylesheet">
+  <link href="/assets/css/themes.css?v=3b4463b8c8" rel="stylesheet">
+  <link href="/assets/css/main.css?v=3b4463b8c8" rel="stylesheet">
+  <link href="/assets/css/markdown.css?v=3b4463b8c8" rel="stylesheet">
   <link href="/assets/vendor/katex/katex.min.css" rel="stylesheet">
 </head>
 <body>
@@ -154,32 +154,32 @@
 <h1 id="图graph">图(graph)</h1>
 <p>绘制流程图的第一行是流程图的声明，包含关键字 <code>graph</code> 和流程图方向。</p>
 <p>【拓展】<strong>Flowchart</strong>：适合复杂的流程图，支持更多的节点类型和样式，适合专业场景。</p>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">flowchart</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> TB</span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Orchestrator</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"协调者（Orchestrator）&#x3C;br/>任务分解 · 调度 · 结果综合"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#24292E;--shiki-dark:#E1E4E8">    </span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#D73A49;--shiki-dark:#F97583">    subgraph</span><span style="color:#E36209;--shiki-dark:#FFAB70"> 并行执行</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"并行执行"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">5</span><span style="color:#D73A49;--shiki-dark:#F97583">        direction</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> LR</span></span>
-<span class="line"><span class="line-number">6</span><span style="color:#E36209;--shiki-dark:#FFAB70">        AgentA</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"子 Agent A&#x3C;br/>代码审查"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">7</span><span style="color:#E36209;--shiki-dark:#FFAB70">        AgentB</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"子 Agent B&#x3C;br/>安全检测"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">8</span><span style="color:#E36209;--shiki-dark:#FFAB70">        AgentC</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"子 Agent C&#x3C;br/>性能分析"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">9</span><span style="color:#D73A49;--shiki-dark:#F97583">    end</span></span>
-<span class="line"><span class="line-number">10</span><span style="color:#24292E;--shiki-dark:#E1E4E8">    </span></span>
-<span class="line"><span class="line-number">11</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Result</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"结果汇总&#x3C;br/>综合各子 Agent 输出"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">12</span><span style="color:#24292E;--shiki-dark:#E1E4E8">    </span></span>
-<span class="line"><span class="line-number">13</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Orchestrator </span><span style="color:#D73A49;--shiki-dark:#F97583">-->|</span><span style="color:#032F62;--shiki-dark:#9ECBFF">分发任务</span><span style="color:#D73A49;--shiki-dark:#F97583">|</span><span style="color:#E36209;--shiki-dark:#FFAB70"> AgentA</span></span>
-<span class="line"><span class="line-number">14</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Orchestrator </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> AgentB</span></span>
-<span class="line"><span class="line-number">15</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Orchestrator </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> AgentC</span></span>
-<span class="line"><span class="line-number">16</span><span style="color:#24292E;--shiki-dark:#E1E4E8">    </span></span>
-<span class="line"><span class="line-number">17</span><span style="color:#E36209;--shiki-dark:#FFAB70">    AgentA </span><span style="color:#D73A49;--shiki-dark:#F97583">-.->|</span><span style="color:#032F62;--shiki-dark:#9ECBFF">返回结果</span><span style="color:#D73A49;--shiki-dark:#F97583">|</span><span style="color:#E36209;--shiki-dark:#FFAB70"> Result</span></span>
-<span class="line"><span class="line-number">18</span><span style="color:#E36209;--shiki-dark:#FFAB70">    AgentB </span><span style="color:#D73A49;--shiki-dark:#F97583">-.-></span><span style="color:#E36209;--shiki-dark:#FFAB70"> Result</span></span>
-<span class="line"><span class="line-number">19</span><span style="color:#E36209;--shiki-dark:#FFAB70">    AgentC </span><span style="color:#D73A49;--shiki-dark:#F97583">-.-></span><span style="color:#E36209;--shiki-dark:#FFAB70"> Result</span></span>
-<span class="line"><span class="line-number">20</span><span style="color:#24292E;--shiki-dark:#E1E4E8">    </span></span>
-<span class="line"><span class="line-number">21</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style Orchestrator fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ede9fe</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">7c3aed</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">2px</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">color</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">5b21b6</span></span>
-<span class="line"><span class="line-number">22</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style 并行执行 fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fff7ed</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">f97316</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#E36209;--shiki-dark:#FFAB70">5px</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">color</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">c2410c</span></span>
-<span class="line"><span class="line-number">23</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style AgentA fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ecfdf5</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">10b981</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">2px</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">color</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">064e3b</span></span>
-<span class="line"><span class="line-number">24</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style AgentB fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ecfdf5</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">10b981</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">2px</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">color</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">064e3b</span></span>
-<span class="line"><span class="line-number">25</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style AgentC fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ecfdf5</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">10b981</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">2px</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">color</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">064e3b</span></span>
-<span class="line"><span class="line-number">26</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style Result fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">dbeafe</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">2563eb</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">2px</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">color</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">1e40af</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">flowchart TB
+    Orchestrator[&quot;协调者（Orchestrator）&lt;br/&gt;任务分解 · 调度 · 结果综合&quot;]
+
+    subgraph 并行执行[&quot;并行执行&quot;]
+        direction LR
+        AgentA[&quot;子 Agent A&lt;br/&gt;代码审查&quot;]
+        AgentB[&quot;子 Agent B&lt;br/&gt;安全检测&quot;]
+        AgentC[&quot;子 Agent C&lt;br/&gt;性能分析&quot;]
+    end
+
+    Result[&quot;结果汇总&lt;br/&gt;综合各子 Agent 输出&quot;]
+
+    Orchestrator --&gt;|分发任务| AgentA
+    Orchestrator --&gt; AgentB
+    Orchestrator --&gt; AgentC
+
+    AgentA -.-&gt;|返回结果| Result
+    AgentB -.-&gt; Result
+    AgentC -.-&gt; Result
+
+    style Orchestrator fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#5b21b6
+    style 并行执行 fill:#fff7ed,stroke:#f97316,stroke-width:1.5px,color:#c2410c
+    style AgentA fill:#ecfdf5,stroke:#10b981,stroke-width:2px,color:#064e3b
+    style AgentB fill:#ecfdf5,stroke:#10b981,stroke-width:2px,color:#064e3b
+    style AgentC fill:#ecfdf5,stroke:#10b981,stroke-width:2px,color:#064e3b
+    style Result fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e40af</pre></div>
 <p>流程图方向包含以下标识：</p>
 <ul>
 <li>TB，从上到下</li>
@@ -194,11 +194,11 @@
 <span class="line"><span class="line-number">4</span><span>C-->D  </span></span>
 <span class="line"><span class="line-number">5</span><span>D-->A</span></span></code></pre>
 <p>例如：</p>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">graph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> LR</span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#E36209;--shiki-dark:#FFAB70">A</span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70">B  </span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#E36209;--shiki-dark:#FFAB70">B</span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70">C  </span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#E36209;--shiki-dark:#FFAB70">C</span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70">D  </span></span>
-<span class="line"><span class="line-number">5</span><span style="color:#E36209;--shiki-dark:#FFAB70">D</span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70">A</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">graph LR
+A--&gt;B
+B--&gt;C
+C--&gt;D
+D--&gt;A</pre></div>
 <h3 id="节点形状">节点形状</h3>
 <ul>
 <li>默认节点 A</li>
@@ -216,13 +216,13 @@
 <span class="line"><span class="line-number">6</span><span>D((dname))  </span></span>
 <span class="line"><span class="line-number">7</span><span>E>ename]  </span></span>
 <span class="line"><span class="line-number">8</span><span>F{fname}</span></span></code></pre>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">graph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> TB  </span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#E36209;--shiki-dark:#FFAB70">A  </span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#E36209;--shiki-dark:#FFAB70">B</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">bname</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  </span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#E36209;--shiki-dark:#FFAB70">C</span><span style="color:#D73A49;--shiki-dark:#F97583">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">cname</span><span style="color:#D73A49;--shiki-dark:#F97583">)</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  </span></span>
-<span class="line"><span class="line-number">5</span><span style="color:#E36209;--shiki-dark:#FFAB70">D</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">dname</span><span style="color:#D73A49;--shiki-dark:#F97583">))</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  </span></span>
-<span class="line"><span class="line-number">6</span><span style="color:#E36209;--shiki-dark:#FFAB70">E</span><span style="color:#D73A49;--shiki-dark:#F97583">></span><span style="color:#032F62;--shiki-dark:#9ECBFF">ename</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  </span></span>
-<span class="line"><span class="line-number">7</span><span style="color:#E36209;--shiki-dark:#FFAB70">F</span><span style="color:#D73A49;--shiki-dark:#F97583">{</span><span style="color:#032F62;--shiki-dark:#9ECBFF">fname</span><span style="color:#D73A49;--shiki-dark:#F97583">}</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">graph TB
+A
+B[bname]
+C(cname)
+D((dname))
+E&gt;ename]
+F{fname}</pre></div>
 <h3 id="连线形状">连线形状</h3>
 <p>节点间的连接线有多种形状，可以在连接线中加入标签：</p>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>graph LR</span></span>
@@ -243,25 +243,25 @@
 <span class="line"><span class="line-number">16</span><span>粗线箭头连接A10==>B10</span></span>
 <span class="line"><span class="line-number">17</span><span>标签粗线开放连接A11==text===B11</span></span>
 <span class="line"><span class="line-number">18</span><span>标签粗线箭头连接A12==text==>B12</span></span></code></pre>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">graph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> LR</span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#6A737D;--shiki-dark:#6A737D">%% 我是备注</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#E36209;--shiki-dark:#FFAB70">箭头连接A1</span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70">B1 </span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#E36209;--shiki-dark:#FFAB70">开放连接A2</span><span style="color:#D73A49;--shiki-dark:#F97583">---</span><span style="color:#E36209;--shiki-dark:#FFAB70">B2</span></span>
-<span class="line"><span class="line-number">5</span><span style="color:#E36209;--shiki-dark:#FFAB70">可以增长A2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#E36209;--shiki-dark:#FFAB70">1</span><span style="color:#D73A49;--shiki-dark:#F97583">----</span><span style="color:#E36209;--shiki-dark:#FFAB70">B2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#E36209;--shiki-dark:#FFAB70">1</span></span>
-<span class="line"><span class="line-number">6</span></span>
-<span class="line"><span class="line-number">7</span><span style="color:#E36209;--shiki-dark:#FFAB70">标签连接A3</span><span style="color:#D73A49;--shiki-dark:#F97583">--</span><span style="color:#032F62;--shiki-dark:#9ECBFF">text</span><span style="color:#D73A49;--shiki-dark:#F97583">---</span><span style="color:#E36209;--shiki-dark:#FFAB70">B3</span></span>
-<span class="line"><span class="line-number">8</span><span style="color:#E36209;--shiki-dark:#FFAB70">箭头标签连接A4</span><span style="color:#D73A49;--shiki-dark:#F97583">--</span><span style="color:#032F62;--shiki-dark:#9ECBFF">text</span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70">B4</span></span>
-<span class="line"><span class="line-number">9</span></span>
-<span class="line"><span class="line-number">10</span><span style="color:#E36209;--shiki-dark:#FFAB70">虚线开放连接A5</span><span style="color:#D73A49;--shiki-dark:#F97583">-.-</span><span style="color:#E36209;--shiki-dark:#FFAB70">B5</span></span>
-<span class="line"><span class="line-number">11</span><span style="color:#E36209;--shiki-dark:#FFAB70">虚线箭头连接A6</span><span style="color:#D73A49;--shiki-dark:#F97583">-.-></span><span style="color:#E36209;--shiki-dark:#FFAB70">B6</span></span>
-<span class="line"><span class="line-number">12</span></span>
-<span class="line"><span class="line-number">13</span><span style="color:#E36209;--shiki-dark:#FFAB70">标签虚线连接A7</span><span style="color:#D73A49;--shiki-dark:#F97583">-.</span><span style="color:#032F62;--shiki-dark:#9ECBFF">text</span><span style="color:#D73A49;--shiki-dark:#F97583">.-</span><span style="color:#E36209;--shiki-dark:#FFAB70">B7</span></span>
-<span class="line"><span class="line-number">14</span><span style="color:#E36209;--shiki-dark:#FFAB70">标签虚线箭头连接A8</span><span style="color:#D73A49;--shiki-dark:#F97583">-.</span><span style="color:#032F62;--shiki-dark:#9ECBFF">text</span><span style="color:#D73A49;--shiki-dark:#F97583">.-></span><span style="color:#E36209;--shiki-dark:#FFAB70">B8</span></span>
-<span class="line"><span class="line-number">15</span></span>
-<span class="line"><span class="line-number">16</span><span style="color:#E36209;--shiki-dark:#FFAB70">粗线开放连接A9</span><span style="color:#D73A49;--shiki-dark:#F97583">===</span><span style="color:#E36209;--shiki-dark:#FFAB70">B9</span></span>
-<span class="line"><span class="line-number">17</span><span style="color:#E36209;--shiki-dark:#FFAB70">粗线箭头连接A10</span><span style="color:#D73A49;--shiki-dark:#F97583">==></span><span style="color:#E36209;--shiki-dark:#FFAB70">B10</span></span>
-<span class="line"><span class="line-number">18</span><span style="color:#E36209;--shiki-dark:#FFAB70">标签粗线开放连接A11</span><span style="color:#D73A49;--shiki-dark:#F97583">==</span><span style="color:#032F62;--shiki-dark:#9ECBFF">text</span><span style="color:#D73A49;--shiki-dark:#F97583">===</span><span style="color:#E36209;--shiki-dark:#FFAB70">B11</span></span>
-<span class="line"><span class="line-number">19</span><span style="color:#E36209;--shiki-dark:#FFAB70">标签粗线箭头连接A12</span><span style="color:#D73A49;--shiki-dark:#F97583">==</span><span style="color:#032F62;--shiki-dark:#9ECBFF">text</span><span style="color:#D73A49;--shiki-dark:#F97583">==></span><span style="color:#E36209;--shiki-dark:#FFAB70">B12</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">graph LR
+%% 我是备注
+箭头连接A1--&gt;B1
+开放连接A2---B2
+可以增长A2.1----B2.1
+
+标签连接A3--text---B3
+箭头标签连接A4--text--&gt;B4
+
+虚线开放连接A5-.-B5
+虚线箭头连接A6-.-&gt;B6
+
+标签虚线连接A7-.text.-B7
+标签虚线箭头连接A8-.text.-&gt;B8
+
+粗线开放连接A9===B9
+粗线箭头连接A10==&gt;B10
+标签粗线开放连接A11==text===B11
+标签粗线箭头连接A12==text==&gt;B12</pre></div>
 <h3 id="子图">子图</h3>
 <p>markdown 的语法中，还允许用户添加子图，子图就是以 <code>subgraph</code>关键字标识的graph，并以<code>end</code>结尾，但所有节点名都是全局的，并不隔离，因此子图之间是可以相互连接的。</p>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>graph LR</span></span>
@@ -278,19 +278,19 @@
 <span class="line"><span class="line-number">12</span><span>    end</span></span>
 <span class="line"><span class="line-number">13</span><span>a3*-->a2*</span></span></code></pre>
 <p>a3*--&gt;a2* 放在哪里都可以</p>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">graph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> LR</span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#D73A49;--shiki-dark:#F97583">    subgraph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> g1</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#E36209;--shiki-dark:#FFAB70">    	a1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">*</span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70">b1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">*</span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#D73A49;--shiki-dark:#F97583">    end</span></span>
-<span class="line"><span class="line-number">5</span></span>
-<span class="line"><span class="line-number">6</span><span style="color:#D73A49;--shiki-dark:#F97583">    subgraph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> g2</span></span>
-<span class="line"><span class="line-number">7</span><span style="color:#E36209;--shiki-dark:#FFAB70">    	a2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">*</span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70">b2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">*</span></span>
-<span class="line"><span class="line-number">8</span><span style="color:#D73A49;--shiki-dark:#F97583">    end</span></span>
-<span class="line"><span class="line-number">9</span><span style="color:#24292E;--shiki-dark:#E1E4E8">    </span></span>
-<span class="line"><span class="line-number">10</span><span style="color:#D73A49;--shiki-dark:#F97583">    subgraph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> g3</span></span>
-<span class="line"><span class="line-number">11</span><span style="color:#E36209;--shiki-dark:#FFAB70">    	a3</span><span style="color:#24292E;--shiki-dark:#E1E4E8">*</span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70">b3</span><span style="color:#24292E;--shiki-dark:#E1E4E8">*</span></span>
-<span class="line"><span class="line-number">12</span><span style="color:#D73A49;--shiki-dark:#F97583">    end</span></span>
-<span class="line"><span class="line-number">13</span><span style="color:#E36209;--shiki-dark:#FFAB70">a3</span><span style="color:#24292E;--shiki-dark:#E1E4E8">*</span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70">a2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">*</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">graph LR
+    subgraph g1
+        a1*--&gt;b1*
+    end
+
+    subgraph g2
+        a2*--&gt;b2*
+    end
+
+    subgraph g3
+        a3*--&gt;b3*
+    end
+a3*--&gt;a2*</pre></div>
 <h1 id="二叉树">二叉树</h1>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>%%使用mermaid语言</span></span>
 <span class="line"><span class="line-number">2</span><span>graph TB</span></span>
@@ -318,46 +318,46 @@
 <span class="line"><span class="line-number">24</span><span>linkStyle 2 stroke:#0ff,stroke-width:0px</span></span>
 <span class="line"><span class="line-number">25</span><span>%%将第16条连接线的宽度设为0,就看不见这条线了</span></span>
 <span class="line"><span class="line-number">26</span><span>linkStyle 5 stroke:#0ff,stroke-width:0px;</span></span></code></pre>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">%%使用mermaid语言</span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#D73A49;--shiki-dark:#F97583">graph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> TB</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#6A737D;--shiki-dark:#6A737D">%%(())代表圆</span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#E36209;--shiki-dark:#FFAB70">A</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">A</span><span style="color:#D73A49;--shiki-dark:#F97583">))</span></span>
-<span class="line"><span class="line-number">5</span><span style="color:#E36209;--shiki-dark:#FFAB70">B</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">B</span><span style="color:#D73A49;--shiki-dark:#F97583">))</span></span>
-<span class="line"><span class="line-number">6</span><span style="color:#E36209;--shiki-dark:#FFAB70">C</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">C</span><span style="color:#D73A49;--shiki-dark:#F97583">))</span></span>
-<span class="line"><span class="line-number">7</span><span style="color:#E36209;--shiki-dark:#FFAB70">D</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">D</span><span style="color:#D73A49;--shiki-dark:#F97583">))</span></span>
-<span class="line"><span class="line-number">8</span><span style="color:#E36209;--shiki-dark:#FFAB70">E</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">E</span><span style="color:#D73A49;--shiki-dark:#F97583">))</span></span>
-<span class="line"><span class="line-number">9</span><span style="color:#E36209;--shiki-dark:#FFAB70">A</span><span style="color:#D73A49;--shiki-dark:#F97583">---</span><span style="color:#E36209;--shiki-dark:#FFAB70">B</span></span>
-<span class="line"><span class="line-number">10</span><span style="color:#E36209;--shiki-dark:#FFAB70">A</span><span style="color:#D73A49;--shiki-dark:#F97583">---</span><span style="color:#E36209;--shiki-dark:#FFAB70">C</span></span>
-<span class="line"><span class="line-number">11</span><span style="color:#6A737D;--shiki-dark:#6A737D">%%F中为空字符</span></span>
-<span class="line"><span class="line-number">12</span><span style="color:#E36209;--shiki-dark:#FFAB70">B</span><span style="color:#D73A49;--shiki-dark:#F97583">---</span><span style="color:#E36209;--shiki-dark:#FFAB70">F</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#D73A49;--shiki-dark:#F97583"> ))</span></span>
-<span class="line"><span class="line-number">13</span><span style="color:#6A737D;--shiki-dark:#6A737D">%%设置F属性为填充为白色，边框宽度为0</span></span>
-<span class="line"><span class="line-number">14</span><span style="color:#E36209;--shiki-dark:#FFAB70">style F fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: #</span><span style="color:#E36209;--shiki-dark:#FFAB70">f100</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">0px </span></span>
-<span class="line"><span class="line-number">15</span><span style="color:#E36209;--shiki-dark:#FFAB70">B</span><span style="color:#D73A49;--shiki-dark:#F97583">---</span><span style="color:#E36209;--shiki-dark:#FFAB70">D</span></span>
-<span class="line"><span class="line-number">16</span><span style="color:#E36209;--shiki-dark:#FFAB70">C</span><span style="color:#D73A49;--shiki-dark:#F97583">---</span><span style="color:#E36209;--shiki-dark:#FFAB70">E</span></span>
-<span class="line"><span class="line-number">17</span><span style="color:#6A737D;--shiki-dark:#6A737D">%%G中为空字符</span></span>
-<span class="line"><span class="line-number">18</span><span style="color:#E36209;--shiki-dark:#FFAB70">C</span><span style="color:#D73A49;--shiki-dark:#F97583">---</span><span style="color:#E36209;--shiki-dark:#FFAB70">G</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#D73A49;--shiki-dark:#F97583"> ))</span></span>
-<span class="line"><span class="line-number">19</span></span>
-<span class="line"><span class="line-number">20</span><span style="color:#6A737D;--shiki-dark:#6A737D">%%设置F属性为填充为白色，边框宽度为0</span></span>
-<span class="line"><span class="line-number">21</span><span style="color:#E36209;--shiki-dark:#FFAB70">style G fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: #</span><span style="color:#E36209;--shiki-dark:#FFAB70">f100</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">0px </span></span>
-<span class="line"><span class="line-number">22</span></span>
-<span class="line"><span class="line-number">23</span><span style="color:#6A737D;--shiki-dark:#6A737D">%%将第3条连接线的宽度设为0,就看不见这条线了</span></span>
-<span class="line"><span class="line-number">24</span><span style="color:#E36209;--shiki-dark:#FFAB70">linkStyle 2 stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">0ff</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">0px</span></span>
-<span class="line"><span class="line-number">25</span><span style="color:#6A737D;--shiki-dark:#6A737D">%%将第16条连接线的宽度设为0,就看不见这条线了</span></span>
-<span class="line"><span class="line-number">26</span><span style="color:#E36209;--shiki-dark:#FFAB70">linkStyle 5 stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">0ff</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">0px</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">%%使用mermaid语言
+graph TB
+%%(())代表圆
+A((A))
+B((B))
+C((C))
+D((D))
+E((E))
+A---B
+A---C
+%%F中为空字符
+B---F(( ))
+%%设置F属性为填充为白色，边框宽度为0
+style F fill: #f100,stroke-width:0px
+B---D
+C---E
+%%G中为空字符
+C---G(( ))
+
+%%设置F属性为填充为白色，边框宽度为0
+style G fill: #f100, stroke-width:0px
+
+%%将第3条连接线的宽度设为0,就看不见这条线了
+linkStyle 2 stroke:#0ff,stroke-width:0px
+%%将第16条连接线的宽度设为0,就看不见这条线了
+linkStyle 5 stroke:#0ff,stroke-width:0px;</pre></div>
 <p>eg2</p>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">graph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> TB</span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#E36209;--shiki-dark:#FFAB70">1</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">1</span><span style="color:#D73A49;--shiki-dark:#F97583">))---</span><span style="color:#E36209;--shiki-dark:#FFAB70">21</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">2</span><span style="color:#D73A49;--shiki-dark:#F97583">))---</span><span style="color:#E36209;--shiki-dark:#FFAB70">31</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">3</span><span style="color:#D73A49;--shiki-dark:#F97583">))---</span><span style="color:#E36209;--shiki-dark:#FFAB70">41</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">4</span><span style="color:#D73A49;--shiki-dark:#F97583">))</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#E36209;--shiki-dark:#FFAB70">21</span><span style="color:#D73A49;--shiki-dark:#F97583">---</span><span style="color:#E36209;--shiki-dark:#FFAB70"> n</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#D73A49;--shiki-dark:#F97583"> ))</span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#E36209;--shiki-dark:#FFAB70">31</span><span style="color:#D73A49;--shiki-dark:#F97583">---</span><span style="color:#E36209;--shiki-dark:#FFAB70"> n1</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#D73A49;--shiki-dark:#F97583"> ))</span></span>
-<span class="line"><span class="line-number">5</span><span style="color:#E36209;--shiki-dark:#FFAB70">1</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">1</span><span style="color:#D73A49;--shiki-dark:#F97583">))---</span><span style="color:#E36209;--shiki-dark:#FFAB70">22</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">2</span><span style="color:#D73A49;--shiki-dark:#F97583">))---</span><span style="color:#E36209;--shiki-dark:#FFAB70">n2</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#D73A49;--shiki-dark:#F97583"> ))</span></span>
-<span class="line"><span class="line-number">6</span><span style="color:#E36209;--shiki-dark:#FFAB70">22</span><span style="color:#D73A49;--shiki-dark:#F97583">---</span><span style="color:#E36209;--shiki-dark:#FFAB70">32</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">3</span><span style="color:#D73A49;--shiki-dark:#F97583">))</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">graph TB
+1((1))---21((2))---31((3))---41((4))
+21--- n(( ))
+31--- n1(( ))
+1((1))---22((2))---n2(( ))
+22---32((3))</pre></div>
 <h2 id="我常用的">我常用的</h2>
 <h3 id="结构含义">结构含义</h3>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>graph TB</span></span>
 <span class="line"><span class="line-number">2</span><span>1((36))---2((m))</span></span></code></pre>
 <p>1和2表示结点，括号内的内容是结点的权，或者名字。</p>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">graph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> TB</span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#E36209;--shiki-dark:#FFAB70">1</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">36</span><span style="color:#D73A49;--shiki-dark:#F97583">))---</span><span style="color:#E36209;--shiki-dark:#FFAB70">2</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">m</span><span style="color:#D73A49;--shiki-dark:#F97583">))</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">graph TB
+1((36))---2((m))</pre></div>
 <h3 id="结点含义">结点含义</h3>
 <ul>
 <li>1((1))：根</li>
@@ -385,22 +385,22 @@
 <span class="line"><span class="line-number">15</span><span>style 3n2 fill: #f100,stroke-width:0px</span></span>
 <span class="line"><span class="line-number">16</span><span>%%隐藏路径</span></span>
 <span class="line"><span class="line-number">17</span><span>linkStyle 3,4,6 stroke:#0ff,stroke-width:0px</span></span></code></pre>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">graph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> TB</span></span>
-<span class="line"><span class="line-number">2</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#6A737D;--shiki-dark:#6A737D">%%左子树</span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#E36209;--shiki-dark:#FFAB70">1</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">1</span><span style="color:#D73A49;--shiki-dark:#F97583">))---</span><span style="color:#E36209;--shiki-dark:#FFAB70">21</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">2</span><span style="color:#D73A49;--shiki-dark:#F97583">))---</span><span style="color:#E36209;--shiki-dark:#FFAB70">31</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">3</span><span style="color:#D73A49;--shiki-dark:#F97583">))---</span><span style="color:#E36209;--shiki-dark:#FFAB70">41</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">4</span><span style="color:#D73A49;--shiki-dark:#F97583">))</span></span>
-<span class="line"><span class="line-number">5</span><span style="color:#E36209;--shiki-dark:#FFAB70">21</span><span style="color:#D73A49;--shiki-dark:#F97583">---</span><span style="color:#E36209;--shiki-dark:#FFAB70">3n1</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#D73A49;--shiki-dark:#F97583"> ))</span></span>
-<span class="line"><span class="line-number">6</span><span style="color:#E36209;--shiki-dark:#FFAB70">31</span><span style="color:#D73A49;--shiki-dark:#F97583">---</span><span style="color:#E36209;--shiki-dark:#FFAB70">4n1</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#D73A49;--shiki-dark:#F97583"> ))</span></span>
-<span class="line"><span class="line-number">7</span></span>
-<span class="line"><span class="line-number">8</span><span style="color:#6A737D;--shiki-dark:#6A737D">%%右子树</span></span>
-<span class="line"><span class="line-number">9</span><span style="color:#E36209;--shiki-dark:#FFAB70">1</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">1</span><span style="color:#D73A49;--shiki-dark:#F97583">))---</span><span style="color:#E36209;--shiki-dark:#FFAB70">22</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">2</span><span style="color:#D73A49;--shiki-dark:#F97583">))---</span><span style="color:#E36209;--shiki-dark:#FFAB70">3n2</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#D73A49;--shiki-dark:#F97583"> ))</span></span>
-<span class="line"><span class="line-number">10</span><span style="color:#E36209;--shiki-dark:#FFAB70">22</span><span style="color:#D73A49;--shiki-dark:#F97583">---</span><span style="color:#E36209;--shiki-dark:#FFAB70">32</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">3</span><span style="color:#D73A49;--shiki-dark:#F97583">))</span></span>
-<span class="line"><span class="line-number">11</span></span>
-<span class="line"><span class="line-number">12</span><span style="color:#E36209;--shiki-dark:#FFAB70">style 3n1 fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: #</span><span style="color:#E36209;--shiki-dark:#FFAB70">f100</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">0px</span></span>
-<span class="line"><span class="line-number">13</span><span style="color:#E36209;--shiki-dark:#FFAB70">style 4n1 fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: #</span><span style="color:#E36209;--shiki-dark:#FFAB70">f100</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">0px</span></span>
-<span class="line"><span class="line-number">14</span><span style="color:#E36209;--shiki-dark:#FFAB70">style 3n2 fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: #</span><span style="color:#E36209;--shiki-dark:#FFAB70">f100</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">0px</span></span>
-<span class="line"><span class="line-number">15</span></span>
-<span class="line"><span class="line-number">16</span><span style="color:#E36209;--shiki-dark:#FFAB70">linkStyle 3</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">4</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">6 stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">0ff</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">0px</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">graph TB
+
+%%左子树
+1((1))---21((2))---31((3))---41((4))
+21---3n1(( ))
+31---4n1(( ))
+
+%%右子树
+1((1))---22((2))---3n2(( ))
+22---32((3))
+
+style 3n1 fill: #f100,stroke-width:0px
+style 4n1 fill: #f100,stroke-width:0px
+style 3n2 fill: #f100,stroke-width:0px
+
+linkStyle 3,4,6 stroke:#0ff,stroke-width:0px</pre></div>
 <p>采用二叉树的顺序存储——完全二叉树</p>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>graph TB</span></span>
 <span class="line"><span class="line-number">2</span><span></span></span>
@@ -418,22 +418,22 @@
 <span class="line"><span class="line-number">14</span><span>style 11 fill: #f100,stroke-width:0px</span></span>
 <span class="line"><span class="line-number">15</span><span>%%隐藏路径</span></span>
 <span class="line"><span class="line-number">16</span><span>linkStyle 5,6 stroke:#0ff,stroke-width:0px</span></span></code></pre>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">graph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> TB</span></span>
-<span class="line"><span class="line-number">2</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#6A737D;--shiki-dark:#6A737D">%%左子树</span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#E36209;--shiki-dark:#FFAB70">1</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">1</span><span style="color:#D73A49;--shiki-dark:#F97583">))---</span><span style="color:#E36209;--shiki-dark:#FFAB70">2</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">1</span><span style="color:#D73A49;--shiki-dark:#F97583">))---</span><span style="color:#E36209;--shiki-dark:#FFAB70">4</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">1</span><span style="color:#D73A49;--shiki-dark:#F97583">))---</span><span style="color:#E36209;--shiki-dark:#FFAB70">8</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">4</span><span style="color:#D73A49;--shiki-dark:#F97583">))</span></span>
-<span class="line"><span class="line-number">5</span><span style="color:#E36209;--shiki-dark:#FFAB70">2</span><span style="color:#D73A49;--shiki-dark:#F97583">---</span><span style="color:#E36209;--shiki-dark:#FFAB70">5</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">2</span><span style="color:#D73A49;--shiki-dark:#F97583">))---</span><span style="color:#E36209;--shiki-dark:#FFAB70">10</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">10</span><span style="color:#D73A49;--shiki-dark:#F97583">))</span></span>
-<span class="line"><span class="line-number">6</span><span style="color:#E36209;--shiki-dark:#FFAB70">4</span><span style="color:#D73A49;--shiki-dark:#F97583">---</span><span style="color:#E36209;--shiki-dark:#FFAB70">9</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#D73A49;--shiki-dark:#F97583"> ))</span></span>
-<span class="line"><span class="line-number">7</span><span style="color:#E36209;--shiki-dark:#FFAB70">5</span><span style="color:#D73A49;--shiki-dark:#F97583">---</span><span style="color:#E36209;--shiki-dark:#FFAB70">11</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#D73A49;--shiki-dark:#F97583"> ))</span></span>
-<span class="line"><span class="line-number">8</span></span>
-<span class="line"><span class="line-number">9</span><span style="color:#6A737D;--shiki-dark:#6A737D">%%右子树</span></span>
-<span class="line"><span class="line-number">10</span><span style="color:#E36209;--shiki-dark:#FFAB70">1</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">1</span><span style="color:#D73A49;--shiki-dark:#F97583">))---</span><span style="color:#E36209;--shiki-dark:#FFAB70">3</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">4</span><span style="color:#D73A49;--shiki-dark:#F97583">))</span></span>
-<span class="line"><span class="line-number">11</span></span>
-<span class="line"><span class="line-number">12</span><span style="color:#6A737D;--shiki-dark:#6A737D">%%隐藏结点</span></span>
-<span class="line"><span class="line-number">13</span><span style="color:#E36209;--shiki-dark:#FFAB70">style 9 fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: #</span><span style="color:#E36209;--shiki-dark:#FFAB70">f100</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">0px</span></span>
-<span class="line"><span class="line-number">14</span><span style="color:#E36209;--shiki-dark:#FFAB70">style 11 fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: #</span><span style="color:#E36209;--shiki-dark:#FFAB70">f100</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">0px</span></span>
-<span class="line"><span class="line-number">15</span><span style="color:#6A737D;--shiki-dark:#6A737D">%%隐藏路径</span></span>
-<span class="line"><span class="line-number">16</span><span style="color:#E36209;--shiki-dark:#FFAB70">linkStyle 5</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">6 stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">0ff</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">0px</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">graph TB
+
+%%左子树
+1((1))---2((1))---4((1))---8((4))
+2---5((2))---10((10))
+4---9(( ))
+5---11(( ))
+
+%%右子树
+1((1))---3((4))
+
+%%隐藏结点
+style 9 fill: #f100,stroke-width:0px
+style 11 fill: #f100,stroke-width:0px
+%%隐藏路径
+linkStyle 5,6 stroke:#0ff,stroke-width:0px</pre></div>
 <h1 id="uml类图classdiagram">UML类图(classDiagram)</h1>
 <p>绘制UML类图的关键字是<code>classDiagram</code>。</p>
 <h3 id="类关系连线">类关系连线</h3>
@@ -471,31 +471,31 @@
 <span class="line"><span class="line-number">23</span><span>class K</span></span>
 <span class="line"><span class="line-number">24</span><span>class L</span></span>
 <span class="line"><span class="line-number">25</span><span>K &#x3C;-- L :依赖</span></span></code></pre>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">classDiagram</span></span>
-<span class="line"><span class="line-number">2</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> A</span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> B</span></span>
-<span class="line"><span class="line-number">5</span><span style="color:#6F42C1;--shiki-dark:#B392F0">A</span><span style="color:#D73A49;--shiki-dark:#F97583"> &#x3C;|..</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> B</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF">实现</span></span>
-<span class="line"><span class="line-number">6</span></span>
-<span class="line"><span class="line-number">7</span><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> C</span></span>
-<span class="line"><span class="line-number">8</span><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> D</span></span>
-<span class="line"><span class="line-number">9</span><span style="color:#6F42C1;--shiki-dark:#B392F0">C</span><span style="color:#D73A49;--shiki-dark:#F97583"> &#x3C;|--</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> D</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF">继承</span></span>
-<span class="line"><span class="line-number">10</span></span>
-<span class="line"><span class="line-number">11</span><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> E</span></span>
-<span class="line"><span class="line-number">12</span><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> F</span></span>
-<span class="line"><span class="line-number">13</span><span style="color:#6F42C1;--shiki-dark:#B392F0">E</span><span style="color:#D73A49;--shiki-dark:#F97583"> *--</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> F</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF">组合</span></span>
-<span class="line"><span class="line-number">14</span></span>
-<span class="line"><span class="line-number">15</span><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> G</span></span>
-<span class="line"><span class="line-number">16</span><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> H</span></span>
-<span class="line"><span class="line-number">17</span><span style="color:#6F42C1;--shiki-dark:#B392F0">G</span><span style="color:#D73A49;--shiki-dark:#F97583"> o--</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> H</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF">聚合</span></span>
-<span class="line"><span class="line-number">18</span></span>
-<span class="line"><span class="line-number">19</span><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> I</span></span>
-<span class="line"><span class="line-number">20</span><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> J</span></span>
-<span class="line"><span class="line-number">21</span><span style="color:#6F42C1;--shiki-dark:#B392F0">I</span><span style="color:#D73A49;--shiki-dark:#F97583"> "1..*"</span><span style="color:#D73A49;--shiki-dark:#F97583"> --</span><span style="color:#D73A49;--shiki-dark:#F97583"> "1..*"</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> J</span><span style="color:#D73A49;--shiki-dark:#F97583"> :</span><span style="color:#032F62;--shiki-dark:#9ECBFF">关联</span></span>
-<span class="line"><span class="line-number">22</span></span>
-<span class="line"><span class="line-number">23</span><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> K</span></span>
-<span class="line"><span class="line-number">24</span><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> L</span></span>
-<span class="line"><span class="line-number">25</span><span style="color:#6F42C1;--shiki-dark:#B392F0">K</span><span style="color:#D73A49;--shiki-dark:#F97583"> &#x3C;--</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> L</span><span style="color:#D73A49;--shiki-dark:#F97583"> :</span><span style="color:#032F62;--shiki-dark:#9ECBFF">依赖</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">classDiagram
+
+class A
+class B
+A &lt;|.. B:实现
+
+class C
+class D
+C &lt;|-- D:继承
+
+class E
+class F
+E *-- F:组合
+
+class G
+class H
+G o-- H:聚合
+
+class I
+class J
+I &quot;1..*&quot; -- &quot;1..*&quot; J :关联
+
+class K
+class L
+K &lt;-- L :依赖</pre></div>
 <h3 id="类成员变量和方法">类成员变量和方法</h3>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>classDiagram</span></span>
 <span class="line"><span class="line-number">2</span><span>class Student {</span></span>
@@ -505,24 +505,24 @@
 <span class="line"><span class="line-number">6</span><span>    +getAddress() Address</span></span>
 <span class="line"><span class="line-number">7</span><span>    -setAddress() void</span></span>
 <span class="line"><span class="line-number">8</span><span>}</span></span></code></pre>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">classDiagram</span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Student</span><span style="color:#D73A49;--shiki-dark:#F97583"> {</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#D73A49;--shiki-dark:#F97583">    +String</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> name</span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#D73A49;--shiki-dark:#F97583">    +int</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> age</span></span>
-<span class="line"><span class="line-number">5</span><span style="color:#D73A49;--shiki-dark:#F97583">    -</span><span style="color:#D73A49;--shiki-dark:#F97583"> Address</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> address</span></span>
-<span class="line"><span class="line-number">6</span><span style="color:#D73A49;--shiki-dark:#F97583">    +</span><span style="color:#6F42C1;--shiki-dark:#B392F0">getAddress</span><span style="color:#24292E;--shiki-dark:#E1E4E8">() </span><span style="color:#D73A49;--shiki-dark:#F97583">Address</span></span>
-<span class="line"><span class="line-number">7</span><span style="color:#D73A49;--shiki-dark:#F97583">    -</span><span style="color:#6F42C1;--shiki-dark:#B392F0">setAddress</span><span style="color:#24292E;--shiki-dark:#E1E4E8">() </span><span style="color:#D73A49;--shiki-dark:#F97583">void</span></span>
-<span class="line"><span class="line-number">8</span><span style="color:#D73A49;--shiki-dark:#F97583">}</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">classDiagram
+class Student {
+    +String name
+    +int age
+    - Address address
+    +getAddress() Address
+    -setAddress() void
+}</pre></div>
 <h3 id="泛型">泛型</h3>
 <p>使用<code>~</code>代替java中的&lt;&gt;表示泛型</p>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>classDiagram</span></span>
 <span class="line"><span class="line-number">2</span><span>class A{</span></span>
 <span class="line"><span class="line-number">3</span><span>    +List~String~ list</span></span>
 <span class="line"><span class="line-number">4</span><span>}</span></span></code></pre>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">classDiagram</span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> A</span><span style="color:#D73A49;--shiki-dark:#F97583">{</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#D73A49;--shiki-dark:#F97583">    +List</span><span style="color:#24292E;--shiki-dark:#E1E4E8">~</span><span style="color:#D73A49;--shiki-dark:#F97583">String</span><span style="color:#24292E;--shiki-dark:#E1E4E8">~ </span><span style="color:#6F42C1;--shiki-dark:#B392F0">list</span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#D73A49;--shiki-dark:#F97583">}</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">classDiagram
+class A{
+    +List~String~ list
+}</pre></div>
 <h3 id="修饰词">修饰词</h3>
 <table>
 <thead>
@@ -584,20 +584,20 @@
 <span class="line"><span class="line-number">12</span><span>class D {</span></span>
 <span class="line"><span class="line-number">13</span><span>    &#x3C;&#x3C;任何你想要注释的内容>></span></span>
 <span class="line"><span class="line-number">14</span><span>}</span></span></code></pre>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">classDiagram</span></span>
-<span class="line"><span class="line-number">2</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> A</span><span style="color:#D73A49;--shiki-dark:#F97583"> {</span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#24292E;--shiki-dark:#E1E4E8">    &#x3C;&#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">interface</span><span style="color:#24292E;--shiki-dark:#E1E4E8">>></span></span>
-<span class="line"><span class="line-number">5</span><span style="color:#D73A49;--shiki-dark:#F97583">}</span></span>
-<span class="line"><span class="line-number">6</span><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> B</span><span style="color:#D73A49;--shiki-dark:#F97583"> {</span></span>
-<span class="line"><span class="line-number">7</span><span style="color:#24292E;--shiki-dark:#E1E4E8">    &#x3C;&#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">abstract</span><span style="color:#24292E;--shiki-dark:#E1E4E8">>></span></span>
-<span class="line"><span class="line-number">8</span><span style="color:#D73A49;--shiki-dark:#F97583">}</span></span>
-<span class="line"><span class="line-number">9</span><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> C</span><span style="color:#D73A49;--shiki-dark:#F97583"> {</span></span>
-<span class="line"><span class="line-number">10</span><span style="color:#24292E;--shiki-dark:#E1E4E8">    &#x3C;&#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">enum</span><span style="color:#24292E;--shiki-dark:#E1E4E8">>></span></span>
-<span class="line"><span class="line-number">11</span><span style="color:#D73A49;--shiki-dark:#F97583">}</span></span>
-<span class="line"><span class="line-number">12</span><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> D</span><span style="color:#D73A49;--shiki-dark:#F97583"> {</span></span>
-<span class="line"><span class="line-number">13</span><span style="color:#24292E;--shiki-dark:#E1E4E8">    &#x3C;&#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">任何你想要注释的内容</span><span style="color:#24292E;--shiki-dark:#E1E4E8">>></span></span>
-<span class="line"><span class="line-number">14</span><span style="color:#D73A49;--shiki-dark:#F97583">}</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">classDiagram
+
+class A {
+    &lt;&lt;interface&gt;&gt;
+}
+class B {
+    &lt;&lt;abstract&gt;&gt;
+}
+class C {
+    &lt;&lt;enum&gt;&gt;
+}
+class D {
+    &lt;&lt;任何你想要注释的内容&gt;&gt;
+}</pre></div>
 <h3 id="例子">例子</h3>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>classDiagram</span></span>
 <span class="line"><span class="line-number">2</span><span>class Run {</span></span>
@@ -627,33 +627,33 @@
 <span class="line"><span class="line-number">26</span><span>Animal &#x3C;|-- Dog</span></span>
 <span class="line"><span class="line-number">27</span><span>Dog &#x3C;-- Food</span></span>
 <span class="line"><span class="line-number">28</span><span>Dog o--Color</span></span></code></pre>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">classDiagram</span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Run</span><span style="color:#D73A49;--shiki-dark:#F97583"> {</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#24292E;--shiki-dark:#E1E4E8">    &#x3C;&#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">interface</span><span style="color:#24292E;--shiki-dark:#E1E4E8">>></span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#D73A49;--shiki-dark:#F97583">    +</span><span style="color:#6F42C1;--shiki-dark:#B392F0">run</span><span style="color:#24292E;--shiki-dark:#E1E4E8">() </span><span style="color:#D73A49;--shiki-dark:#F97583">void</span></span>
-<span class="line"><span class="line-number">5</span><span style="color:#D73A49;--shiki-dark:#F97583">}</span></span>
-<span class="line"><span class="line-number">6</span><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Animal</span><span style="color:#D73A49;--shiki-dark:#F97583"> {</span></span>
-<span class="line"><span class="line-number">7</span><span style="color:#24292E;--shiki-dark:#E1E4E8">    &#x3C;&#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">abstract</span><span style="color:#24292E;--shiki-dark:#E1E4E8">>></span></span>
-<span class="line"><span class="line-number">8</span><span style="color:#D73A49;--shiki-dark:#F97583">    +</span><span style="color:#6F42C1;--shiki-dark:#B392F0">run</span><span style="color:#24292E;--shiki-dark:#E1E4E8">() </span><span style="color:#D73A49;--shiki-dark:#F97583">void</span></span>
-<span class="line"><span class="line-number">9</span><span style="color:#D73A49;--shiki-dark:#F97583">}</span></span>
-<span class="line"><span class="line-number">10</span><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Dog</span><span style="color:#D73A49;--shiki-dark:#F97583"> {</span></span>
-<span class="line"><span class="line-number">11</span><span style="color:#D73A49;--shiki-dark:#F97583">    -Color</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> color</span></span>
-<span class="line"><span class="line-number">12</span><span style="color:#D73A49;--shiki-dark:#F97583">    +</span><span style="color:#6F42C1;--shiki-dark:#B392F0">eat</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#D73A49;--shiki-dark:#F97583">Food</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">void</span></span>
-<span class="line"><span class="line-number">13</span><span style="color:#D73A49;--shiki-dark:#F97583">    +</span><span style="color:#6F42C1;--shiki-dark:#B392F0">run</span><span style="color:#24292E;--shiki-dark:#E1E4E8">() </span><span style="color:#D73A49;--shiki-dark:#F97583">void</span></span>
-<span class="line"><span class="line-number">14</span><span style="color:#D73A49;--shiki-dark:#F97583">}</span></span>
-<span class="line"><span class="line-number">15</span><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Color</span><span style="color:#D73A49;--shiki-dark:#F97583"> {</span></span>
-<span class="line"><span class="line-number">16</span><span style="color:#24292E;--shiki-dark:#E1E4E8">    &#x3C;&#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">enum</span><span style="color:#24292E;--shiki-dark:#E1E4E8">>></span></span>
-<span class="line"><span class="line-number">17</span><span style="color:#D73A49;--shiki-dark:#F97583">    -int</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> r</span></span>
-<span class="line"><span class="line-number">18</span><span style="color:#D73A49;--shiki-dark:#F97583">    -int</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> g</span></span>
-<span class="line"><span class="line-number">19</span><span style="color:#D73A49;--shiki-dark:#F97583">    -int</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> b</span></span>
-<span class="line"><span class="line-number">20</span><span style="color:#D73A49;--shiki-dark:#F97583">}</span></span>
-<span class="line"><span class="line-number">21</span><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Food</span><span style="color:#D73A49;--shiki-dark:#F97583"> {</span></span>
-<span class="line"><span class="line-number">22</span><span style="color:#D73A49;--shiki-dark:#F97583">    +String</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> name</span></span>
-<span class="line"><span class="line-number">23</span><span style="color:#D73A49;--shiki-dark:#F97583">}</span></span>
-<span class="line"><span class="line-number">24</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Run</span><span style="color:#D73A49;--shiki-dark:#F97583"> &#x3C;|..</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Animal</span></span>
-<span class="line"><span class="line-number">25</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Animal</span><span style="color:#D73A49;--shiki-dark:#F97583"> &#x3C;|--</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Dog</span></span>
-<span class="line"><span class="line-number">26</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Dog</span><span style="color:#D73A49;--shiki-dark:#F97583"> &#x3C;--</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Food</span></span>
-<span class="line"><span class="line-number">27</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Dog</span><span style="color:#D73A49;--shiki-dark:#F97583"> o--</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Color</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">classDiagram
+class Run {
+    &lt;&lt;interface&gt;&gt;
+    +run() void
+}
+class Animal {
+    &lt;&lt;abstract&gt;&gt;
+    +run() void
+}
+class Dog {
+    -Color color
+    +eat(Food) void
+    +run() void
+}
+class Color {
+    &lt;&lt;enum&gt;&gt;
+    -int r
+    -int g
+    -int b
+}
+class Food {
+    +String name
+}
+Run &lt;|.. Animal
+Animal &lt;|-- Dog
+Dog &lt;-- Food
+Dog o--Color</pre></div>
 <h1 id="时序图sequencediagram">时序图(sequenceDiagram)</h1>
 <p>用来描述两个或更多模块之间的交互过程首选就是时序图，markdown 也同样提供了绘制时序图的功能。</p>
 <p>绘制时序图的关键字是<code>sequenceDiagram</code>。</p>
@@ -663,14 +663,14 @@
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>sequenceDiagram  </span></span>
 <span class="line"><span class="line-number">2</span><span>participant B  </span></span>
 <span class="line"><span class="line-number">3</span><span>participant A</span></span></code></pre>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">sequenceDiagram</span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#D73A49;--shiki-dark:#F97583">participant</span><span style="color:#E36209;--shiki-dark:#FFAB70"> B</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#D73A49;--shiki-dark:#F97583">participant</span><span style="color:#E36209;--shiki-dark:#FFAB70"> A</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">sequenceDiagram
+participant B
+participant A</pre></div>
 <p>语法:<code>【对象1】【连线】【对象2】:【消息内容】</code></p>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>sequenceDiagram</span></span>
 <span class="line"><span class="line-number">2</span><span>客户端-->>服务器:发起请求</span></span></code></pre>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">sequenceDiagram</span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#E36209;--shiki-dark:#FFAB70">客户端</span><span style="color:#D73A49;--shiki-dark:#F97583">-->></span><span style="color:#E36209;--shiki-dark:#FFAB70">服务器</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF">发起请求</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">sequenceDiagram
+客户端--&gt;&gt;服务器:发起请求</pre></div>
 <h3 id="连线">连线</h3>
 <p>markdown 时序图支持以下连线方式：</p>
 <ul>
@@ -681,21 +681,21 @@
 <li>带x实线 -x</li>
 <li>带x虚线 --x</li>
 </ul>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">sequenceDiagram</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  </span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#D73A49;--shiki-dark:#F97583">participant</span><span style="color:#E36209;--shiki-dark:#FFAB70"> server  </span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#D73A49;--shiki-dark:#F97583">participant</span><span style="color:#E36209;--shiki-dark:#FFAB70"> CA  </span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#D73A49;--shiki-dark:#F97583">participant</span><span style="color:#E36209;--shiki-dark:#FFAB70"> client  </span></span>
-<span class="line"><span class="line-number">5</span></span>
-<span class="line"><span class="line-number">6</span><span style="color:#E36209;--shiki-dark:#FFAB70">server</span><span style="color:#D73A49;--shiki-dark:#F97583">->></span><span style="color:#E36209;--shiki-dark:#FFAB70">CA</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 这是我的公钥  </span></span>
-<span class="line"><span class="line-number">7</span><span style="color:#E36209;--shiki-dark:#FFAB70">CA</span><span style="color:#D73A49;--shiki-dark:#F97583">-->></span><span style="color:#E36209;--shiki-dark:#FFAB70">server</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 下发证书  </span></span>
-<span class="line"><span class="line-number">8</span><span style="color:#E36209;--shiki-dark:#FFAB70">server</span><span style="color:#D73A49;--shiki-dark:#F97583">-></span><span style="color:#E36209;--shiki-dark:#FFAB70">client</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 建立连接  </span></span>
-<span class="line"><span class="line-number">9</span><span style="color:#E36209;--shiki-dark:#FFAB70">client</span><span style="color:#D73A49;--shiki-dark:#F97583">->></span><span style="color:#E36209;--shiki-dark:#FFAB70">server</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 我要 RSA 算法加密的公钥  </span></span>
-<span class="line"><span class="line-number">10</span><span style="color:#E36209;--shiki-dark:#FFAB70">server</span><span style="color:#D73A49;--shiki-dark:#F97583">-->></span><span style="color:#E36209;--shiki-dark:#FFAB70">client</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 下发证书与公钥  </span></span>
-<span class="line"><span class="line-number">11</span><span style="color:#E36209;--shiki-dark:#FFAB70">client</span><span style="color:#D73A49;--shiki-dark:#F97583">-->></span><span style="color:#E36209;--shiki-dark:#FFAB70">server</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 上报通过公钥加密的随机数  </span></span>
-<span class="line"><span class="line-number">12</span><span style="color:#E36209;--shiki-dark:#FFAB70">server</span><span style="color:#D73A49;--shiki-dark:#F97583">->></span><span style="color:#E36209;--shiki-dark:#FFAB70">server</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 生成对称加密秘钥  </span></span>
-<span class="line"><span class="line-number">13</span><span style="color:#E36209;--shiki-dark:#FFAB70">client</span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70">server</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 加密通信  </span></span>
-<span class="line"><span class="line-number">14</span><span style="color:#E36209;--shiki-dark:#FFAB70">client</span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70">server</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 加密通信  </span></span>
-<span class="line"><span class="line-number">15</span><span style="color:#E36209;--shiki-dark:#FFAB70">client</span><span style="color:#D73A49;--shiki-dark:#F97583">-x</span><span style="color:#E36209;--shiki-dark:#FFAB70">server</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 关闭连接  </span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">sequenceDiagram
+participant server
+participant CA
+participant client
+
+server-&gt;&gt;CA: 这是我的公钥
+CA--&gt;&gt;server: 下发证书
+server-&gt;client: 建立连接
+client-&gt;&gt;server: 我要 RSA 算法加密的公钥
+server--&gt;&gt;client: 下发证书与公钥
+client--&gt;&gt;server: 上报通过公钥加密的随机数
+server-&gt;&gt;server: 生成对称加密秘钥
+client--&gt;server: 加密通信
+client--&gt;server: 加密通信
+client-xserver: 关闭连接</pre></div>
 <h3 id="高级特性">高级特性</h3>
 <p>在实际的使用场景中，往往并不是这样简单地相互通信，而是需要分支、循环等特殊处理，markdown也同样可以支持。</p>
 <h4 id="循环">循环</h4>
@@ -724,28 +724,28 @@
 <li>给多个模块打标签</li>
 </ul>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>note over [Actor1, Actor2...]:Text</span></span></code></pre>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">sequenceDiagram</span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#D73A49;--shiki-dark:#F97583">participant</span><span style="color:#E36209;--shiki-dark:#FFAB70"> Doctor</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#D73A49;--shiki-dark:#F97583">participant</span><span style="color:#E36209;--shiki-dark:#FFAB70"> Bob</span></span>
-<span class="line"><span class="line-number">4</span></span>
-<span class="line"><span class="line-number">5</span><span style="color:#D73A49;--shiki-dark:#F97583">note</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> right of</span><span style="color:#E36209;--shiki-dark:#FFAB70"> Bob</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> Bob is a patient</span></span>
-<span class="line"><span class="line-number">6</span></span>
-<span class="line"><span class="line-number">7</span><span style="color:#D73A49;--shiki-dark:#F97583">loop</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> Look Bob each hour</span></span>
-<span class="line"><span class="line-number">8</span><span style="color:#E36209;--shiki-dark:#FFAB70">Doctor</span><span style="color:#D73A49;--shiki-dark:#F97583">->></span><span style="color:#E36209;--shiki-dark:#FFAB70">Bob</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> How are you?</span></span>
-<span class="line"><span class="line-number">9</span><span style="color:#D73A49;--shiki-dark:#F97583">alt</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> Bob is sick</span></span>
-<span class="line"><span class="line-number">10</span><span style="color:#E36209;--shiki-dark:#FFAB70">Bob</span><span style="color:#D73A49;--shiki-dark:#F97583">->></span><span style="color:#E36209;--shiki-dark:#FFAB70">Doctor</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> Not so good.</span></span>
-<span class="line"><span class="line-number">11</span><span style="color:#D73A49;--shiki-dark:#F97583">else</span></span>
-<span class="line"><span class="line-number">12</span><span style="color:#E36209;--shiki-dark:#FFAB70">Bob</span><span style="color:#D73A49;--shiki-dark:#F97583">->></span><span style="color:#E36209;--shiki-dark:#FFAB70">Doctor</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> Fine, thank you.</span></span>
-<span class="line"><span class="line-number">13</span><span style="color:#D73A49;--shiki-dark:#F97583">end</span></span>
-<span class="line"><span class="line-number">14</span><span style="color:#D73A49;--shiki-dark:#F97583">loop</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> Ask about patient</span></span>
-<span class="line"><span class="line-number">15</span><span style="color:#E36209;--shiki-dark:#FFAB70">Doctor</span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70">Bob</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> Inquire about the situation</span></span>
-<span class="line"><span class="line-number">16</span><span style="color:#D73A49;--shiki-dark:#F97583">end</span></span>
-<span class="line"><span class="line-number">17</span><span style="color:#D73A49;--shiki-dark:#F97583">opt</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> Extra response</span></span>
-<span class="line"><span class="line-number">18</span><span style="color:#E36209;--shiki-dark:#FFAB70">Bob</span><span style="color:#D73A49;--shiki-dark:#F97583">->></span><span style="color:#E36209;--shiki-dark:#FFAB70">Doctor</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF">Thanks for asking</span></span>
-<span class="line"><span class="line-number">19</span><span style="color:#D73A49;--shiki-dark:#F97583">end</span></span>
-<span class="line"><span class="line-number">20</span><span style="color:#D73A49;--shiki-dark:#F97583">end</span></span>
-<span class="line"><span class="line-number">21</span></span>
-<span class="line"><span class="line-number">22</span><span style="color:#D73A49;--shiki-dark:#F97583">note</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> right of</span><span style="color:#E36209;--shiki-dark:#FFAB70"> Doctor</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> hourly ask finished</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">sequenceDiagram
+participant Doctor
+participant Bob
+
+note right of Bob: Bob is a patient
+
+loop Look Bob each hour
+Doctor-&gt;&gt;Bob: How are you?
+alt Bob is sick
+Bob-&gt;&gt;Doctor: Not so good.
+else
+Bob-&gt;&gt;Doctor: Fine, thank you.
+end
+loop Ask about patient
+Doctor--&gt;Bob: Inquire about the situation
+end
+opt Extra response
+Bob-&gt;&gt;Doctor:Thanks for asking
+end
+end
+
+note right of Doctor: hourly ask finished</pre></div>
 <h1 id="甘特图gantt">甘特图(gantt)</h1>
 <p>在项目管理中，甘特图是一个非常得力的好帮手，通过甘特图，我们可以对整个项目的进展情况一目了然。</p>
 <p>用 markdown 绘制甘特图十分简单快捷。</p>
@@ -785,40 +785,40 @@
 <span class="line"><span class="line-number">24</span><span>    Describe gantt syntax               :after doc1, 3d</span></span>
 <span class="line"><span class="line-number">25</span><span>    Add gantt diagram to demo page      : 20h</span></span>
 <span class="line"><span class="line-number">26</span><span>    Add another diagram to demo page    : 48h</span></span></code></pre>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">gantt</span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#D73A49;--shiki-dark:#F97583">    dateFormat</span><span style="color:#6F42C1;--shiki-dark:#B392F0">  YYYY-MM-DD</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#D73A49;--shiki-dark:#F97583">    title</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> Adding GANTT diagram functionality to mermaid</span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#D73A49;--shiki-dark:#F97583">    section</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> A section</span></span>
-<span class="line"><span class="line-number">5</span><span style="color:#032F62;--shiki-dark:#9ECBFF">    Completed task             </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0">done</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,    des1, 2014-01-06,2014-01-08</span></span>
-<span class="line"><span class="line-number">6</span><span style="color:#032F62;--shiki-dark:#9ECBFF">    Active task                </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0">active</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,  des2, 2014-01-09, 3d</span></span>
-<span class="line"><span class="line-number">7</span><span style="color:#032F62;--shiki-dark:#9ECBFF">    Future task                </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#24292E;--shiki-dark:#E1E4E8">         des3, </span><span style="color:#6F42C1;--shiki-dark:#B392F0">after</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> des2, 5d</span></span>
-<span class="line"><span class="line-number">8</span><span style="color:#032F62;--shiki-dark:#9ECBFF">    Future task2               </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#24292E;--shiki-dark:#E1E4E8">         des4, </span><span style="color:#6F42C1;--shiki-dark:#B392F0">after</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> des3, 5d</span></span>
-<span class="line"><span class="line-number">9</span></span>
-<span class="line"><span class="line-number">10</span><span style="color:#D73A49;--shiki-dark:#F97583">    section</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> Critical tasks</span></span>
-<span class="line"><span class="line-number">11</span><span style="color:#032F62;--shiki-dark:#9ECBFF">    Completed task in the critical line </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0">crit</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#6F42C1;--shiki-dark:#B392F0">done</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, 2014-01-06,24h</span></span>
-<span class="line"><span class="line-number">12</span><span style="color:#032F62;--shiki-dark:#9ECBFF">    Implement parser and jison          </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0">crit</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#6F42C1;--shiki-dark:#B392F0">done</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#6F42C1;--shiki-dark:#B392F0">after</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> des1, 2d</span></span>
-<span class="line"><span class="line-number">13</span><span style="color:#032F62;--shiki-dark:#9ECBFF">    Create tests for parser             </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0">crit</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#6F42C1;--shiki-dark:#B392F0">active</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, 3d</span></span>
-<span class="line"><span class="line-number">14</span><span style="color:#032F62;--shiki-dark:#9ECBFF">    Future task in critical line        </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0">crit</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, 5d</span></span>
-<span class="line"><span class="line-number">15</span><span style="color:#032F62;--shiki-dark:#9ECBFF">    Create tests for renderer           </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#24292E;--shiki-dark:#E1E4E8">2d</span></span>
-<span class="line"><span class="line-number">16</span><span style="color:#032F62;--shiki-dark:#9ECBFF">    Add to mermaid                      </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#24292E;--shiki-dark:#E1E4E8">1d</span></span>
-<span class="line"><span class="line-number">17</span></span>
-<span class="line"><span class="line-number">18</span><span style="color:#D73A49;--shiki-dark:#F97583">    section</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> Documentation</span></span>
-<span class="line"><span class="line-number">19</span><span style="color:#032F62;--shiki-dark:#9ECBFF">    Describe gantt syntax               </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0">active</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, a1, </span><span style="color:#6F42C1;--shiki-dark:#B392F0">after</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> des1, 3d</span></span>
-<span class="line"><span class="line-number">20</span><span style="color:#032F62;--shiki-dark:#9ECBFF">    Add gantt diagram to demo page      </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0">after</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> a1  , 20h</span></span>
-<span class="line"><span class="line-number">21</span><span style="color:#032F62;--shiki-dark:#9ECBFF">    Add another diagram to demo page    </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#24292E;--shiki-dark:#E1E4E8">doc1, </span><span style="color:#6F42C1;--shiki-dark:#B392F0">after</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> a1  , 48h</span></span>
-<span class="line"><span class="line-number">22</span></span>
-<span class="line"><span class="line-number">23</span><span style="color:#D73A49;--shiki-dark:#F97583">    section</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> Last section</span></span>
-<span class="line"><span class="line-number">24</span><span style="color:#032F62;--shiki-dark:#9ECBFF">    Describe gantt syntax               </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0">after</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> doc1, 3d</span></span>
-<span class="line"><span class="line-number">25</span><span style="color:#032F62;--shiki-dark:#9ECBFF">    Add gantt diagram to demo page      </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> 20h</span></span>
-<span class="line"><span class="line-number">26</span><span style="color:#032F62;--shiki-dark:#9ECBFF">    Add another diagram to demo page    </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> 48h</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">gantt
+    dateFormat  YYYY-MM-DD
+    title Adding GANTT diagram functionality to mermaid
+    section A section
+    Completed task             :done,    des1, 2014-01-06,2014-01-08
+    Active task                :active,  des2, 2014-01-09, 3d
+    Future task                :         des3, after des2, 5d
+    Future task2               :         des4, after des3, 5d
+
+    section Critical tasks
+    Completed task in the critical line :crit, done, 2014-01-06,24h
+    Implement parser and jison          :crit, done, after des1, 2d
+    Create tests for parser             :crit, active, 3d
+    Future task in critical line        :crit, 5d
+    Create tests for renderer           :2d
+    Add to mermaid                      :1d
+
+    section Documentation
+    Describe gantt syntax               :active, a1, after des1, 3d
+    Add gantt diagram to demo page      :after a1  , 20h
+    Add another diagram to demo page    :doc1, after a1  , 48h
+
+    section Last section
+    Describe gantt syntax               :after doc1, 3d
+    Add gantt diagram to demo page      : 20h
+    Add another diagram to demo page    : 48h</pre></div>
 <h1 id="饼图">饼图</h1>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">pie</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> showData</span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#D73A49;--shiki-dark:#F97583">    title</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> Nocturne 主题色彩分布</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#032F62;--shiki-dark:#9ECBFF">    "Background #211d25" </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> 40</span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#032F62;--shiki-dark:#9ECBFF">    "Text #d4c5e2" </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> 30</span></span>
-<span class="line"><span class="line-number">5</span><span style="color:#032F62;--shiki-dark:#9ECBFF">    "Accent #b080ff" </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> 15</span></span>
-<span class="line"><span class="line-number">6</span><span style="color:#032F62;--shiki-dark:#9ECBFF">    "Secondary #2a2532" </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> 10</span></span>
-<span class="line"><span class="line-number">7</span><span style="color:#032F62;--shiki-dark:#9ECBFF">    "Code #1a1620" </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> 5</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">pie showData
+    title Nocturne 主题色彩分布
+    &quot;Background #211d25&quot; : 40
+    &quot;Text #d4c5e2&quot; : 30
+    &quot;Accent #b080ff&quot; : 15
+    &quot;Secondary #2a2532&quot; : 10
+    &quot;Code #1a1620&quot; : 5</pre></div>
 <h1 id="参考">参考</h1>
 <p><a href="https://www.zhihu.com/question/425169802/answer/2921661716">如何用mermaid画二叉树? - Numb的回答 - 知乎</a></p>
     </div>
@@ -846,5 +846,6 @@
 
   <script src="/assets/js/theme.js"></script>
   <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/mermaid.js" defer></script>
 </body>
 </html>

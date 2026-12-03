@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0d14">
+  <meta name="description" content="suhan 的个人博客，收录技术笔记、随笔和交互作品。">
+  <title>RelayKit：Go 模块在四种LLM大模型协议间完成请求、响应与流式转换 - Suhan</title>
+
+  <script type="application/json" id="theme-config">[{"id":"night","label":"夜航深色","color":"#0b0d14","scheme":"dark","default":true},{"id":"paper","label":"纸墨浅色","color":"#f7f4ee","scheme":"light","default":true},{"id":"nocturne","label":"Nocturne 深色","color":"#211d25","scheme":"dark"},{"id":"nocturne-bright","label":"Nocturne Bright","color":"#fbf8ff","scheme":"light"}]</script>
+  <script>
+    // 在首帧前恢复主题，避免刷新时闪白或闪黑；没有保存值时跟随系统偏好。
+    (() => {
+      let stored = null;
+      try {
+        stored = localStorage.getItem("site-theme");
+      } catch (error) {
+        stored = null;
+      }
+      const themeConfigElement = document.getElementById("theme-config");
+      const themeConfig = themeConfigElement ? JSON.parse(themeConfigElement.textContent) : [];
+      const systemScheme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      const defaultTheme = themeConfig.find(item => item.scheme === systemScheme && item.default)?.id || themeConfig[0]?.id || "night";
+      const theme = themeConfig.some(item => item.id === stored) ? stored : defaultTheme;
+      document.documentElement.dataset.theme = theme;
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      if (themeColor) themeColor.content = themeConfig.find(item => item.id === theme)?.color || "#0b0d14";
+    })();
+  </script>
+
+  <link href="/assets/images/suhan.png" rel="icon">
+  <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/assets/css/themes.css?v=3b4463b8c8" rel="stylesheet">
+  <link href="/assets/css/main.css?v=3b4463b8c8" rel="stylesheet">
+  <link href="/assets/css/markdown.css?v=3b4463b8c8" rel="stylesheet">
+  <link href="/assets/vendor/katex/katex.min.css" rel="stylesheet">
+</head>
+<body>
+  <a class="visually-hidden" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="brand" aria-label="Suhan 首页">
+      <img src="/assets/images/suhan.png" alt="" class="brand-mark" width="28" height="28" aria-hidden="true">
+      <span class="brand-name">Suhan</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      <ul class="nav-links">
+        <li><a href="/" class="nav-link">Home</a></li>
+        <li><a href="/categories/essay/" class="nav-link">Essay</a></li>
+        <li><a href="/categories/it/" class="nav-link is-active" aria-current="page">IT</a></li>
+        <li><a href="/categories/acgn/" class="nav-link">ACGN</a></li>
+        <li><a href="/about/" class="nav-link">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a href="https://github.com/suhan42" class="icon-link" target="_blank" rel="noopener" aria-label="GitHub">
+        <span class="bi bi-github" aria-hidden="true"></span>
+      </a>
+
+      <details class="theme-picker" data-theme-picker>
+        <summary class="theme-toggle" data-theme-toggle aria-label="选择主题" title="选择主题">
+          <span class="icon-sun bi bi-brightness-high" aria-hidden="true"></span>
+          <span class="icon-moon bi bi-moon-stars" aria-hidden="true"></span>
+        </summary>
+        <div class="theme-menu" role="group" aria-label="主题选择">
+          <button type="button" class="theme-option" data-theme-option="night" aria-pressed="false"><span class="theme-swatch" style="--swatch: #0b0d14" aria-hidden="true"></span>夜航深色</button>
+          <button type="button" class="theme-option" data-theme-option="paper" aria-pressed="false"><span class="theme-swatch" style="--swatch: #f7f4ee" aria-hidden="true"></span>纸墨浅色</button>
+          <button type="button" class="theme-option" data-theme-option="nocturne" aria-pressed="false"><span class="theme-swatch" style="--swatch: #211d25" aria-hidden="true"></span>Nocturne 深色</button>
+          <button type="button" class="theme-option" data-theme-option="nocturne-bright" aria-pressed="false"><span class="theme-swatch" style="--swatch: #fbf8ff" aria-hidden="true"></span>Nocturne Bright</button>
+        </div>
+      </details>
+
+      <details class="mobile-nav">
+        <summary class="icon-link" aria-label="打开导航菜单">
+          <span class="bi bi-list" aria-hidden="true"></span>
+        </summary>
+        <nav class="mobile-menu" aria-label="移动导航">
+          <a href="/">Home</a>
+          <a href="/categories/essay/">Essay</a>
+          <a href="/categories/it/" class="is-active" aria-current="page">IT</a>
+          <a href="/categories/acgn/">ACGN</a>
+          <a href="/about/">About</a>
+          <a href="/archive/">Archive</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+  <main id="main" class="layout post-layout-shell" tabindex="-1">
+<div class="post-layout">
+  <details class="post-toc" open>
+    <summary aria-label="收起文章目录">
+      <span>目录</span>
+      <span class="bi bi-chevron-double-left toc-toggle-glyph" aria-hidden="true"></span>
+    </summary>
+    <nav aria-label="文章目录">
+      <ol class="toc-list">
+<li class="toc-item toc-level-1"><a href="#relaykitgo-%E6%A8%A1%E5%9D%97%E5%9C%A8%E5%9B%9B%E7%A7%8Dllm%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%8D%8F%E8%AE%AE%E9%97%B4%E5%AE%8C%E6%88%90%E8%AF%B7%E6%B1%82%E5%93%8D%E5%BA%94%E4%B8%8E%E6%B5%81%E5%BC%8F%E8%BD%AC%E6%8D%A2">RelayKit：Go 模块在四种LLM大模型协议间完成请求、响应与流式转换</a></li>
+<li class="toc-item toc-level-2"><a href="#relaykit-%E7%9A%84%E5%AE%9A%E4%BD%8D%E4%B8%8E%E8%81%8C%E8%B4%A3%E8%BE%B9%E7%95%8C">RelayKit 的定位与职责边界</a></li>
+<li class="toc-item toc-level-2"><a href="#%E8%83%BD%E5%8A%9B">能力</a></li>
+<li class="toc-item toc-level-2"><a href="#%E6%94%AF%E6%8C%81%E7%9F%A9%E9%98%B5">支持矩阵</a></li>
+<li class="toc-item toc-level-2"><a href="#%E5%AE%89%E8%A3%85">安装</a></li>
+<li class="toc-item toc-level-2"><a href="#%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B">快速开始</a></li>
+<li class="toc-item toc-level-3"><a href="#%E6%8A%8A-openai-chat-completions-%E8%AF%B7%E6%B1%82%E8%BD%AC%E6%8D%A2%E4%B8%BA-claude-messages">把 OpenAI Chat Completions 请求转换为 Claude Messages</a></li>
+<li class="toc-item toc-level-4"><a href="#%E8%B7%AF%E7%94%B1%E6%B3%A8%E5%86%8C%E4%B8%8E%E8%BD%AC%E6%8D%A2%E5%99%A8-id">路由注册与转换器 ID</a></li>
+<li class="toc-item toc-level-3"><a href="#%E9%9D%9E%E6%B5%81%E5%BC%8F%E5%93%8D%E5%BA%94">非流式响应</a></li>
+<li class="toc-item toc-level-4"><a href="#%E7%BB%93%E6%9D%9F%E5%8E%9F%E5%9B%A0%E6%98%A0%E5%B0%84">结束原因映射</a></li>
+<li class="toc-item toc-level-3"><a href="#%E6%B5%81%E5%BC%8F%E5%93%8D%E5%BA%94%E7%8A%B6%E6%80%81%E6%9C%BA%E4%B8%8E%E7%BB%88%E6%AD%A2%E4%BA%8B%E4%BB%B6">流式响应：状态机与终止事件</a></li>
+<li class="toc-item toc-level-2"><a href="#%E8%BD%AC%E6%8D%A2%E4%B8%8A%E4%B8%8B%E6%96%87convmetameta-%E4%B8%8E-options">转换上下文：convmeta.Meta 与 Options</a></li>
+<li class="toc-item toc-level-3"><a href="#options-%E7%9A%84%E5%AE%8C%E6%95%B4%E5%AD%97%E6%AE%B5">Options 的完整字段</a></li>
+<li class="toc-item toc-level-3"><a href="#%E5%B7%A5%E5%85%B7%E6%8D%9F%E8%80%97%E7%AD%96%E7%95%A5toollosspolicy">工具损耗策略（ToolLossPolicy）</a></li>
+<li class="toc-item toc-level-3"><a href="#%E6%8E%A8%E7%90%86%E5%90%8E%E7%BC%80%E8%A7%A3%E6%9E%90reasoning">推理后缀解析（reasoning）</a></li>
+<li class="toc-item toc-level-2"><a href="#%E5%A4%9A%E6%A8%A1%E6%80%81%E5%86%85%E5%AE%B9%E4%B8%8E%E5%AA%92%E4%BD%93%E8%A7%A3%E6%9E%90%E5%99%A8">多模态内容与媒体解析器</a></li>
+<li class="toc-item toc-level-2"><a href="#%E8%BD%AC%E6%8D%A2%E7%BB%93%E6%9E%9Crequestresult-%E4%B8%8E-responseresult">转换结果：RequestResult 与 ResponseResult</a></li>
+<li class="toc-item toc-level-2"><a href="#%E5%BC%80%E5%8F%91%E4%B8%8E%E6%B5%8B%E8%AF%95">开发与测试</a></li>
+<li class="toc-item toc-level-2"><a href="#%E7%89%88%E6%9C%AC%E4%B8%8E%E5%85%BC%E5%AE%B9%E6%80%A7">版本与兼容性</a></li>
+<li class="toc-item toc-level-2"><a href="#%E8%AE%B8%E5%8F%AF%E8%AF%81">许可证</a></li>
+</ol>
+    </nav>
+  </details>
+
+  <article class="post-page">
+    <div class="post-meta">
+      <a href="/categories/it/ai/" class="post-category">
+        it / AI      </a>
+      <time datetime="2026-12-03">2026-12-03</time>
+      <span aria-hidden="true">/</span>
+      <a href="/tags/llm/">#llm</a>
+    </div>
+
+    <h1 id="post-title" class="post-title">RelayKit：Go 模块在四种LLM大模型协议间完成请求、响应与流式转换</h1>
+
+    <div class="post-body">
+<h1 id="relaykitgo-模块在四种llm大模型协议间完成请求响应与流式转换">RelayKit：Go 模块在四种LLM大模型协议间完成请求、响应与流式转换</h1>
+<p>RelayKit 是 <a href="https://github.com/QuantumNous/new-api">new-api</a>（AI 模型聚合管理中转分发系统）中独立拆分出的 Go 模块，专门负责大模型文本协议的 DTO 建模与语义转换：它能在 OpenAI Chat Completions、OpenAI Responses、Anthropic Messages（Claude）与 Gemini generateContent 四种协议之间做双向请求、非流式响应和增量流式响应转换。</p>
+<p>读完本文，你将掌握 RelayKit 的包结构与转换模型、请求/响应/流式三种转换的调用方式、转换上下文（convmeta）与多模态媒体解析的配置方法，以及如何把它嵌入自己的 Go 网关或代理服务中，同时了解其背后的转换器注册、路由选择与 golden tests 测试机制。</p>
+<hr>
+<h2 id="relaykit-的定位与职责边界">RelayKit 的定位与职责边界</h2>
+<p>RelayKit 是从 new-api 主仓库中拆分出的独立 Go 模块，relaykit/go.mod 声明其 module 路径为 github.com/QuantumNous/new-api/relaykit，要求 Go 1.25.1 或更高版本，且依赖面非常克制（仅 google/uuid、samber/lo、gjson/sjson 等工具库），不依赖 new-api 主模块、Gin、数据库或全局设置。</p>
+<p>它的边界非常清晰：只负责协议层的数据建模与语义转换。从 <a href="https://github.com/QuantumNous/new-api/blob/69a50029819a26c53e6babd276d49cfe2f8880ad/relaykit/README.md">relaykit/README.md</a>的表述与目录结构（relaykit/dto、relaykit/types、relaykit/relayconvert 等包）可以看出，以下职责全部不在 RelayKit 范围内：</p>
+<ul>
+<li>HTTP 服务与 SSE 的读写（README 明确要求宿主自行解析 SSE 事件为 DTO、再编码转发）</li>
+<li>上游请求发送</li>
+<li>渠道调度、鉴权、计费</li>
+<li>数据库逻辑</li>
+</ul>
+<p>因此它可以脱离 new-api 主模块，作为纯协议转换层嵌入其他 Go 网关或代理服务。</p>
+<h2 id="能力">能力</h2>
+<ul>
+<li>在 OpenAI Chat Completions、OpenAI Responses、Anthropic Messages 和 Gemini <code>generateContent</code> 之间转换</li>
+<li>同时支持请求、非流式响应和增量流式响应</li>
+<li>自动根据 DTO 类型识别源协议，并选择内置的直接或多跳转换路径</li>
+<li>返回转换器 ID、质量等级、实际转换步骤和统一 usage，方便审计与调试</li>
+<li>支持常用的文本、多模态内容、工具调用、推理内容和 usage 映射</li>
+<li>作为独立 Go module 构建，不依赖 new-api 主模块、Gin、数据库或全局设置</li>
+</ul>
+<h2 id="支持矩阵">支持矩阵</h2>
+<p>以下四种文本协议支持任意两种格式之间的转换：</p>
+<table>
+<thead>
+<tr>
+<th>源格式 \ 目标格式</th>
+<th style="text-align:right">OpenAI Chat</th>
+<th style="text-align:right">OpenAI Responses</th>
+<th style="text-align:right">Claude Messages</th>
+<th style="text-align:right">Gemini</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI Chat</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">Good</td>
+<td style="text-align:right">Fair</td>
+<td style="text-align:right">Fair</td>
+</tr>
+<tr>
+<td>OpenAI Responses</td>
+<td style="text-align:right">Good</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">Fair</td>
+<td style="text-align:right">Fair</td>
+</tr>
+<tr>
+<td>Claude Messages</td>
+<td style="text-align:right">Fair</td>
+<td style="text-align:right">Fair</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">Discouraged</td>
+</tr>
+<tr>
+<td>Gemini</td>
+<td style="text-align:right">Fair</td>
+<td style="text-align:right">Fair</td>
+<td style="text-align:right">Discouraged</td>
+<td style="text-align:right">—</td>
+</tr>
+</tbody>
+</table>
+<p>质量等级表示协议之间的语义匹配程度：</p>
+<ul>
+<li><code>Good</code>：两种协议的核心结构较接近</li>
+<li><code>Fair</code>：主要能力可转换，但部分协议特性可能需要适配或无法完整保留</li>
+<li><code>Discouraged</code>：目前需要经过中间协议转换，语义损失风险更高</li>
+</ul>
+<p>请求、非流式响应和流式响应均覆盖上述矩阵。实际采用的路径可从转换结果的 <code>Steps</code> 和 <code>Quality</code> 字段中读取。</p>
+<h2 id="安装">安装</h2>
+<p>RelayKit 要求 Go 1.25.1 或更高版本。</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#6F42C1;--shiki-dark:#B392F0">go</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> get</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> github.com/QuantumNous/new-api/relaykit@latest</span></span></code></pre>
+<p>主要包：</p>
+<table>
+<thead>
+<tr>
+<th>包</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>relaykit/dto</code></td>
+<td>各协议的请求、响应、流式事件和 usage DTO</td>
+</tr>
+<tr>
+<td><code>relaykit/types</code></td>
+<td>协议格式、错误、文件来源及共享类型</td>
+</tr>
+<tr>
+<td><code>relaykit/relayconvert</code></td>
+<td>请求、响应和流式转换入口</td>
+</tr>
+<tr>
+<td><code>relaykit/relayconvert/convmeta</code></td>
+<td>与宿主实现解耦的转换上下文和选项</td>
+</tr>
+<tr>
+<td><code>relaykit/reasonmap</code></td>
+<td>不同协议之间的结束原因映射</td>
+</tr>
+</tbody>
+</table>
+<h2 id="快速开始">快速开始</h2>
+<h3 id="把-openai-chat-completions-请求转换为-claude-messages">把 OpenAI Chat Completions 请求转换为 Claude Messages</h3>
+<p>下面将 OpenAI Chat Completions 请求转换为 Claude Messages 请求：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">package</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> main</span></span>
+<span class="line"><span class="line-number">2</span></span>
+<span class="line"><span class="line-number">3</span><span style="color:#D73A49;--shiki-dark:#F97583">import</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span></span>
+<span class="line"><span class="line-number">4</span><span style="color:#032F62;--shiki-dark:#9ECBFF">	"</span><span style="color:#6F42C1;--shiki-dark:#B392F0">context</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"</span></span>
+<span class="line"><span class="line-number">5</span><span style="color:#032F62;--shiki-dark:#9ECBFF">	"</span><span style="color:#6F42C1;--shiki-dark:#B392F0">fmt</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"</span></span>
+<span class="line"><span class="line-number">6</span></span>
+<span class="line"><span class="line-number">7</span><span style="color:#032F62;--shiki-dark:#9ECBFF">	"</span><span style="color:#6F42C1;--shiki-dark:#B392F0">github.com/QuantumNous/new-api/relaykit/dto</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"</span></span>
+<span class="line"><span class="line-number">8</span><span style="color:#032F62;--shiki-dark:#9ECBFF">	"</span><span style="color:#6F42C1;--shiki-dark:#B392F0">github.com/QuantumNous/new-api/relaykit/relayconvert</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"</span></span>
+<span class="line"><span class="line-number">9</span><span style="color:#032F62;--shiki-dark:#9ECBFF">	"</span><span style="color:#6F42C1;--shiki-dark:#B392F0">github.com/QuantumNous/new-api/relaykit/relayconvert/convmeta</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"</span></span>
+<span class="line"><span class="line-number">10</span><span style="color:#032F62;--shiki-dark:#9ECBFF">	"</span><span style="color:#6F42C1;--shiki-dark:#B392F0">github.com/QuantumNous/new-api/relaykit/types</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"</span></span>
+<span class="line"><span class="line-number">11</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span class="line-number">12</span></span>
+<span class="line"><span class="line-number">13</span><span style="color:#D73A49;--shiki-dark:#F97583">func</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> main</span><span style="color:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span class="line-number">14</span><span style="color:#24292E;--shiki-dark:#E1E4E8">	maxTokens </span><span style="color:#D73A49;--shiki-dark:#F97583">:=</span><span style="color:#D73A49;--shiki-dark:#F97583"> uint</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">1024</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span class="line-number">15</span><span style="color:#24292E;--shiki-dark:#E1E4E8">	request </span><span style="color:#D73A49;--shiki-dark:#F97583">:=</span><span style="color:#D73A49;--shiki-dark:#F97583"> &#x26;</span><span style="color:#6F42C1;--shiki-dark:#B392F0">dto</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">GeneralOpenAIRequest</span><span style="color:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span class="line-number">16</span><span style="color:#24292E;--shiki-dark:#E1E4E8">		Model: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"claude-sonnet-4-5"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">17</span><span style="color:#24292E;--shiki-dark:#E1E4E8">		Messages: []</span><span style="color:#6F42C1;--shiki-dark:#B392F0">dto</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Message</span><span style="color:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span class="line-number">18</span><span style="color:#24292E;--shiki-dark:#E1E4E8">			{Role: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"user"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, Content: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Hello!"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">},</span></span>
+<span class="line"><span class="line-number">19</span><span style="color:#24292E;--shiki-dark:#E1E4E8">		},</span></span>
+<span class="line"><span class="line-number">20</span><span style="color:#24292E;--shiki-dark:#E1E4E8">		MaxTokens: </span><span style="color:#D73A49;--shiki-dark:#F97583">&#x26;</span><span style="color:#24292E;--shiki-dark:#E1E4E8">maxTokens,</span></span>
+<span class="line"><span class="line-number">21</span><span style="color:#24292E;--shiki-dark:#E1E4E8">	}</span></span>
+<span class="line"><span class="line-number">22</span></span>
+<span class="line"><span class="line-number">23</span><span style="color:#24292E;--shiki-dark:#E1E4E8">	meta </span><span style="color:#D73A49;--shiki-dark:#F97583">:=</span><span style="color:#D73A49;--shiki-dark:#F97583"> &#x26;</span><span style="color:#6F42C1;--shiki-dark:#B392F0">convmeta</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Values</span><span style="color:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span class="line-number">24</span><span style="color:#24292E;--shiki-dark:#E1E4E8">		OriginModelName:     </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"client-model"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">25</span><span style="color:#24292E;--shiki-dark:#E1E4E8">		UpstreamModelName:   request.Model,</span></span>
+<span class="line"><span class="line-number">26</span><span style="color:#24292E;--shiki-dark:#E1E4E8">		ChannelMetaAttached: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">true</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">27</span><span style="color:#24292E;--shiki-dark:#E1E4E8">	}</span></span>
+<span class="line"><span class="line-number">28</span></span>
+<span class="line"><span class="line-number">29</span><span style="color:#24292E;--shiki-dark:#E1E4E8">	result, err </span><span style="color:#D73A49;--shiki-dark:#F97583">:=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> relayconvert.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">ConvertRequest</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span class="line-number">30</span><span style="color:#24292E;--shiki-dark:#E1E4E8">		context.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Background</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(),</span></span>
+<span class="line"><span class="line-number">31</span><span style="color:#24292E;--shiki-dark:#E1E4E8">		meta,</span></span>
+<span class="line"><span class="line-number">32</span><span style="color:#24292E;--shiki-dark:#E1E4E8">		types.RelayFormatClaude,</span></span>
+<span class="line"><span class="line-number">33</span><span style="color:#24292E;--shiki-dark:#E1E4E8">		request,</span></span>
+<span class="line"><span class="line-number">34</span><span style="color:#24292E;--shiki-dark:#E1E4E8">	)</span></span>
+<span class="line"><span class="line-number">35</span><span style="color:#D73A49;--shiki-dark:#F97583">	if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> err </span><span style="color:#D73A49;--shiki-dark:#F97583">!=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> nil</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span class="line-number">36</span><span style="color:#6F42C1;--shiki-dark:#B392F0">		panic</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(err)</span></span>
+<span class="line"><span class="line-number">37</span><span style="color:#24292E;--shiki-dark:#E1E4E8">	}</span></span>
+<span class="line"><span class="line-number">38</span></span>
+<span class="line"><span class="line-number">39</span><span style="color:#24292E;--shiki-dark:#E1E4E8">	claudeRequest, ok </span><span style="color:#D73A49;--shiki-dark:#F97583">:=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> result.Value.(</span><span style="color:#D73A49;--shiki-dark:#F97583">*</span><span style="color:#6F42C1;--shiki-dark:#B392F0">dto</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">ClaudeRequest</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span class="line-number">40</span><span style="color:#D73A49;--shiki-dark:#F97583">	if</span><span style="color:#D73A49;--shiki-dark:#F97583"> !</span><span style="color:#24292E;--shiki-dark:#E1E4E8">ok {</span></span>
+<span class="line"><span class="line-number">41</span><span style="color:#6F42C1;--shiki-dark:#B392F0">		panic</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(fmt.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Sprintf</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"unexpected result type </span><span style="color:#005CC5;--shiki-dark:#79B8FF">%T</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, result.Value))</span></span>
+<span class="line"><span class="line-number">42</span><span style="color:#24292E;--shiki-dark:#E1E4E8">	}</span></span>
+<span class="line"><span class="line-number">43</span></span>
+<span class="line"><span class="line-number">44</span><span style="color:#24292E;--shiki-dark:#E1E4E8">	fmt.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Printf</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"model=</span><span style="color:#005CC5;--shiki-dark:#79B8FF">%s</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> messages=</span><span style="color:#005CC5;--shiki-dark:#79B8FF">%d\n</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, claudeRequest.Model, </span><span style="color:#6F42C1;--shiki-dark:#B392F0">len</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(claudeRequest.Messages))</span></span>
+<span class="line"><span class="line-number">45</span><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p>几个关键点需要说明：</p>
+<ul>
+<li><strong>源格式自动推断</strong>：ConvertRequest 并不要求你显式声明源格式，而是根据请求的具体 DTO 类型推断。推断逻辑实现在 <code>relaykit/relayconvert/convmeta/format.go</code> 的 <code>GuessRelayFormatFromRequest</code> 中：<code>*dto.GeneralOpenAIRequest</code> 推断为 openai，<code>*dto.OpenAIResponsesRequest</code> 推断为 openai_responses，<code>*dto.ClaudeRequest</code> 推断为 claude，<code>*dto.GeminiChatRequest</code> 推断为 gemini。</li>
+<li><strong>传入原始 JSON、<code>map[string]any</code> 或不受支持的 DTO 会返回错误</strong>：从 <code>request_registry.go</code> 的 <code>inferRequestRelayFormat</code> 看，nil 请求与无法识别的类型都会直接报错（<code>request is nil / unsupported request type %T</code>）。</li>
+<li><strong>模型名需要提前设置</strong>：RelayKit 不负责选择渠道或映射模型名，调用转换前应将请求中的 Model 设置为目标上游使用的模型名。</li>
+</ul>
+<h4 id="路由注册与转换器-id">路由注册与转换器 ID</h4>
+<p>在 request_registry.go 中可以看到内置请求转换器的 ID 常量，例如：</p>
+<ul>
+<li>openai_chat_completions_to_anthropic_messages</li>
+<li>openai_chat_completions_to_openai_responses</li>
+<li>openai_chat_completions_to_gemini_generate_content</li>
+<li>anthropic_messages_to_openai_chat_completions</li>
+<li>openai_responses_to_openai_chat_completions</li>
+<li>gemini_generate_content_to_openai_chat_completions</li>
+<li>以及多跳转换器如 claude_messages_to_gemini_generate_content（通过 StepConverters 组合而成）</li>
+</ul>
+<p>注册表通过 requestConverterRoutes 维护“从格式 → 到格式”的唯一路由，直接转换器还会登记到 requestConverterDirectRoutes。这意味着每条转换路径都是注册制的，不存在的路由会返回 request converter from X to Y is not registered 错误。</p>
+<h3 id="非流式响应">非流式响应</h3>
+<p>响应转换使用相同的目标格式模型：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">result, err </span><span style="color:#D73A49;--shiki-dark:#F97583">:=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> relayconvert.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">ConvertResponse</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span class="line-number">2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">	ctx,</span></span>
+<span class="line"><span class="line-number">3</span><span style="color:#24292E;--shiki-dark:#E1E4E8">	meta,</span></span>
+<span class="line"><span class="line-number">4</span><span style="color:#24292E;--shiki-dark:#E1E4E8">	types.RelayFormatOpenAI,</span></span>
+<span class="line"><span class="line-number">5</span><span style="color:#24292E;--shiki-dark:#E1E4E8">	claudeResponse,</span></span>
+<span class="line"><span class="line-number">6</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span class="line-number">7</span><span style="color:#D73A49;--shiki-dark:#F97583">if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> err </span><span style="color:#D73A49;--shiki-dark:#F97583">!=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> nil</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span class="line-number">8</span><span style="color:#D73A49;--shiki-dark:#F97583">	return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> err</span></span>
+<span class="line"><span class="line-number">9</span><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"><span class="line-number">10</span></span>
+<span class="line"><span class="line-number">11</span><span style="color:#24292E;--shiki-dark:#E1E4E8">openAIResponse </span><span style="color:#D73A49;--shiki-dark:#F97583">:=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> result.Value.(</span><span style="color:#D73A49;--shiki-dark:#F97583">*</span><span style="color:#6F42C1;--shiki-dark:#B392F0">dto</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">OpenAITextResponse</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span class="line-number">12</span><span style="color:#24292E;--shiki-dark:#E1E4E8">usage </span><span style="color:#D73A49;--shiki-dark:#F97583">:=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> result.Usage</span></span></code></pre>
+<p>支持的响应 DTO：</p>
+<table>
+<thead>
+<tr>
+<th>格式</th>
+<th>非流式响应</th>
+<th>流式事件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI Chat</td>
+<td><code>dto.OpenAITextResponse</code></td>
+<td><code>dto.ChatCompletionsStreamResponse</code></td>
+</tr>
+<tr>
+<td>OpenAI Responses</td>
+<td><code>dto.OpenAIResponsesResponse</code></td>
+<td><code>dto.ResponsesStreamResponse</code></td>
+</tr>
+<tr>
+<td>Claude Messages</td>
+<td><code>dto.ClaudeResponse</code></td>
+<td><code>dto.ClaudeResponse</code></td>
+</tr>
+<tr>
+<td>Gemini</td>
+<td><code>dto.GeminiChatResponse</code></td>
+<td><code>dto.GeminiChatResponse</code></td>
+</tr>
+</tbody>
+</table>
+<p>从 response_registry.go 的 inferResponseRelayFormat 可以看到，响应转换同样支持值类型与指针类型（如 <code>dto.OpenAITextResponse</code> 与 <code>*dto.OpenAITextResponse</code>），Claude 与 Gemini 的流式响应复用同一 DTO 类型。当源与目标格式相同时，ConvertResponse 不会走任何转换器，而是直接原样返回并附带 <code>canonicalUsageFromResponse</code> 提取的统一 usage（见 response_registry.go）。</p>
+<h4 id="结束原因映射">结束原因映射</h4>
+<p>响应转换中一个典型细节是“结束原因”的跨协议映射，由 <code>relaykit/reasonmap/reasonmap.go</code> 提供。例如 Claude 的 stop_reason 与 OpenAI 的 finish_reason 对应关系：</p>
+<ul>
+<li>Claude stop_sequence / end_turn → OpenAI stop</li>
+<li>Claude max_tokens → OpenAI length</li>
+<li>Claude tool_use → OpenAI tool_calls</li>
+<li>Claude pause_turn → OpenAI length（Responses 没有 pause_turn，被视作未完成响应）</li>
+<li>Claude refusal → OpenAI 的 content filter 结束原因</li>
+</ul>
+<p>反向映射（OpenAI → Claude）同样存在：stop → end_turn，length/max_tokens → max_tokens，tool_calls → tool_use 等。</p>
+<h3 id="流式响应状态机与终止事件">流式响应：状态机与终止事件</h3>
+<p>流式转换比非流式复杂，因为可能需要跨事件保存工具调用、usage 和结束状态。README 的推荐模式是：每条上游流创建独立的 <code>ResponseStreamState</code>，逐块调用 <code>ConvertStreamResponseChunk</code>，并在上游结束后调用 <code>FinalizeStreamResponse</code>：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">state, err </span><span style="color:#D73A49;--shiki-dark:#F97583">:=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> relayconvert.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">NewResponseStreamState</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span class="line-number">2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">	types.RelayFormatOpenAI,</span></span>
+<span class="line"><span class="line-number">3</span><span style="color:#24292E;--shiki-dark:#E1E4E8">	types.RelayFormatOpenAIResponses,</span></span>
+<span class="line"><span class="line-number">4</span><span style="color:#6F42C1;--shiki-dark:#B392F0">	relayconvert</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">ResponseStreamOptions</span><span style="color:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span class="line-number">5</span><span style="color:#24292E;--shiki-dark:#E1E4E8">		ID:           </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"resp_123"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">6</span><span style="color:#24292E;--shiki-dark:#E1E4E8">		Model:        </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"gpt-4.1"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">7</span><span style="color:#24292E;--shiki-dark:#E1E4E8">		IncludeUsage: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">true</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">8</span><span style="color:#24292E;--shiki-dark:#E1E4E8">	},</span></span>
+<span class="line"><span class="line-number">9</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span class="line-number">10</span><span style="color:#D73A49;--shiki-dark:#F97583">if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> err </span><span style="color:#D73A49;--shiki-dark:#F97583">!=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> nil</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span class="line-number">11</span><span style="color:#D73A49;--shiki-dark:#F97583">	return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> err</span></span>
+<span class="line"><span class="line-number">12</span><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"><span class="line-number">13</span></span>
+<span class="line"><span class="line-number">14</span><span style="color:#D73A49;--shiki-dark:#F97583">for</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> _, chunk </span><span style="color:#D73A49;--shiki-dark:#F97583">:=</span><span style="color:#D73A49;--shiki-dark:#F97583"> range</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> upstreamChunks {</span></span>
+<span class="line"><span class="line-number">15</span><span style="color:#24292E;--shiki-dark:#E1E4E8">	results, err </span><span style="color:#D73A49;--shiki-dark:#F97583">:=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> relayconvert.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">ConvertStreamResponseChunk</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(ctx, meta, state, chunk)</span></span>
+<span class="line"><span class="line-number">16</span><span style="color:#D73A49;--shiki-dark:#F97583">	if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> err </span><span style="color:#D73A49;--shiki-dark:#F97583">!=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> nil</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span class="line-number">17</span><span style="color:#D73A49;--shiki-dark:#F97583">		return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> err</span></span>
+<span class="line"><span class="line-number">18</span><span style="color:#24292E;--shiki-dark:#E1E4E8">	}</span></span>
+<span class="line"><span class="line-number">19</span><span style="color:#D73A49;--shiki-dark:#F97583">	for</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> _, result </span><span style="color:#D73A49;--shiki-dark:#F97583">:=</span><span style="color:#D73A49;--shiki-dark:#F97583"> range</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> results {</span></span>
+<span class="line"><span class="line-number">20</span><span style="color:#6F42C1;--shiki-dark:#B392F0">		emit</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(result.Value)</span></span>
+<span class="line"><span class="line-number">21</span><span style="color:#24292E;--shiki-dark:#E1E4E8">	}</span></span>
+<span class="line"><span class="line-number">22</span><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"><span class="line-number">23</span></span>
+<span class="line"><span class="line-number">24</span><span style="color:#24292E;--shiki-dark:#E1E4E8">finalResults, err </span><span style="color:#D73A49;--shiki-dark:#F97583">:=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> relayconvert.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">FinalizeStreamResponse</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(ctx, meta, state)</span></span>
+<span class="line"><span class="line-number">25</span><span style="color:#D73A49;--shiki-dark:#F97583">if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> err </span><span style="color:#D73A49;--shiki-dark:#F97583">!=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> nil</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span class="line-number">26</span><span style="color:#D73A49;--shiki-dark:#F97583">	return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> err</span></span>
+<span class="line"><span class="line-number">27</span><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"><span class="line-number">28</span><span style="color:#D73A49;--shiki-dark:#F97583">for</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> _, result </span><span style="color:#D73A49;--shiki-dark:#F97583">:=</span><span style="color:#D73A49;--shiki-dark:#F97583"> range</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> finalResults {</span></span>
+<span class="line"><span class="line-number">29</span><span style="color:#6F42C1;--shiki-dark:#B392F0">	emit</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(result.Value)</span></span>
+<span class="line"><span class="line-number">30</span><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"><span class="line-number">31</span></span>
+<span class="line"><span class="line-number">32</span><span style="color:#24292E;--shiki-dark:#E1E4E8">usage </span><span style="color:#D73A49;--shiki-dark:#F97583">:=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> state.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Usage</span><span style="color:#24292E;--shiki-dark:#E1E4E8">()</span></span></code></pre>
+<p>要点：</p>
+<ul>
+<li><strong>一次调用可能返回多个结果</strong>：<code>ConvertStreamResponseChunk </code>返回 <code>[]ResponseResult</code>，因为一个上游 chunk 可能展开为多个下游事件（例如 OpenAI Chat 流中一个 chunk 里的工具调用增量会被转换为 Claude 的独立 <code>content_block </code>事件）。</li>
+<li><strong>不要省略 FinalizeStreamResponse</strong>：从<code>response_registry.go</code> 的实现看，部分转换器会在 finalize 阶段补发终止事件（如 <code>message_delta</code>、<code>[DONE]</code> 或最终 <code>usage</code> 事件）。当目标为 Claude 时，finalize 还会通过 <code>info.EnsureClaudeConvertInfo()</code> 把累积的 usage 写入 Claude 转换状态。</li>
+<li><strong>usage 累积</strong>：每个 chunk 转换出的 usage 会通过 <code>dto.MergeUsageNonZero</code> 合并进状态（<code>state.rememberUsage</code>），最终由 <code>state.Usage()</code> 返回；<code>ResponseStreamState</code> 也提供 <code>SetUsage</code>供宿主回填。</li>
+<li><strong>同格式流直接透传</strong>：当 from == to 时，<code>NewResponseStreamState</code>返回空状态，chunk 转换原样返回且 <code>FinalizeStreamResponse</code>不做任何事。</li>
+<li><strong>状态是每流独立的</strong>：如果并发处理多条上游流，务必为每条流创建独立的 <code>ResponseStreamState</code>，避免跨流串扰。</li>
+</ul>
+<p>另外，<code>ResponseStreamOptions</code>中还包含一个值得注意的字段 <code>EmitSequenceNumbe</code>（见 <code>response_registry.go</code>）：它显式选择启用当前 Responses SSE 线上的序号字段，这样依赖历史零值输出的调用方不会因为升级模块而行为突变。</p>
+<p>RelayKit 本身不负责 SSE 的读取和写入。宿主需要将每个 SSE 事件解析为对应 DTO，转换后再把结果重新编码发送给下游。</p>
+<h2 id="转换上下文convmetameta-与-options">转换上下文：convmeta.Meta 与 Options</h2>
+<p>大多数基础转换可以传入 nil 作为 <code>convmeta.Meta</code>。需要模型映射、推理适配、安全设置或流式状态时，应使用 <code>convmeta.Values</code>，或在宿主中实现 <code>convmeta.Meta</code> 接口（new-api 主模块中的 <code>relaycommon.RelayInfo</code> 即实现了该接口，见 <code>convmeta/meta.go</code> 的注释说明）。</p>
+<p><code>convmeta.Meta</code> 是转换器读取会话信息的唯一视图，接口方法包括：</p>
+<ul>
+<li>
+<p><code>GetOriginModelName() / GetUpstreamModelName() / HasChannelMeta()</code>：模型名与渠道元信息</p>
+</li>
+<li>
+<p><code>GetChannelID() / GetChannelType()</code>：渠道标识</p>
+</li>
+<li>
+<p><code>GetIsStream()</code>：是否流式</p>
+</li>
+<li>
+<p><code>GetReasoningEffort() / SetReasoningEffort(effort)</code>：推理强度记录</p>
+</li>
+<li>
+<p><code>ReasoningState()</code>：返回后缀解析出的推理意图（<code>*dto.ReasoningConversionState</code>）</p>
+</li>
+<li>
+<p><code>GetEstimatePromptTokens()</code>：预估提示 token 数</p>
+</li>
+<li>
+<p><code>EnsureClaudeConvertInfo()</code>：惰性创建 OpenAI→Claude 流转换状态</p>
+</li>
+<li>
+<p><code>GetSendResponseCount() / IncrSendResponseCount()</code>：下游 chunk 计数</p>
+</li>
+<li>
+<p><code>AppendRequestConversion(format)</code>：记录请求格式链上的一跳</p>
+</li>
+<li>
+<p><code>ConvOptions()</code>：返回请求级转换选项快照</p>
+</li>
+</ul>
+<p><code>convmeta.Values</code> 是该接口的纯结构体实现（<code>var _ Meta = (*Values)(nil)</code> 做了编译期断言），并且所有方法都对 nil receiver 安全——README 特别强调：自定义 <code>convmeta.Meta</code> 的指针实现必须保证所有方法对 nil receiver 安全，因为存入接口的 typed-nil 指针仍是 non-nil 接口，RelayKit 刻意不用反射去探测这种情况。</p>
+<p>常用选项通过 <code>convmeta.Options</code> 按请求传入：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">meta </span><span style="color:#D73A49;--shiki-dark:#F97583">:=</span><span style="color:#D73A49;--shiki-dark:#F97583"> &#x26;</span><span style="color:#6F42C1;--shiki-dark:#B392F0">convmeta</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Values</span><span style="color:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span class="line-number">2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">	Options: </span><span style="color:#D73A49;--shiki-dark:#F97583">&#x26;</span><span style="color:#6F42C1;--shiki-dark:#B392F0">convmeta</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Options</span><span style="color:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span class="line-number">3</span><span style="color:#24292E;--shiki-dark:#E1E4E8">		Claude: </span><span style="color:#6F42C1;--shiki-dark:#B392F0">convmeta</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">ClaudeOptions</span><span style="color:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span class="line-number">4</span><span style="color:#24292E;--shiki-dark:#E1E4E8">			DefaultMaxTokens: </span><span style="color:#D73A49;--shiki-dark:#F97583">func</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#E36209;--shiki-dark:#FFAB70">model</span><span style="color:#D73A49;--shiki-dark:#F97583"> string</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">int</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span class="line-number">5</span><span style="color:#D73A49;--shiki-dark:#F97583">				return</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 4096</span></span>
+<span class="line"><span class="line-number">6</span><span style="color:#24292E;--shiki-dark:#E1E4E8">			},</span></span>
+<span class="line"><span class="line-number">7</span><span style="color:#24292E;--shiki-dark:#E1E4E8">		},</span></span>
+<span class="line"><span class="line-number">8</span><span style="color:#24292E;--shiki-dark:#E1E4E8">		Gemini: </span><span style="color:#6F42C1;--shiki-dark:#B392F0">convmeta</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">GeminiOptions</span><span style="color:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span class="line-number">9</span><span style="color:#24292E;--shiki-dark:#E1E4E8">			ThinkingAdapterEnabled: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">true</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">10</span><span style="color:#24292E;--shiki-dark:#E1E4E8">		},</span></span>
+<span class="line"><span class="line-number">11</span><span style="color:#24292E;--shiki-dark:#E1E4E8">	},</span></span>
+<span class="line"><span class="line-number">12</span><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<h3 id="options-的完整字段">Options 的完整字段</h3>
+<p>从 convmeta/options.go 源码看，Options 的零值意味着“所有适配关闭、不套用默认值”，其字段包括：</p>
+<ul>
+<li>Claude（ClaudeOptions）：
+<ul>
+<li><code>ThinkingAdapterEnabled</code>：是否把已解析的推理意图渲染到 Claude thinking / output_config 上</li>
+<li><code>ThinkingAdapterBudgetTokensPercentage</code>：推理预算占 <code>max_tokens</code> 的百分比</li>
+<li><code>DefaultMaxTokens func(modelName string) int</code>：<strong>源请求未携带 <code>max_tokens</code> 时注入的默认值。Claude Messages API 强制要求 <code>max_tokens</code>（缺省会 400）</strong>，当此钩子为 nil 且没有其他路径提供值时，OpenAI→Claude 请求转换会显式报错，而不是生成一个上游必然拒绝的请求。new-api 宿主总是提供该钩子，独立使用 RelayKit 的调用方必须自行提供或保证每个请求都带 max_tokens</li>
+<li><code>WebSearchToolVersion</code>：跨协议转换时发出的 Claude 托管 web-search 工具版本，为空时保持兼容基线 <code>web_search_20250305</code></li>
+</ul>
+</li>
+<li>Gemini（GeminiOptions）：
+<ul>
+<li><code>ThinkingAdapterEnabled / ThinkingAdapterBudgetTokensPercentage</code>：对应 <code>Gemini thinkingConfig / thinkingBudget</code></li>
+<li><code>FunctionCallThoughtSignatureEnabled</code>：是否给 function-call 部分附加 <code>thoughtSignature</code>绕过值</li>
+<li><code>SupportsImagine func(modelName string) bool</code>：模型是否支持图像生成（切换响应模态），nil 表示“从不”</li>
+<li><code>SafetySetting func(category string) string</code>：按类别返回安全阈值，nil 或空返回表示不附加 safetySettings</li>
+</ul>
+</li>
+<li><code>ToolLossPolicy</code>：工具损耗策略，默认 allow</li>
+<li><code>OpenRouterDialect</code>：上游是否为 OpenRouter 的 OpenAI 兼容面（该方言接受额外字段，如 reasoning 配置、system 部分上的 cache_control）</li>
+<li><code>PreserveThinkingSuffix func(modelName string) bool</code>：哪些模型的 <code>-thinking/-nothinking/effort</code> 后缀必须保留在上行模型名上（宿主黑名单查询），nil 表示“从不保留”</li>
+<li><code>PreserveEffortTail func(modelName string) bool</code>：哪些真实模型 ID 的末尾本身就带 effort 样式的 token（例如 qwen-max），nil 表示“从不保留”</li>
+</ul>
+<h3 id="工具损耗策略toollosspolicy">工具损耗策略（ToolLossPolicy）</h3>
+<p>README 明确说明：默认策略是 allow，跨协议转换会成功，损耗以诊断形式返回；safe/strict 只在请求阶段 opt-in 拒绝；响应和流式转换无论策略如何都不会因损耗失败。</p>
+<p>具体语义在 types/conversion.go 中定义：</p>
+<ul>
+<li>allow（默认）：允许有损转换，所有损耗通过转换结果返回</li>
+<li>safe：拒绝会改变工具执行语义的请求阶段转换，非致命损耗仍以诊断返回</li>
+<li>strict：拒绝一切有损转换，包括纯展示性元数据损耗</li>
+</ul>
+<p><code>RejectConversionLoss</code> 的判定逻辑是：strict 拒绝所有诊断，safe 只拒绝 error 严重级的诊断；被拒绝的损耗会封装成 <code>*ConversionLossError</code>，其错误信息会把每条诊断的 Path 与 Message 拼接出来，便于定位问题。</p>
+<h3 id="推理后缀解析reasoning">推理后缀解析（reasoning）</h3>
+<p>README 强调：<code>ThinkingAdapterEnabled</code> 只控制是否把已解析的推理意图渲染到 Claude / Gemini 请求上；<code>-thinking / -nothinking / effort</code> 尾缀等命名约定不再由转换器自动解释。如果你的入口仍使用这些模型名后缀，需要在调用转换前自行调用 <code>relayconvert/reasoning</code> 的 <code>Parse*</code> 帮助函数，把结果写成 <code>dto.ReasoningConversionState</code>，通过 <code>convmeta.Meta.ReasoningState()</code>（<code>convmeta.Values.ReasoningConversion</code>）传入，同时把发给上游的模型名裁成无后缀基础名。</p>
+<p>从 <code>relayconvert/reasoning/suffix.go</code> 源码可以看到一组现成的解析工具：</p>
+<ul>
+<li><code>ParseThinkingModifier</code>：把 @thinking 修饰值映射为可移植的 Intent，接受 on / adaptive / off 及整数预算（包括 -1，低于 -1 拒绝）</li>
+<li><code>ParseOpenAIReasoningEffortFromModelSuffix</code>：仅从 GPT 与 o 系列模型族提取 effort 尾缀，且先咨询 preserveEffortTail 以免误伤如 gpt-5.1-codex-max 这样的真实模型名</li>
+<li><code>ParseClaudeModelSuffix / ParseGeminiModelSuffix</code>：解析 claude-/gemini- 前缀模型的 -thinking、-thinking-N（预算）、-nothinking 以及 effort 尾缀（-max/-xhigh/-high/-medium/-low/-minimal/-none）</li>
+<li><code>ParseModelModifiers</code>：剥离模型名尾部连续的 @key:value 段</li>
+<li><code>ParseDeepSeekV4ThinkingSuffix</code>：解析 deepseek-v4-* 的 -none / -max 尾缀</li>
+</ul>
+<h2 id="多模态内容与媒体解析器">多模态内容与媒体解析器</h2>
+<p>某些跨协议的图片转换需要下载 URL 内容或解析 data URL。宿主应在启动时配置媒体解析器：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">relayconvert.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">SetMediaResolver</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#6F42C1;--shiki-dark:#B392F0">relayconvert</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">MediaResolver</span><span style="color:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span class="line-number">2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">	GetBase64Data:        getBase64Data,</span></span>
+<span class="line"><span class="line-number">3</span><span style="color:#24292E;--shiki-dark:#E1E4E8">	DecodeBase64FileData: decodeBase64FileData,</span></span>
+<span class="line"><span class="line-number">4</span><span style="color:#24292E;--shiki-dark:#E1E4E8">})</span></span></code></pre>
+<ul>
+<li>两个回调的签名由 <code>relayconvert.MediaResolver</code> 定义（<code>relaykit/relayconvert/media.go</code> 只是把 <code>internal/media.MediaResolver</code> 类型别名公开出来）</li>
+<li>需要媒体解析而未配置对应回调时，转换会明确返回错误</li>
+<li>RelayKit 本身不会发起网络请求——下载 URL 内容完全是宿主的职责</li>
+</ul>
+<p>这个设计可以从 <code>golden_test.go</code> 的 TestMain 得到印证：测试在启动时安装了一个确定性的媒体解析器（固定返回 <code>aGVsbG8=</code> 与 image/png），从而让含图片的 fixture 在无网络环境下也能转换，这也说明“媒体获取”与“协议转换”在 RelayKit 中是完全解耦的两层</p>
+<h2 id="转换结果requestresult-与-responseresult">转换结果：RequestResult 与 ResponseResult</h2>
+<p>请求转换返回 <code>relayconvert.RequestResult</code>，响应转换返回 <code>relayconvert.ResponseResult</code>。除 <code>Value</code> 外，建议关注：</p>
+<ul>
+<li><code>From</code> / <code>To</code>：源格式和目标格式</li>
+<li><code>Converter</code>：所选转换器 ID</li>
+<li><code>Quality</code>：转换质量等级</li>
+<li><code>Steps</code>：直接转换或多跳转换的实际路径</li>
+<li><code>Usage</code>：响应转换后的统一 token usage</li>
+<li><code>Stream</code>：结果是否来自流式转换</li>
+<li><code>Diagnostics</code>：转换损耗诊断列表（每条含 <code>Code</code>、<code>Path</code>、<code>Message</code>、<code>Severity</code>、<code>From</code>、<code>To</code>）</li>
+</ul>
+<p>如果需要固定转换路径，可使用 <code>ConvertRequestVia</code>——它接受一个目标格式路径（如 <code>[]types.RelayFormat{openai, claude}</code>），逐跳查找直接转换器执行；如果需要按转换器 ID 执行，可以使用 <code>ConvertRequestByID、ConvertResponseByID</code> 和 <code>NewResponseStreamStateByID</code>（响应侧还支持 <code>LookupResponseConverter</code> 与别名解析）。这些入口全部集中在 request_registry.go 与 <code>response_registry.go</code> 中，是理解 RelayKit 路由机制的第一手材料。</p>
+<h2 id="开发与测试">开发与测试</h2>
+<p>RelayKit 必须始终保持独立可构建。修改模块后，在 <code>relaykit</code> 目录运行：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">GOWORK</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">off</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> go</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> test</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ./...</span></span>
+<span class="line"><span class="line-number">2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">GOWORK</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">off</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> go</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> build</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ./...</span></span></code></pre>
+<p><code>GOWORK=off</code> 用于跳过仓库根目录可能存在的 <code>go.work</code> 工作区配置，确保 RelayKit 只按自己的 <code>go.mod</code> 独立编译——这正是“独立 Go module”定位的工程保障。</p>
+<p>转换矩阵由 golden tests 覆盖（<code>relaykit/relayconvert/golden_test.go</code>）。golden 快照存放在 <code>relaykit/relayconvert/testdata/golden/</code> 下，按 <code>request/、response/、stream/ </code>三类目录组织，覆盖了 <code>openai_to_claude、openai_to_openai_responses、claude_to_gemini、gemini_to_openai_responses</code> 等代表性路径。确认协议输出变化是预期行为后，可更新快照：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">GOWORK</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">off</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> go</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> test</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ./relayconvert</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -run</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> TestGolden</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -update</span></span></code></pre>
+<p>测试实现中有两个细节值得注意：一是测试会先用正则归一化易变值（UUID、时间戳）再与快照比对，保证快照确定性（见 <code>golden_test.go</code>）；二是含图片的 fixture 依赖 TestMain 中安装的确定性媒体解析器，再次印证了媒体解析器的可插拔设计。</p>
+<h2 id="版本与兼容性">版本与兼容性</h2>
+<p>RelayKit 当前使用 <code>v0.x</code> 版本。公开 API 和 DTO 仍可能在小版本中调整，升级前请检查发布说明和实际序列化结果。协议之间并非完全同构，建议对业务实际使用的工具调用、多模态、推理和流式场景增加端到端测试。</p>
+<h2 id="许可证">许可证</h2>
+<p>RelayKit 是 new-api 项目的一部分，遵循项目根目录中的 <a href="https://github.com/QuantumNous/new-api/blob/69a50029819a26c53e6babd276d49cfe2f8880ad/LICENSE">GNU Affero General Public License v3.0</a>。</p>
+    </div>
+  </article>
+</div>
+  </main>
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <p class="footer-note">
+        suhan 的个人博客。写技术笔记和随笔，也维护几个手作交互页；本站由 Eleventy 构建为纯静态页面。
+      </p>
+      <p class="footer-note">&copy; 2026 suhan42</p>
+    </div>
+
+    <nav class="footer-links" aria-label="页脚链接">
+      <a href="/archive/">Archive</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="https://github.com/suhan42" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+  <script src="/assets/js/theme.js"></script>
+  <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/mermaid.js" defer></script>
+</body>
+</html>

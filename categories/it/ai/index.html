@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0b0d14">
   <meta name="description" content="suhan 的个人博客，收录技术笔记、随笔和交互作品。">
-  <title>Category: 程序流程图 - Suhan</title>
+  <title>Category: AI - Suhan</title>
 
   <script type="application/json" id="theme-config">[{"id":"night","label":"夜航深色","color":"#0b0d14","scheme":"dark","default":true},{"id":"paper","label":"纸墨浅色","color":"#f7f4ee","scheme":"light","default":true},{"id":"nocturne","label":"Nocturne 深色","color":"#211d25","scheme":"dark"},{"id":"nocturne-bright","label":"Nocturne Bright","color":"#fbf8ff","scheme":"light"}]</script>
   <script>
@@ -31,9 +31,9 @@
 
   <link href="/assets/images/suhan.png" rel="icon">
   <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="/assets/css/themes.css?v=1eb77a0cb0" rel="stylesheet">
-  <link href="/assets/css/main.css?v=1eb77a0cb0" rel="stylesheet">
-  <link href="/assets/css/markdown.css?v=1eb77a0cb0" rel="stylesheet">
+  <link href="/assets/css/themes.css?v=3b4463b8c8" rel="stylesheet">
+  <link href="/assets/css/main.css?v=3b4463b8c8" rel="stylesheet">
+  <link href="/assets/css/markdown.css?v=3b4463b8c8" rel="stylesheet">
   <link href="/assets/vendor/katex/katex.min.css" rel="stylesheet">
 </head>
 <body>
@@ -108,16 +108,23 @@
           <a href="/categories/essay/" class="category-tree-link category-tree-parent">
             <span class="bi bi-folder2" aria-hidden="true"></span>
             <span>essay</span>
-            <span class="category-tree-count">1</span>
+            <span class="category-tree-count">2</span>
           </a>
         </li>
         <li class="category-tree-item is-open">
           <a href="/categories/it/" class="category-tree-link category-tree-parent">
             <span class="bi bi-folder2-open" aria-hidden="true"></span>
             <span>it</span>
-            <span class="category-tree-count">59</span>
+            <span class="category-tree-count">60</span>
           </a>
           <ul class="category-tree-children">
+            <li>
+              <a href="/categories/it/ai/" class="category-tree-link category-tree-child is-active" aria-current="page">
+                <span class="bi bi-file-earmark-text" aria-hidden="true"></span>
+                <span>AI</span>
+                <span class="category-tree-count">1</span>
+              </a>
+            </li>
             <li>
               <a href="/categories/it/blog/" class="category-tree-link category-tree-child">
                 <span class="bi bi-file-earmark-text" aria-hidden="true"></span>
@@ -133,17 +140,17 @@
               </a>
             </li>
             <li>
+              <a href="/categories/it/design/" class="category-tree-link category-tree-child">
+                <span class="bi bi-file-earmark-text" aria-hidden="true"></span>
+                <span>设计</span>
+                <span class="category-tree-count">2</span>
+              </a>
+            </li>
+            <li>
               <a href="/categories/it/docker/" class="category-tree-link category-tree-child">
                 <span class="bi bi-file-earmark-text" aria-hidden="true"></span>
                 <span>Docker</span>
                 <span class="category-tree-count">3</span>
-              </a>
-            </li>
-            <li>
-              <a href="/categories/it/flowchart/" class="category-tree-link category-tree-child is-active" aria-current="page">
-                <span class="bi bi-file-earmark-text" aria-hidden="true"></span>
-                <span>程序流程图</span>
-                <span class="category-tree-count">1</span>
               </a>
             </li>
             <li>
@@ -196,28 +203,25 @@
     <div class="category-page-main">
       <div class="category-heading">
         <span class="bi bi-file-earmark-text" aria-hidden="true"></span>
-        <h1 class="post-title">程序流程图</h1>
+        <h1 class="post-title">AI</h1>
       </div>
-      <p class="post-summary">it / 程序流程图</p>
+      <p class="post-summary">it / AI</p>
       <div class="post-list">
 
-<article class="post-card" data-category="it">
-  <div class="post-media" data-category="it" aria-hidden="true">
-    <img src="/assets/images/flowchart/%E7%AC%A6%E5%8F%B7.png" alt="" class="post-cover" loading="lazy" decoding="async">
-  </div>
+<article class="post-card no-cover" data-category="it">
 
   <div class="post-body-area">
     <div class="post-meta">
-      <a href="/categories/it/flowchart/" class="post-category">
-        it / 程序流程图      </a>
-      <time datetime="2023-01-22">2023-01-22</time>
+      <a href="/categories/it/ai/" class="post-category">
+        it / AI      </a>
+      <time datetime="2026-12-03">2026-12-03</time>
     </div>
 
-    <a href="/posts/lct/" class="card-link">
-      <h3 class="post-title">程序流程图</h3>
+    <a href="/posts/relaykit/" class="card-link">
+      <h3 class="post-title">RelayKit：Go 模块在四种LLM大模型协议间完成请求、响应与流式转换</h3>
     </a>
 
-    <p class="post-summary">我们可以用一条公式来表示程序流程图，即：</p>
+    <p class="post-summary">RelayKit 是 new-api 拆出的独立 Go 模块，在 OpenAI Chat Completions、OpenAI Responses、Anthropic Messages 与 Gemini generateContent 之间完成请求、响应和流式转换。</p>
   </div>
 </article>
       </div>
@@ -246,5 +250,6 @@
 
   <script src="/assets/js/theme.js"></script>
   <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/mermaid.js" defer></script>
 </body>
 </html>

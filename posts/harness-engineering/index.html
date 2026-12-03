@@ -31,9 +31,9 @@
 
   <link href="/assets/images/suhan.png" rel="icon">
   <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="/assets/css/themes.css?v=1eb77a0cb0" rel="stylesheet">
-  <link href="/assets/css/main.css?v=1eb77a0cb0" rel="stylesheet">
-  <link href="/assets/css/markdown.css?v=1eb77a0cb0" rel="stylesheet">
+  <link href="/assets/css/themes.css?v=3b4463b8c8" rel="stylesheet">
+  <link href="/assets/css/main.css?v=3b4463b8c8" rel="stylesheet">
+  <link href="/assets/css/markdown.css?v=3b4463b8c8" rel="stylesheet">
   <link href="/assets/vendor/katex/katex.min.css" rel="stylesheet">
 </head>
 <body>
@@ -286,23 +286,23 @@
 </ul>
 <h2 id="harness-的四大护栏">Harness 的四大护栏</h2>
 <p>综合 OpenAI、Anthropic、LangChain 和 Martin Fowler 的实践，Harness 可以归纳为四个核心组件，即四根&quot;护栏&quot;：</p>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">flowchart</span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#E36209;--shiki-dark:#FFAB70">    A</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">&#x3C;b>上下文工程&#x3C;/b>&#x3C;br/>Context Engineering&#x3C;br/>动态知识注入</span><span style="color:#24292E;--shiki-dark:#E1E4E8">：</span><span style="color:#032F62;--shiki-dark:#9ECBFF">AGENTS.md&#x3C;br/>按需检索</span><span style="color:#24292E;--shiki-dark:#E1E4E8">：</span><span style="color:#032F62;--shiki-dark:#9ECBFF">活文档机制</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#E36209;--shiki-dark:#FFAB70">    B</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">&#x3C;b>架构约束&#x3C;/b>&#x3C;br/>Architecture Constraints&#x3C;br/>分层依赖模型</span><span style="color:#24292E;--shiki-dark:#E1E4E8">：</span><span style="color:#032F62;--shiki-dark:#9ECBFF">自动 Linter&#x3C;br/>CI 强制阻断</span><span style="color:#24292E;--shiki-dark:#E1E4E8">：</span><span style="color:#032F62;--shiki-dark:#9ECBFF">类型系统</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#E36209;--shiki-dark:#FFAB70">    C</span><span style="color:#D73A49;--shiki-dark:#F97583">([</span><span style="color:#032F62;--shiki-dark:#9ECBFF">AI Agent&#x3C;br/>智能体</span><span style="color:#D73A49;--shiki-dark:#F97583">])</span></span>
-<span class="line"><span class="line-number">5</span><span style="color:#E36209;--shiki-dark:#FFAB70">    D</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">&#x3C;b>反馈循环&#x3C;/b>&#x3C;br/>Feedback Loop&#x3C;br/>智能体审智能体</span><span style="color:#24292E;--shiki-dark:#E1E4E8">：</span><span style="color:#032F62;--shiki-dark:#9ECBFF">自动测试&#x3C;br/>CI 验证</span><span style="color:#24292E;--shiki-dark:#E1E4E8">：</span><span style="color:#032F62;--shiki-dark:#9ECBFF">错误信号回传</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">6</span><span style="color:#E36209;--shiki-dark:#FFAB70">    E</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">&#x3C;b>熵管理&#x3C;/b>&#x3C;br/>Entropy Management&#x3C;br/>定期垃圾回收</span><span style="color:#24292E;--shiki-dark:#E1E4E8">：</span><span style="color:#032F62;--shiki-dark:#9ECBFF">文档园丁&#x3C;br/>持续小额偿还技术债</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">7</span><span style="color:#24292E;--shiki-dark:#E1E4E8">    </span></span>
-<span class="line"><span class="line-number">8</span><span style="color:#E36209;--shiki-dark:#FFAB70">    A </span><span style="color:#D73A49;--shiki-dark:#F97583">-.-></span><span style="color:#E36209;--shiki-dark:#FFAB70"> C</span></span>
-<span class="line"><span class="line-number">9</span><span style="color:#E36209;--shiki-dark:#FFAB70">    B </span><span style="color:#D73A49;--shiki-dark:#F97583">-.-></span><span style="color:#E36209;--shiki-dark:#FFAB70"> C</span></span>
-<span class="line"><span class="line-number">10</span><span style="color:#E36209;--shiki-dark:#FFAB70">    D </span><span style="color:#D73A49;--shiki-dark:#F97583">-.-></span><span style="color:#E36209;--shiki-dark:#FFAB70"> C</span></span>
-<span class="line"><span class="line-number">11</span><span style="color:#E36209;--shiki-dark:#FFAB70">    E </span><span style="color:#D73A49;--shiki-dark:#F97583">-.-></span><span style="color:#E36209;--shiki-dark:#FFAB70"> C</span></span>
-<span class="line"><span class="line-number">12</span><span style="color:#24292E;--shiki-dark:#E1E4E8">    </span></span>
-<span class="line"><span class="line-number">13</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style A fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">e3f2fd</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">1976d2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">2px</span></span>
-<span class="line"><span class="line-number">14</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style B fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">f3e5f5</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">7b1fa2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">2px</span></span>
-<span class="line"><span class="line-number">15</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style C fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">1a237e</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">0d1b2a</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">2px</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">color</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fff</span></span>
-<span class="line"><span class="line-number">16</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style D fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">e8f5e9</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">388e3c</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">2px</span></span>
-<span class="line"><span class="line-number">17</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style E fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fff3e0</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">f57c00</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">2px</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">flowchart
+    A[&lt;b&gt;上下文工程&lt;/b&gt;&lt;br/&gt;Context Engineering&lt;br/&gt;动态知识注入：AGENTS.md&lt;br/&gt;按需检索：活文档机制]
+    B[&lt;b&gt;架构约束&lt;/b&gt;&lt;br/&gt;Architecture Constraints&lt;br/&gt;分层依赖模型：自动 Linter&lt;br/&gt;CI 强制阻断：类型系统]
+    C([AI Agent&lt;br/&gt;智能体])
+    D[&lt;b&gt;反馈循环&lt;/b&gt;&lt;br/&gt;Feedback Loop&lt;br/&gt;智能体审智能体：自动测试&lt;br/&gt;CI 验证：错误信号回传]
+    E[&lt;b&gt;熵管理&lt;/b&gt;&lt;br/&gt;Entropy Management&lt;br/&gt;定期垃圾回收：文档园丁&lt;br/&gt;持续小额偿还技术债]
+
+    A -.-&gt; C
+    B -.-&gt; C
+    D -.-&gt; C
+    E -.-&gt; C
+
+    style A fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    style B fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    style C fill:#1a237e,stroke:#0d1b2a,stroke-width:2px,color:#fff
+    style D fill:#e8f5e9,stroke:#388e3c,stroke-width:2px
+    style E fill:#fff3e0,stroke:#f57c00,stroke-width:2px</pre></div>
 <h3 id="1上下文工程context-engineering">1.上下文工程（Context Engineering）</h3>
 <p>就像给新员工一本详细的工作手册，<code>AGENTS.md</code> 是 AI 智能体进入代码仓库时看到的第一份指南。但这不是一本静态的说明书——上下文是稀缺资源，过多的指导反而会挤掉任务、代码和相关文档的空间，变成陈旧规则的坟场。</p>
 <p>更好的做法是：提供一个稳定、小巧的入口点，然后教 Agent 根据当前任务按需检索和拉取更多的上下文。</p>
@@ -351,75 +351,75 @@
 <p>这本质上就是<strong>把偿还技术债的动作，从一个耗时巨大的“大项目”，拆解为融入到每天工作流末尾的、自动化、可积累的“小习惯”</strong>。</p>
 <p>具体措施：定期运行后台 Codex 任务扫描偏差、更新质量等级、发起针对性重构 PR。此外还有一个专门的 <strong>Doc-gardening Agent</strong>（文档园丁代理），在后台自动扫描文档与代码之间的不一致，发现过时内容就自动提交 PR 修复——Agent 为 Agent 维护文档。</p>
 <h2 id="harness-engineering-三阶段路线图">Harness Engineering 三阶段路线图</h2>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">flowchart</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> TB</span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#D73A49;--shiki-dark:#F97583">    subgraph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> 用户开发者空间</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#D73A49;--shiki-dark:#F97583">        direction</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> LR</span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#E36209;--shiki-dark:#FFAB70">        User</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">用户自然语言需求</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">5</span><span style="color:#D73A49;--shiki-dark:#F97583">    end</span></span>
-<span class="line"><span class="line-number">6</span></span>
-<span class="line"><span class="line-number">7</span><span style="color:#D73A49;--shiki-dark:#F97583">    subgraph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Harness核心</span><span style="color:#24292E;--shiki-dark:#E1E4E8">["</span><span style="color:#E36209;--shiki-dark:#FFAB70">Harness Engineering 核心</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="color:#E36209;--shiki-dark:#FFAB70">br</span><span style="color:#24292E;--shiki-dark:#E1E4E8">/></span><span style="color:#E36209;--shiki-dark:#FFAB70">层 </span><span style="color:#24292E;--shiki-dark:#E1E4E8">· </span><span style="color:#E36209;--shiki-dark:#FFAB70">可干预 </span><span style="color:#24292E;--shiki-dark:#E1E4E8">· </span><span style="color:#E36209;--shiki-dark:#FFAB70">可优化</span><span style="color:#24292E;--shiki-dark:#E1E4E8">"]</span></span>
-<span class="line"><span class="line-number">8</span><span style="color:#E36209;--shiki-dark:#FFAB70">        direction TB</span></span>
-<span class="line"><span class="line-number">9</span></span>
-<span class="line"><span class="line-number">10</span><span style="color:#D73A49;--shiki-dark:#F97583">        subgraph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Phase1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">["</span><span style="color:#E36209;--shiki-dark:#FFAB70">Phase 1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#E36209;--shiki-dark:#FFAB70">信息层 </span><span style="color:#D73A49;--shiki-dark:#F97583">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">信息索引</span><span style="color:#D73A49;--shiki-dark:#F97583">)</span><span style="color:#24292E;--shiki-dark:#E1E4E8">"]</span></span>
-<span class="line"><span class="line-number">11</span><span style="color:#E36209;--shiki-dark:#FFAB70">            direction TB</span></span>
-<span class="line"><span class="line-number">12</span><span style="color:#E36209;--shiki-dark:#FFAB70">            P1A</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">AGENTS.md 索引地图</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">13</span><span style="color:#E36209;--shiki-dark:#FFAB70">            P1B</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">结构化文档库&#x3C;br/>docs/ 目录</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">14</span><span style="color:#E36209;--shiki-dark:#FFAB70">            P1C</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">上下文注入中间件&#x3C;br/>如: LocalContextMiddleware</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">15</span><span style="color:#E36209;--shiki-dark:#FFAB70">            P1A </span><span style="color:#D73A49;--shiki-dark:#F97583">--</span><span style="color:#032F62;--shiki-dark:#9ECBFF">> P1B </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> P1C</span></span>
-<span class="line"><span class="line-number">16</span><span style="color:#D73A49;--shiki-dark:#F97583">        end</span></span>
-<span class="line"><span class="line-number">17</span></span>
-<span class="line"><span class="line-number">18</span><span style="color:#D73A49;--shiki-dark:#F97583">        subgraph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Phase3</span><span style="color:#24292E;--shiki-dark:#E1E4E8">["</span><span style="color:#E36209;--shiki-dark:#FFAB70">Phase 3</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#E36209;--shiki-dark:#FFAB70">自动化层 </span><span style="color:#D73A49;--shiki-dark:#F97583">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">多Agent&#x3C;br/>协作</span><span style="color:#D73A49;--shiki-dark:#F97583">)</span><span style="color:#24292E;--shiki-dark:#E1E4E8">"]</span></span>
-<span class="line"><span class="line-number">19</span><span style="color:#E36209;--shiki-dark:#FFAB70">            direction TB</span></span>
-<span class="line"><span class="line-number">20</span><span style="color:#E36209;--shiki-dark:#FFAB70">            P3A</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">父Agent&#x3C;br/>任务拆解与决策</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">21</span><span style="color:#E36209;--shiki-dark:#FFAB70">            P3B1</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">子Agent 1&#x3C;br/>隔离上下文执行</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">22</span><span style="color:#E36209;--shiki-dark:#FFAB70">            P3B2</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">子Agent 2&#x3C;br/>隔离上下文执行</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">23</span><span style="color:#E36209;--shiki-dark:#FFAB70">            P3D</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">清理Agent&#x3C;br/>债务扫描与预防</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">24</span><span style="color:#E36209;--shiki-dark:#FFAB70">            P3A </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> P3B1</span></span>
-<span class="line"><span class="line-number">25</span><span style="color:#E36209;--shiki-dark:#FFAB70">            P3A </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> P3B2</span></span>
-<span class="line"><span class="line-number">26</span><span style="color:#D73A49;--shiki-dark:#F97583">        end</span></span>
-<span class="line"><span class="line-number">27</span></span>
-<span class="line"><span class="line-number">28</span><span style="color:#D73A49;--shiki-dark:#F97583">        subgraph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Phase2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">["</span><span style="color:#E36209;--shiki-dark:#FFAB70">Phase 2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#E36209;--shiki-dark:#FFAB70">约束层 </span><span style="color:#D73A49;--shiki-dark:#F97583">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">规则自动&#x3C;br/>化</span><span style="color:#D73A49;--shiki-dark:#F97583">)</span><span style="color:#24292E;--shiki-dark:#E1E4E8">"]</span></span>
-<span class="line"><span class="line-number">29</span><span style="color:#E36209;--shiki-dark:#FFAB70">            direction TB</span></span>
-<span class="line"><span class="line-number">30</span><span style="color:#E36209;--shiki-dark:#FFAB70">            P2A</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">自动化检查规则&#x3C;br/>Linter / Hooks</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">31</span><span style="color:#E36209;--shiki-dark:#FFAB70">            P2B</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">CI/CD 集成门禁</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">32</span><span style="color:#E36209;--shiki-dark:#FFAB70">            P2C</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">LoopDetectionMiddleware&#x3C;br/>PreCompletionChecklistMiddleware</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">33</span><span style="color:#E36209;--shiki-dark:#FFAB70">            P2A </span><span style="color:#D73A49;--shiki-dark:#F97583">--</span><span style="color:#032F62;--shiki-dark:#9ECBFF">> P2B </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> P2C</span></span>
-<span class="line"><span class="line-number">34</span><span style="color:#D73A49;--shiki-dark:#F97583">        end</span></span>
-<span class="line"><span class="line-number">35</span><span style="color:#D73A49;--shiki-dark:#F97583">    end</span></span>
-<span class="line"><span class="line-number">36</span></span>
-<span class="line"><span class="line-number">37</span><span style="color:#D73A49;--shiki-dark:#F97583">    subgraph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> 底层模型层</span><span style="color:#24292E;--shiki-dark:#E1E4E8">["</span><span style="color:#E36209;--shiki-dark:#FFAB70">底层模型层 </span><span style="color:#24292E;--shiki-dark:#E1E4E8">· </span><span style="color:#E36209;--shiki-dark:#FFAB70">固定不变</span><span style="color:#24292E;--shiki-dark:#E1E4E8">"]</span></span>
-<span class="line"><span class="line-number">38</span><span style="color:#E36209;--shiki-dark:#FFAB70">        direction TB</span></span>
-<span class="line"><span class="line-number">39</span><span style="color:#E36209;--shiki-dark:#FFAB70">        Model</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">基础模型&#x3C;br/>如: gpt</span><span style="color:#24292E;--shiki-dark:#E1E4E8">-</span><span style="color:#032F62;--shiki-dark:#9ECBFF">5.2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">-</span><span style="color:#032F62;--shiki-dark:#9ECBFF">codex / Grok</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">40</span><span style="color:#D73A49;--shiki-dark:#F97583">    end</span></span>
-<span class="line"><span class="line-number">41</span></span>
-<span class="line"><span class="line-number">42</span><span style="color:#D73A49;--shiki-dark:#F97583">    subgraph</span><span style="color:#E36209;--shiki-dark:#FFAB70"> 执行环境与工具</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"执行环境与工具"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">43</span><span style="color:#E36209;--shiki-dark:#FFAB70">        direction TB</span></span>
-<span class="line"><span class="line-number">44</span><span style="color:#E36209;--shiki-dark:#FFAB70">        Env</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">沙盒环境&#x3C;br/>Terminal / Harbor</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">45</span><span style="color:#E36209;--shiki-dark:#FFAB70">        Tools</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">外部Tools&#x3C;br/>read_file / 测试套件</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">46</span><span style="color:#E36209;--shiki-dark:#FFAB70">        Env </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> Tools</span></span>
-<span class="line"><span class="line-number">47</span><span style="color:#D73A49;--shiki-dark:#F97583">    end</span></span>
-<span class="line"><span class="line-number">48</span></span>
-<span class="line"><span class="line-number">49</span><span style="color:#E36209;--shiki-dark:#FFAB70">    User </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> P1A</span></span>
-<span class="line"><span class="line-number">50</span><span style="color:#E36209;--shiki-dark:#FFAB70">    P2C </span><span style="color:#D73A49;--shiki-dark:#F97583">-.->|</span><span style="color:#032F62;--shiki-dark:#9ECBFF">失败时返回精准错误</span><span style="color:#D73A49;--shiki-dark:#F97583">|</span><span style="color:#E36209;--shiki-dark:#FFAB70"> User</span></span>
-<span class="line"><span class="line-number">51</span></span>
-<span class="line"><span class="line-number">52</span><span style="color:#E36209;--shiki-dark:#FFAB70">    P1C </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> Model</span></span>
-<span class="line"><span class="line-number">53</span><span style="color:#E36209;--shiki-dark:#FFAB70">    P2B </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> Model</span></span>
-<span class="line"><span class="line-number">54</span><span style="color:#E36209;--shiki-dark:#FFAB70">    P3A </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> Model</span></span>
-<span class="line"><span class="line-number">55</span></span>
-<span class="line"><span class="line-number">56</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Model </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> Env</span></span>
-<span class="line"><span class="line-number">57</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Tools </span><span style="color:#D73A49;--shiki-dark:#F97583">-.->|</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"沉默即成功"协议&#x3C;br/>通过时仅输出</span><span style="color:#24292E;--shiki-dark:#E1E4E8">✓</span><span style="color:#D73A49;--shiki-dark:#F97583">|</span><span style="color:#E36209;--shiki-dark:#FFAB70"> P2B</span></span>
-<span class="line"><span class="line-number">58</span></span>
-<span class="line"><span class="line-number">59</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style 用户开发者空间 fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fffde7</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fbc02d</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">1px</span></span>
-<span class="line"><span class="line-number">60</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style User fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fff</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">999</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">1px</span></span>
-<span class="line"><span class="line-number">61</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style Harness核心 fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">e1f5fe</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">0288d1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">2px</span></span>
-<span class="line"><span class="line-number">62</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style Phase1 fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">e8f5e9</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">388e3c</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">1px</span></span>
-<span class="line"><span class="line-number">63</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style Phase3 fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">f3e5f5</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">7b1fa2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">1px</span></span>
-<span class="line"><span class="line-number">64</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style Phase2 fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fff3e0</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">f57c00</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">1px</span></span>
-<span class="line"><span class="line-number">65</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style 底层模型层 fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fffde7</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fbc02d</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">1px</span></span>
-<span class="line"><span class="line-number">66</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style Model fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fff</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">999</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">1px</span></span>
-<span class="line"><span class="line-number">67</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style 执行环境与工具 fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fffde7</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fbc02d</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">1px</span></span>
-<span class="line"><span class="line-number">68</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style Env fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fff</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">999</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">1px</span></span>
-<span class="line"><span class="line-number">69</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style Tools fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fff</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">999</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">1px</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">flowchart TB
+    subgraph 用户开发者空间
+        direction LR
+        User[用户自然语言需求]
+    end
+
+    subgraph Harness核心[&quot;Harness Engineering 核心&lt;br/&gt;层 · 可干预 · 可优化&quot;]
+        direction TB
+
+        subgraph Phase1[&quot;Phase 1: 信息层 (信息索引)&quot;]
+            direction TB
+            P1A[AGENTS.md 索引地图]
+            P1B[结构化文档库&lt;br/&gt;docs/ 目录]
+            P1C[上下文注入中间件&lt;br/&gt;如: LocalContextMiddleware]
+            P1A --&gt; P1B --&gt; P1C
+        end
+
+        subgraph Phase3[&quot;Phase 3: 自动化层 (多Agent&lt;br/&gt;协作)&quot;]
+            direction TB
+            P3A[父Agent&lt;br/&gt;任务拆解与决策]
+            P3B1[子Agent 1&lt;br/&gt;隔离上下文执行]
+            P3B2[子Agent 2&lt;br/&gt;隔离上下文执行]
+            P3D[清理Agent&lt;br/&gt;债务扫描与预防]
+            P3A --&gt; P3B1
+            P3A --&gt; P3B2
+        end
+
+        subgraph Phase2[&quot;Phase 2: 约束层 (规则自动&lt;br/&gt;化)&quot;]
+            direction TB
+            P2A[自动化检查规则&lt;br/&gt;Linter / Hooks]
+            P2B[CI/CD 集成门禁]
+            P2C[LoopDetectionMiddleware&lt;br/&gt;PreCompletionChecklistMiddleware]
+            P2A --&gt; P2B --&gt; P2C
+        end
+    end
+
+    subgraph 底层模型层[&quot;底层模型层 · 固定不变&quot;]
+        direction TB
+        Model[基础模型&lt;br/&gt;如: gpt-5.2-codex / Grok]
+    end
+
+    subgraph 执行环境与工具[&quot;执行环境与工具&quot;]
+        direction TB
+        Env[沙盒环境&lt;br/&gt;Terminal / Harbor]
+        Tools[外部Tools&lt;br/&gt;read_file / 测试套件]
+        Env --&gt; Tools
+    end
+
+    User --&gt; P1A
+    P2C -.-&gt;|失败时返回精准错误| User
+
+    P1C --&gt; Model
+    P2B --&gt; Model
+    P3A --&gt; Model
+
+    Model --&gt; Env
+    Tools -.-&gt;|&quot;沉默即成功&quot;协议&lt;br/&gt;通过时仅输出✓| P2B
+
+    style 用户开发者空间 fill:#fffde7,stroke:#fbc02d,stroke-width:1px
+    style User fill:#fff,stroke:#999,stroke-width:1px
+    style Harness核心 fill:#e1f5fe,stroke:#0288d1,stroke-width:2px
+    style Phase1 fill:#e8f5e9,stroke:#388e3c,stroke-width:1px
+    style Phase3 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:1px
+    style Phase2 fill:#fff3e0,stroke:#f57c00,stroke-width:1px
+    style 底层模型层 fill:#fffde7,stroke:#fbc02d,stroke-width:1px
+    style Model fill:#fff,stroke:#999,stroke-width:1px
+    style 执行环境与工具 fill:#fffde7,stroke:#fbc02d,stroke-width:1px
+    style Env fill:#fff,stroke:#999,stroke-width:1px
+    style Tools fill:#fff,stroke:#999,stroke-width:1px</pre></div>
 <p>这个三阶段路线图，是目前将<strong>Harness Engineering</strong>从理念落地为实践的最清晰、最可操作的指南之一。它精准地捕捉到了从“信息混乱”到“自动化治理”的渐进式演进路径，每一步都为下一步打下基础。</p>
 <p>业界在以下六个方面已形成明确共识：</p>
 <table>
@@ -465,20 +465,20 @@
 </table>
 <h2 id="harness-与传统框架的关系">Harness 与传统框架的关系</h2>
 <p>Harness 不是 SDK、脚手架或 Agent 框架的替代品，而是<strong>位于它们之上的一层</strong>：</p>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">flowchart</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> TB</span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#E36209;--shiki-dark:#FFAB70">	A</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">Harness Layer</span><span style="color:#24292E;--shiki-dark:#E1E4E8">（</span><span style="color:#032F62;--shiki-dark:#9ECBFF">驾驭层</span><span style="color:#24292E;--shiki-dark:#E1E4E8">）</span><span style="color:#032F62;--shiki-dark:#9ECBFF">&#x3C;br/>约束 </span><span style="color:#24292E;--shiki-dark:#E1E4E8">· </span><span style="color:#032F62;--shiki-dark:#9ECBFF">反馈循环 </span><span style="color:#24292E;--shiki-dark:#E1E4E8">· </span><span style="color:#032F62;--shiki-dark:#9ECBFF">上下文工程 </span><span style="color:#24292E;--shiki-dark:#E1E4E8">· </span><span style="color:#032F62;--shiki-dark:#9ECBFF">熵管理 </span><span style="color:#24292E;--shiki-dark:#E1E4E8">· </span><span style="color:#032F62;--shiki-dark:#9ECBFF">生命周期管理</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#E36209;--shiki-dark:#FFAB70">	B</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">框架层 &#x3C;br/>Agent Frameworks</span><span style="color:#24292E;--shiki-dark:#E1E4E8">（</span><span style="color:#032F62;--shiki-dark:#9ECBFF">LangGraph / AutoGen / CrewAI</span><span style="color:#24292E;--shiki-dark:#E1E4E8">）</span><span style="color:#032F62;--shiki-dark:#9ECBFF">&#x3C;br/>智能体定义 </span><span style="color:#24292E;--shiki-dark:#E1E4E8">· </span><span style="color:#032F62;--shiki-dark:#9ECBFF">消息路由 </span><span style="color:#24292E;--shiki-dark:#E1E4E8">· </span><span style="color:#032F62;--shiki-dark:#9ECBFF">任务生命周期 </span><span style="color:#24292E;--shiki-dark:#E1E4E8">· </span><span style="color:#032F62;--shiki-dark:#9ECBFF">依赖管理</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#E36209;--shiki-dark:#FFAB70">	C</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">SDK层 &#x3C;br/>SDK / API</span><span style="color:#24292E;--shiki-dark:#E1E4E8">（</span><span style="color:#032F62;--shiki-dark:#9ECBFF">OpenAI / Anthropic / Gemini</span><span style="color:#24292E;--shiki-dark:#E1E4E8">）</span><span style="color:#032F62;--shiki-dark:#9ECBFF">&#x3C;br/>模型调用 </span><span style="color:#24292E;--shiki-dark:#E1E4E8">· </span><span style="color:#032F62;--shiki-dark:#9ECBFF">工具注册 </span><span style="color:#24292E;--shiki-dark:#E1E4E8">· </span><span style="color:#032F62;--shiki-dark:#9ECBFF">流式输出</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">5</span><span style="color:#E36209;--shiki-dark:#FFAB70">	D</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">模型层 &#x3C;br/>Foundation Model</span><span style="color:#24292E;--shiki-dark:#E1E4E8">（</span><span style="color:#032F62;--shiki-dark:#9ECBFF">GPT / Claude / Gemini / DeepSeek</span><span style="color:#24292E;--shiki-dark:#E1E4E8">）</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">6</span></span>
-<span class="line"><span class="line-number">7</span><span style="color:#E36209;--shiki-dark:#FFAB70">    A </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> B</span></span>
-<span class="line"><span class="line-number">8</span><span style="color:#E36209;--shiki-dark:#FFAB70">    B </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> C</span></span>
-<span class="line"><span class="line-number">9</span><span style="color:#E36209;--shiki-dark:#FFAB70">    C </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> D</span></span>
-<span class="line"><span class="line-number">10</span><span style="color:#24292E;--shiki-dark:#E1E4E8">    </span></span>
-<span class="line"><span class="line-number">11</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style A fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fff3e0</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">f57c00</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">2px</span></span>
-<span class="line"><span class="line-number">12</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style B fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">f3e5f5</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">7b1fa2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">2px</span></span>
-<span class="line"><span class="line-number">13</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style C fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">e3f2fd</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">1976d2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">2px</span></span>
-<span class="line"><span class="line-number">14</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style D fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">e8f5e9</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">388e3c</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">2px</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">flowchart TB
+    A[Harness Layer（驾驭层）&lt;br/&gt;约束 · 反馈循环 · 上下文工程 · 熵管理 · 生命周期管理]
+    B[框架层 &lt;br/&gt;Agent Frameworks（LangGraph / AutoGen / CrewAI）&lt;br/&gt;智能体定义 · 消息路由 · 任务生命周期 · 依赖管理]
+    C[SDK层 &lt;br/&gt;SDK / API（OpenAI / Anthropic / Gemini）&lt;br/&gt;模型调用 · 工具注册 · 流式输出]
+    D[模型层 &lt;br/&gt;Foundation Model（GPT / Claude / Gemini / DeepSeek）]
+
+    A --&gt; B
+    B --&gt; C
+    C --&gt; D
+
+    style A fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    style B fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    style C fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    style D fill:#e8f5e9,stroke:#388e3c,stroke-width:2px</pre></div>
 <p>传统框架解决的是<strong>如何构建 AI 智能体</strong>，而驾驭层解决的是完全不同的问题：<strong>智能体如何可靠地运行</strong>。</p>
 <p>模型正在逐渐吸收框架约 80% 的功能（智能体定义、消息路由、任务生命周期……），但剩余 20%——<strong>持久化、确定性重放、成本控制、可观测性、错误恢复</strong>——正是驾驭层存在的价值。</p>
     </div>
@@ -506,5 +506,6 @@
 
   <script src="/assets/js/theme.js"></script>
   <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/mermaid.js" defer></script>
 </body>
 </html>

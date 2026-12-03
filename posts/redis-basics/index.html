@@ -31,9 +31,9 @@
 
   <link href="/assets/images/suhan.png" rel="icon">
   <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="/assets/css/themes.css?v=1eb77a0cb0" rel="stylesheet">
-  <link href="/assets/css/main.css?v=1eb77a0cb0" rel="stylesheet">
-  <link href="/assets/css/markdown.css?v=1eb77a0cb0" rel="stylesheet">
+  <link href="/assets/css/themes.css?v=3b4463b8c8" rel="stylesheet">
+  <link href="/assets/css/main.css?v=3b4463b8c8" rel="stylesheet">
+  <link href="/assets/css/markdown.css?v=3b4463b8c8" rel="stylesheet">
   <link href="/assets/vendor/katex/katex.min.css" rel="stylesheet">
 </head>
 <body>
@@ -194,16 +194,16 @@
 <h2 id="1缓存雪崩">1、缓存雪崩</h2>
 <p><strong>【简】批量缓存失效，数据库压力骤增。</strong></p>
 <p>我们在写入缓存的时候，一般会给这个缓存设置一个过期时间。“缓存雪崩”就像是一个大雪山突然崩塌一样，所有的数据都一下子全都过期了，导致系统的缓存全部消失，系统需要重新从数据库加载所有的数据。这个过程会让系统瞬间承受巨大的压力，可能导致整个系统崩溃，无法继续服务。</p>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">sequenceDiagram</span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#D73A49;--shiki-dark:#F97583">    participant</span><span style="color:#E36209;--shiki-dark:#FFAB70"> 应用</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#D73A49;--shiki-dark:#F97583">    participant</span><span style="color:#E36209;--shiki-dark:#FFAB70"> redis</span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#D73A49;--shiki-dark:#F97583">    participant</span><span style="color:#E36209;--shiki-dark:#FFAB70"> MySQL</span></span>
-<span class="line"><span class="line-number">5</span></span>
-<span class="line"><span class="line-number">6</span><span style="color:#E36209;--shiki-dark:#FFAB70">    应用</span><span style="color:#D73A49;--shiki-dark:#F97583">->></span><span style="color:#E36209;--shiki-dark:#FFAB70">redis</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 从缓存读取数据</span></span>
-<span class="line"><span class="line-number">7</span><span style="color:#E36209;--shiki-dark:#FFAB70">    redis</span><span style="color:#D73A49;--shiki-dark:#F97583">-->></span><span style="color:#E36209;--shiki-dark:#FFAB70">应用</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 缓存不存在</span></span>
-<span class="line"><span class="line-number">8</span><span style="color:#E36209;--shiki-dark:#FFAB70">    应用</span><span style="color:#D73A49;--shiki-dark:#F97583">->></span><span style="color:#E36209;--shiki-dark:#FFAB70">MySQL</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 从数据库读取数据</span></span>
-<span class="line"><span class="line-number">9</span><span style="color:#E36209;--shiki-dark:#FFAB70">    MySQL</span><span style="color:#D73A49;--shiki-dark:#F97583">-->></span><span style="color:#E36209;--shiki-dark:#FFAB70">应用</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 返回数据库的数据</span></span>
-<span class="line"><span class="line-number">10</span><span style="color:#E36209;--shiki-dark:#FFAB70">    应用</span><span style="color:#D73A49;--shiki-dark:#F97583">->></span><span style="color:#E36209;--shiki-dark:#FFAB70">redis</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 将数据加载到缓存</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">sequenceDiagram
+    participant 应用
+    participant redis
+    participant MySQL
+
+    应用-&gt;&gt;redis: 从缓存读取数据
+    redis--&gt;&gt;应用: 缓存不存在
+    应用-&gt;&gt;MySQL: 从数据库读取数据
+    MySQL--&gt;&gt;应用: 返回数据库的数据
+    应用-&gt;&gt;redis: 将数据加载到缓存</pre></div>
 <ul>
 <li><strong>发生缓存雪崩的原因</strong>通常有两个：<strong>大量数据同时过期</strong>和<strong>Redis故障宕机</strong>。</li>
 </ul>
@@ -311,5 +311,6 @@
 
   <script src="/assets/js/theme.js"></script>
   <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/mermaid.js" defer></script>
 </body>
 </html>

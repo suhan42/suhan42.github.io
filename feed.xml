@@ -7,6 +7,22 @@
     <description>Suhan 的个人博客</description>
     <language>zh-CN</language>
     <item>
+      <title>RelayKit：Go 模块在四种LLM大模型协议间完成请求、响应与流式转换</title>
+      <link>https://suhan42.github.io/posts/relaykit/</link>
+      <guid>https://suhan42.github.io/posts/relaykit/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>RelayKit 是 new-api 拆出的独立 Go 模块，在 OpenAI Chat Completions、OpenAI Responses、Anthropic Messages 与 Gemini generateContent 之间完成请求、响应和流式转换。</description>
+      <category>it</category>
+    </item>
+    <item>
+      <title>权限模型：从ACL到RBAC、ABAC、PBAC，到权限设计落地</title>
+      <link>https://suhan42.github.io/posts/permission-model/</link>
+      <guid>https://suhan42.github.io/posts/permission-model/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>从 ACL 的维护痛点出发，梳理 RBAC、ABAC、PBAC 的适用边界，并落到权限模型与数据权限的设计取舍。</description>
+      <category>it</category>
+    </item>
+    <item>
       <title>数据库基础</title>
       <link>https://suhan42.github.io/posts/database-basics/</link>
       <guid>https://suhan42.github.io/posts/database-basics/</guid>
@@ -380,7 +396,7 @@
       <guid>https://suhan42.github.io/posts/cost-classification/</guid>
       <pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
       <description>说明工业产品成本的六项构成，以及固定成本、可变成本、显性成本和隐性成本等分类。</description>
-      <category>it</category>
+      <category>essay</category>
     </item>
     <item>
       <title>Docker 使用</title>
