@@ -18,3 +18,7 @@
 *.woff2 binary
 *.mp4 binary
 *.mp3 binary
+
+# 第三方许可证文本固定 LF，避免 core.autocrlf 在检出时改写
+LICENSE text eol=lf
+THIRD_PARTY_NOTICES text eol=lf

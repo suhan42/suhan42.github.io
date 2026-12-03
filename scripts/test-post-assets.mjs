@@ -132,7 +132,7 @@ try {
   );
   assert(getPostSubcategory(bundlePost, null, postsDir) === "", "未声明 subcategory 的中文目录不应派生子分类");
   assert(
-    getPostSubcategory(bundlePost, { subcategory: "flowchart" }, postsDir) === "flowchart",
+    getPostSubcategory(bundlePost, { subcategory: "design" }, postsDir) === "design",
     "front matter 的 subcategory 应覆盖目录推断"
   );
 

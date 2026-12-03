@@ -21,6 +21,10 @@
 - 新增 `npm run test:mermaid`，用 Playwright Chromium 验证 SVG 渲染、语法错误和主题切换；7 篇含 Mermaid 的文章共 47 个图全部通过。
 - 文档同步：README、AGENTS、architecture、operations 更新 Mermaid 写作方式、vendor 边界和发布命令。
 
+### 开发依赖升级
+
+- `ws` 从 8.22.1 升到 8.23.1，修复 `npm audit` 报出的 WebSocket 内存耗尽 DoS 告警；当前 `npm audit` 为 0 漏洞。
+
 ## 2026-11-19
 
 ### 文档收敛
