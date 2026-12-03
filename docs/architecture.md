@@ -1,6 +1,6 @@
 # 站点架构
 
-更新时间：2026-11-19
+更新时间：2026-12-03
 
 本文是当前站点架构、目录职责、内容数据模型、模板体系、构建输出、路由规则和 GitHub Pages 发布边界的唯一事实来源。构建发布流程见 [operations.md](operations.md)，历史迁移计划和阶段证据见 [archive/2026-11-migration/](archive/2026-11-migration/)。
 
@@ -90,7 +90,8 @@ suhan42.github.io/
 │  │  │  ├─ *.md
 │  │  │  └─ 文章型 *.html
 │  │  ├─ pages/
-│  │  │  └─ about.html
+│  │  │  ├─ about.html
+│  │  │  └─ works.html
 │  │  └─ custom/
 │  │     ├─ divergence.html
 │  │     └─ fireworks.html
@@ -238,13 +239,13 @@ base.njk
 └─ partials/site-footer.njk
 ```
 
-`index.njk` 使用 Eleventy pagination，每页显示十篇 published 文章。第 1 页输出 `/`，后续页输出 `/page/2/`、`/page/3/`。`post.njk` 通过 `posts.11tydata.json` 应用，输出标题、日期、分类、标签、可收起的自动目录和正文阅读线；桌面端收起目录后正文从 880px 扩展到 1000px。`category.njk` 与 `tag.njk` 分别生成分类页和标签页，`archive.njk` 按年份归档，`404.njk` 输出站点骨架下的错误页。
+`index.njk` 使用 Eleventy pagination，每页显示十篇 published 文章。第 1 页输出 `/`，后续页输出 `/page/2/`、`/page/3/`。`post.njk` 通过 `posts.11tydata.json` 应用，输出标题、日期、分类、标签、可收起的自动目录和正文阅读线；桌面端收起目录后正文从 880px 扩展到 1000px。`category.njk` 与 `tag.njk` 分别生成分类页和标签页，`archive.njk` 按年份归档，`404.njk` 输出站点骨架下的错误页。`src/content/pages/works.html` 输出 `/works/`，直接读取 `custom-pages.json` 渲染作品索引，不维护第二份作品元数据。
 
-首页主内容以 hero 和 Latest 两个分区组织，Works 移入右侧栏做紧凑索引。特殊页数据来自 `custom-pages.json`，文章数据来自 `collections.publishedPosts`，home 与侧栏不硬编码内容：
+首页主内容以 hero 和 Latest 两个分区组织，Works 同时保留在右侧栏做紧凑索引，并由 `/works/` 提供完整索引。特殊页数据来自 `custom-pages.json`，文章数据来自 `collections.publishedPosts`，home、侧栏和作品集页不硬编码内容：
 
 ```text
 ┌──────────────────────────────────────────────────────┐
-│ Suhan                          Home IT ACGN About  ◐ │
+│ Suhan                  Home IT ACGN │ Works About ◐ │
 ├───────────────────────────────────────────┬──────────┤
 │ 夜里读书，纸上写笔记，偶尔做一点小作品。       │ Works    │
 │ 这里是 suhan 的个人博客……                     │ DM/NY    │
@@ -288,6 +289,7 @@ base.njk
 | 子分类页 | `/categories/{category}/{subcategory}/` |
 | 标签页 | `/tags/{tag}/` |
 | 归档页 | `/archive/` |
+| 作品集页 | `/works/` |
 | 关于页 | `/about/` |
 | 自定义页 | `/custom/{name}/` |
 | RSS | `/feed.xml` |

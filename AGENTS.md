@@ -42,7 +42,7 @@
 |---|---|---|
 | `src/content/posts/` | 文章源，`.md` 和文章型 `.html` | 是 |
 | `src/content/custom/` | 独立特殊页，完整 HTML 文档 | 否 |
-| `src/content/pages/` | About 等固定页面 | 否 |
+| `src/content/pages/` | About、Works 等固定页面 | 否 |
 | `src/_includes/layouts/` | 布局模板 | 否 |
 | `src/_includes/partials/` | 可复用组件模板 | 否 |
 | `src/_data/` | 站点配置、分类展示名和特殊页元数据 | 否 |
@@ -84,6 +84,7 @@ status: published 或 draft
 | 标签页 | `/tags/{tag}/` |
 | 特殊页 | `/custom/{slug}/` |
 | 归档页 | `/archive/` |
+| 作品集页 | `/works/` |
 | 关于页 | `/about/` |
 
 旧 URL 的跳转策略见 `docs/content.md`。

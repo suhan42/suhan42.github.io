@@ -9,6 +9,7 @@
     { "label": "Essay", "url": "/categories/essay/" },
     { "label": "IT", "url": "/categories/it/" },
     { "label": "ACGN", "url": "/categories/acgn/" },
+    { "label": "Works", "url": "/works/", "separator": true },
     { "label": "About", "url": "/about/" }
   ],
   "social": {

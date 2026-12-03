@@ -10,7 +10,7 @@
       <ul class="nav-links">
         {% for item in site.nav %}
         {% set active = item.url | isNavActive(page.url, category) %}
-        <li><a href="{{ item.url }}" class="nav-link{% if active %} is-active{% endif %}"{% if active %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        <li{% if item.separator %} class="nav-group-start"{% endif %}><a href="{{ item.url }}" class="nav-link{% if active %} is-active{% endif %}"{% if active %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
         {% endfor %}
       </ul>
     </nav>
@@ -39,7 +39,9 @@
         <nav class="mobile-menu" aria-label="移动导航">
           {% for item in site.nav %}
           {% set active = item.url | isNavActive(page.url, category) %}
-          <a href="{{ item.url }}"{% if active %} class="is-active" aria-current="page"{% endif %}>{{ item.label }}</a>
+          {% set mobileClass = "nav-group-start" if item.separator else "" %}
+          {% set mobileClass = mobileClass + (" is-active" if active else "") %}
+          <a href="{{ item.url }}"{% if mobileClass %} class="{{ mobileClass | trim }}"{% endif %}{% if active %} aria-current="page"{% endif %}>{{ item.label }}</a>
           {% endfor %}
           <a href="/archive/"{% if page.url == "/archive/" %} class="is-active" aria-current="page"{% endif %}>Archive</a>
         </nav>

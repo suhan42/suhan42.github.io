@@ -15,6 +15,14 @@
 | 子分类（front matter 声明） | 11（`ai`、`blog`、`database`、`design`、`docker`、`git`、`linux`、`llm`、`markdown`、`operations-research`、`rag`） |
 | 标签页 | 18 |
 | 独立特殊页 | 2 |
+| 固定页面 | 2（`/about/`、`/works/`） |
+
+## 固定页面
+
+| 源文件 | 页面 | 路由 |
+|---|---|---|
+| `src/content/pages/about.html` | About | `/about/` |
+| `src/content/pages/works.html` | Works | `/works/` |
 
 ## 文章源
 
@@ -131,7 +139,7 @@
 
 ## 独立特殊页
 
-这些页面不进入文章集合，不参与文章排序、RSS 和搜索索引；首页展示元数据集中在 `src/_data/custom-pages.json`。
+这些页面不进入文章集合，不参与文章排序、RSS 和搜索索引；首页、右侧栏和 `/works/` 展示元数据集中在 `src/_data/custom-pages.json`。
 
 | 源文件 | 标题 | 路由 | 分类 | 状态 | 备注 |
 |---|---|---|---|---|---|
@@ -167,7 +175,7 @@ GitHub Pages 只能托管静态文件，不能配置 HTTP 301。旧 URL 跳转�
 | `/page/3/` | 静态跳转页 | `/page/2/` | √ | 首页改为每页 10 篇后不再生成，回退到当前末页 |
 | `/page/4/` | 静态跳转页 | `/page/2/` | √ | 首页改为每页 10 篇后不再生成，回退到当前末页 |
 
-目标路由约束：文章统一使用 `/posts/{slug}/`，特殊页统一使用 `/custom/{slug}/`，slug 只允许小写英文、数字和连字符；跳转页只会在目标不存在时生成，未来分页恢复为真实页面时不会覆盖。
+目标路由约束：文章统一使用 `/posts/{slug}/`，特殊页统一使用 `/custom/{slug}/`，固定页面使用显式 `permalink`，slug 只允许小写英文、数字和连字符；跳转页只会在目标不存在时生成，未来分页恢复为真实页面时不会覆盖。
 
 ## 待确认项
 

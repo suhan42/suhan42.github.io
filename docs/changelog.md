@@ -4,6 +4,14 @@
 
 ## 2026-12-03
 
+### Works 作品集入口
+
+- 顶部导航新增 `Works`，连接站内 `/works/`，桌面和移动导航继续共用 `src/_data/site.json` 的同一份配置。
+- 导航按内容分类与站点功能分组，`ACGN` 与 `Works` 之间加入数据驱动的分隔线，移动菜单同步使用断线分隔。
+- 新增 `src/content/pages/works.html`，直接读取 `custom-pages.json` 渲染 Divergence Meter 和 Happy New Year 两件现有作品，不维护第二份作品元数据。
+- 新增作品索引的响应式布局：桌面双列、窄屏单列，作品卡沿用右侧栏的印章和主题材质色。
+- 验证结果：`validate:content` 通过 63 个文件，`build` 生成 111 个模板文件、121 个 HTML 页面，`validate:output` 链接和资源完整。
+
 ### 分类调整与新增文章
 
 - `flowchart` 子分类更名为 `design`：目录 `src/content/posts/flowchart/` 改为 `src/content/posts/design/`，`category-labels.json` 展示名改为“设计”，程序流程图图片命名空间从 `assets/images/flowchart/` 迁到 `assets/images/design/`，正文 9 处引用同步改写。

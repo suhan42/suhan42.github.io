@@ -1,0 +1,30 @@
+---
+layout: layouts/base.njk
+title: Works
+description: suhan 的交互作品索引，收录独立于文章流的手作页面。
+permalink: /works/
+---
+
+<section class="works-page">
+  <div class="post-meta">
+    <span class="post-category">works</span>
+    <span>{{ customPages.length }} 件作品</span>
+  </div>
+
+  <h1 class="post-title">Works</h1>
+  <p class="works-intro">这里收集独立于文章流的手作页面：交互实验、节令小玩意，以及未来不适合塞进博客正文的作品。</p>
+
+  <div class="works-grid">
+    {% for work in customPages %}
+    <a href="{{ work.url }}" class="work-card" data-accent="{{ work.accent }}">
+      <span class="work-card-mark" aria-hidden="true">{{ work.mark }}</span>
+      <span class="work-card-copy">
+        <span class="work-card-kind">{{ work.kind }} · {{ work.category }}</span>
+        <span class="work-card-title">{{ work.title }}</span>
+        <span class="work-card-note">{{ work.note }}</span>
+      </span>
+      <span class="work-card-arrow bi bi-arrow-up-right" aria-hidden="true"></span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
