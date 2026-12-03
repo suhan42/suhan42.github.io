@@ -4,6 +4,11 @@
 
 ## 2026-12-03
 
+### RSS 与 sitemap XML 声明修复
+
+- 删除 `src/feed.njk` 和 `src/sitemap.njk` front matter 后的空行，修复构建产物以换行开头、浏览器报 `XML declaration allowed only at the start of the document` 的问题。
+- `validate:output` 新增 XML 文件头检查，要求 `feed.xml` 和 `sitemap.xml` 的 XML 声明必须位于第一行，前面不能有空白或 BOM。
+
 ### Works 作品集入口
 
 - 顶部导航新增 `Works`，连接站内 `/works/`，桌面和移动导航继续共用 `src/_data/site.json` 的同一份配置。

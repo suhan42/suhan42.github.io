@@ -122,6 +122,19 @@ if (!existsSync(katexFontsDir) || readdirSync(katexFontsDir).length === 0) {
   errors.push('site/assets/vendor/katex/fonts: KaTeX 字体缺失');
 }
 
+// RSS 和 sitemap 必须以 XML 声明开头，前面不能有换行或 BOM，否则浏览器会拒绝解析。
+for (const xmlFile of ['feed.xml', 'sitemap.xml']) {
+  const xmlPath = join(SITE_DIR, xmlFile);
+  if (!existsSync(xmlPath)) {
+    errors.push(`site/${xmlFile}: 文件缺失`);
+    continue;
+  }
+  const content = readFileSync(xmlPath, 'utf8');
+  if (!content.startsWith('<?xml version="1.0" encoding="UTF-8"?>')) {
+    errors.push(`site/${xmlFile}: XML 声明必须位于文件第一行，且前面不能有空白或 BOM`);
+  }
+}
+
 // 检查 published 文章页与内容源一致；draft 页面可以生成，但不能混入 published 集合。
 const postsDir = join(SITE_DIR, 'posts');
 const postDirs = readdirSync(postsDir, { withFileTypes: true }).filter(e => e.isDirectory());
