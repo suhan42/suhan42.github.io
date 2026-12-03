@@ -16,6 +16,7 @@ import markPlugin from "./scripts/markdown-it-mark.mjs";
 import markdownItKatex from "./scripts/markdown-it-katex.mjs";
 import markdownItSubSup from "./scripts/markdown-it-subsup.mjs";
 import markdownItGithubAlerts from "./scripts/markdown-it-github-alerts.mjs";
+import markdownItMermaid from "./scripts/markdown-it-mermaid.mjs";
 
 const customPages = JSON.parse(readFileSync(new URL("./src/_data/custom-pages.json", import.meta.url), "utf8"));
 const categoryLabels = JSON.parse(readFileSync(new URL("./src/_data/category-labels.json", import.meta.url), "utf8"));
@@ -194,6 +195,7 @@ export default function (eleventyConfig) {
     md.use(markdownItKatex);
     md.use(markdownItSubSup);
     md.use(markdownItGithubAlerts);
+    md.use(markdownItMermaid);
     md.options.highlight = highlightCode;
   });
 

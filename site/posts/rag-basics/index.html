@@ -31,9 +31,9 @@
 
   <link href="/assets/images/suhan.png" rel="icon">
   <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="/assets/css/themes.css?v=1eb77a0cb0" rel="stylesheet">
-  <link href="/assets/css/main.css?v=1eb77a0cb0" rel="stylesheet">
-  <link href="/assets/css/markdown.css?v=1eb77a0cb0" rel="stylesheet">
+  <link href="/assets/css/themes.css?v=3b4463b8c8" rel="stylesheet">
+  <link href="/assets/css/main.css?v=3b4463b8c8" rel="stylesheet">
+  <link href="/assets/css/markdown.css?v=3b4463b8c8" rel="stylesheet">
   <link href="/assets/vendor/katex/katex.min.css" rel="stylesheet">
 </head>
 <body>
@@ -169,30 +169,30 @@
 <p>下图展示了 RAG 的完整请求流程：</p>
 <p><img src="/assets/images/rag-basics/RAG%E6%B5%81%E7%A8%8B.png" alt="RAG流程"></p>
 <p>三个核心阶段：</p>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">flowchart</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> LR</span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#D73A49;--shiki-dark:#F97583">    subgraph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> 知识库</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#E36209;--shiki-dark:#FFAB70">        VectorDB</span><span style="color:#D73A49;--shiki-dark:#F97583">[(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"向量数据库"</span><span style="color:#D73A49;--shiki-dark:#F97583">)]</span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#D73A49;--shiki-dark:#F97583">    end</span></span>
-<span class="line"><span class="line-number">5</span></span>
-<span class="line"><span class="line-number">6</span><span style="color:#E36209;--shiki-dark:#FFAB70">    UserQuestion</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"用户提问"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">7</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Retrieval</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"检索 Retrieval"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">8</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Augmentation</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"增强 Augmentation"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">9</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Generation</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"生成 Generation"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">10</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Answer</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"返回答案"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">11</span></span>
-<span class="line"><span class="line-number">12</span><span style="color:#E36209;--shiki-dark:#FFAB70">    UserQuestion </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> Retrieval</span></span>
-<span class="line"><span class="line-number">13</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Retrieval </span><span style="color:#D73A49;--shiki-dark:#F97583">&#x3C;--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> VectorDB</span></span>
-<span class="line"><span class="line-number">14</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Retrieval </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> Augmentation</span></span>
-<span class="line"><span class="line-number">15</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Augmentation </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> Generation</span></span>
-<span class="line"><span class="line-number">16</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Generation </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> Answer</span></span>
-<span class="line"><span class="line-number">17</span></span>
-<span class="line"><span class="line-number">18</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style 知识库 fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fef9c3</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ca8a04</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#E36209;--shiki-dark:#FFAB70">5px</span></span>
-<span class="line"><span class="line-number">19</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style VectorDB fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">e0e7ff</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">4f46e5</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">2px</span></span>
-<span class="line"><span class="line-number">20</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style UserQuestion fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ede9fe</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">7c3aed</span></span>
-<span class="line"><span class="line-number">21</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style Retrieval fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ede9fe</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">7c3aed</span></span>
-<span class="line"><span class="line-number">22</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style Augmentation fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ede9fe</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">7c3aed</span></span>
-<span class="line"><span class="line-number">23</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style Generation fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ede9fe</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">7c3aed</span></span>
-<span class="line"><span class="line-number">24</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style Answer fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ede9fe</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">7c3aed</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">flowchart LR
+    subgraph 知识库
+        VectorDB[(&quot;向量数据库&quot;)]
+    end
+
+    UserQuestion[&quot;用户提问&quot;]
+    Retrieval[&quot;检索 Retrieval&quot;]
+    Augmentation[&quot;增强 Augmentation&quot;]
+    Generation[&quot;生成 Generation&quot;]
+    Answer[&quot;返回答案&quot;]
+
+    UserQuestion --&gt; Retrieval
+    Retrieval &lt;--&gt; VectorDB
+    Retrieval --&gt; Augmentation
+    Augmentation --&gt; Generation
+    Generation --&gt; Answer
+
+    style 知识库 fill:#fef9c3,stroke:#ca8a04,stroke-width:1.5px
+    style VectorDB fill:#e0e7ff,stroke:#4f46e5,stroke-width:2px
+    style UserQuestion fill:#ede9fe,stroke:#7c3aed
+    style Retrieval fill:#ede9fe,stroke:#7c3aed
+    style Augmentation fill:#ede9fe,stroke:#7c3aed
+    style Generation fill:#ede9fe,stroke:#7c3aed
+    style Answer fill:#ede9fe,stroke:#7c3aed</pre></div>
 <p>文档清洗、切分、向量化、索引、召回、重排。</p>
 <p>上下文构造、答案生成、引用溯源。</p>
 <p>BM25、向量检索、Hybrid Search、reranker 的作用边界要清楚。</p>
@@ -551,105 +551,105 @@
 <p><a href="https://www.smallyoung.cn/docs/006-RAG%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA%E7%94%9F%E6%88%90%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97">RAG 检索增强生成入门指南 | SmallYoung</a></p>
 </blockquote>
 <p>RAG 技术形成了一个<strong>多维度演进的技术体系</strong>，从基础架构到专项优化，每个方向都在解决特定的核心问题。下图展示了完整的技术演进脉络：</p>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">flowchart</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> TB</span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#D73A49;--shiki-dark:#F97583">    subgraph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> 基础架构层</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#E36209;--shiki-dark:#FFAB70">        NaiveRAG</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Naive RAG"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#E36209;--shiki-dark:#FFAB70">        AdvancedRAG</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Advanced RAG"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">5</span><span style="color:#E36209;--shiki-dark:#FFAB70">        ModularRAG</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Modular RAG"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">6</span><span style="color:#D73A49;--shiki-dark:#F97583">    end</span></span>
-<span class="line"><span class="line-number">7</span></span>
-<span class="line"><span class="line-number">8</span><span style="color:#D73A49;--shiki-dark:#F97583">    subgraph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> 模态扩展</span></span>
-<span class="line"><span class="line-number">9</span><span style="color:#E36209;--shiki-dark:#FFAB70">        MultiModalRAG</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"多模态 RAG"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">10</span><span style="color:#E36209;--shiki-dark:#FFAB70">        LongRAG</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Long RAG"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">11</span><span style="color:#D73A49;--shiki-dark:#F97583">    end</span></span>
-<span class="line"><span class="line-number">12</span></span>
-<span class="line"><span class="line-number">13</span><span style="color:#D73A49;--shiki-dark:#F97583">    subgraph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> 检索增强</span></span>
-<span class="line"><span class="line-number">14</span><span style="color:#E36209;--shiki-dark:#FFAB70">        GraphRAG</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"GraphRAG"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">15</span><span style="color:#E36209;--shiki-dark:#FFAB70">        LightRAG</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"LightRAG"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">16</span><span style="color:#D73A49;--shiki-dark:#F97583">    end</span></span>
-<span class="line"><span class="line-number">17</span></span>
-<span class="line"><span class="line-number">18</span><span style="color:#D73A49;--shiki-dark:#F97583">    subgraph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> 生成优化</span></span>
-<span class="line"><span class="line-number">19</span><span style="color:#E36209;--shiki-dark:#FFAB70">        SELFRAG</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"SELF-RAG"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">20</span><span style="color:#E36209;--shiki-dark:#FFAB70">        CRAG</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"CRAG"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">21</span><span style="color:#E36209;--shiki-dark:#FFAB70">        SpeculativeRAG</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Speculative RAG"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">22</span><span style="color:#D73A49;--shiki-dark:#F97583">    end</span></span>
-<span class="line"><span class="line-number">23</span></span>
-<span class="line"><span class="line-number">24</span><span style="color:#D73A49;--shiki-dark:#F97583">    subgraph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> 智能融合</span></span>
-<span class="line"><span class="line-number">25</span><span style="color:#E36209;--shiki-dark:#FFAB70">        AgenticRAG</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Agentic RAG"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">26</span><span style="color:#E36209;--shiki-dark:#FFAB70">        RAGAsSubmodule</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"RAG as Agent Submodule"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">27</span><span style="color:#D73A49;--shiki-dark:#F97583">    end</span></span>
-<span class="line"><span class="line-number">28</span></span>
-<span class="line"><span class="line-number">29</span><span style="color:#D73A49;--shiki-dark:#F97583">    subgraph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> 部署模式</span></span>
-<span class="line"><span class="line-number">30</span><span style="color:#E36209;--shiki-dark:#FFAB70">        RAGAsService</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"RAG as a Service"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">31</span><span style="color:#E36209;--shiki-dark:#FFAB70">        EdgeRAG</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Edge RAG"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">32</span><span style="color:#D73A49;--shiki-dark:#F97583">    end</span></span>
-<span class="line"><span class="line-number">33</span></span>
-<span class="line"><span class="line-number">34</span><span style="color:#6A737D;--shiki-dark:#6A737D">    %% 基础架构层内部流向</span></span>
-<span class="line"><span class="line-number">35</span><span style="color:#E36209;--shiki-dark:#FFAB70">    NaiveRAG </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> AdvancedRAG</span></span>
-<span class="line"><span class="line-number">36</span><span style="color:#E36209;--shiki-dark:#FFAB70">    AdvancedRAG </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> ModularRAG</span></span>
-<span class="line"><span class="line-number">37</span></span>
-<span class="line"><span class="line-number">38</span><span style="color:#6A737D;--shiki-dark:#6A737D">    %% 基础架构层 → 各扩展方向</span></span>
-<span class="line"><span class="line-number">39</span><span style="color:#E36209;--shiki-dark:#FFAB70">    NaiveRAG </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> MultiModalRAG</span></span>
-<span class="line"><span class="line-number">40</span><span style="color:#E36209;--shiki-dark:#FFAB70">    MultiModalRAG </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> LongRAG</span></span>
-<span class="line"><span class="line-number">41</span></span>
-<span class="line"><span class="line-number">42</span><span style="color:#E36209;--shiki-dark:#FFAB70">    NaiveRAG </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> GraphRAG</span></span>
-<span class="line"><span class="line-number">43</span><span style="color:#E36209;--shiki-dark:#FFAB70">    GraphRAG </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> LightRAG</span></span>
-<span class="line"><span class="line-number">44</span></span>
-<span class="line"><span class="line-number">45</span><span style="color:#E36209;--shiki-dark:#FFAB70">    NaiveRAG </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> SELFRAG</span></span>
-<span class="line"><span class="line-number">46</span><span style="color:#E36209;--shiki-dark:#FFAB70">    SELFRAG </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> CRAG</span></span>
-<span class="line"><span class="line-number">47</span><span style="color:#E36209;--shiki-dark:#FFAB70">    CRAG </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> SpeculativeRAG</span></span>
-<span class="line"><span class="line-number">48</span></span>
-<span class="line"><span class="line-number">49</span><span style="color:#6A737D;--shiki-dark:#6A737D">    %% 智能融合</span></span>
-<span class="line"><span class="line-number">50</span><span style="color:#E36209;--shiki-dark:#FFAB70">    ModularRAG </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> AgenticRAG</span></span>
-<span class="line"><span class="line-number">51</span><span style="color:#E36209;--shiki-dark:#FFAB70">    AgenticRAG </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> RAGAsSubmodule</span></span>
-<span class="line"><span class="line-number">52</span></span>
-<span class="line"><span class="line-number">53</span><span style="color:#6A737D;--shiki-dark:#6A737D">    %% 部署模式</span></span>
-<span class="line"><span class="line-number">54</span><span style="color:#E36209;--shiki-dark:#FFAB70">    ModularRAG </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> RAGAsService</span></span>
-<span class="line"><span class="line-number">55</span><span style="color:#E36209;--shiki-dark:#FFAB70">    RAGAsService </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> EdgeRAG</span></span>
-<span class="line"><span class="line-number">56</span></span>
-<span class="line"><span class="line-number">57</span><span style="color:#6A737D;--shiki-dark:#6A737D">    %% 样式</span></span>
-<span class="line"><span class="line-number">58</span><span style="color:#D73A49;--shiki-dark:#F97583">    classDef</span><span style="color:#E36209;--shiki-dark:#FFAB70"> base</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> fill:#dbeafe,stroke:#2563eb,stroke-width:2px</span></span>
-<span class="line"><span class="line-number">59</span><span style="color:#D73A49;--shiki-dark:#F97583">    classDef</span><span style="color:#E36209;--shiki-dark:#FFAB70"> extend</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> fill:#ede9fe,stroke:#7c3aed,stroke-width:1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#E36209;--shiki-dark:#FFAB70">5px</span></span>
-<span class="line"><span class="line-number">60</span><span style="color:#D73A49;--shiki-dark:#F97583">    classDef</span><span style="color:#E36209;--shiki-dark:#FFAB70"> group</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> fill:#fefce8,stroke:#ca8a04,stroke-width:1px</span></span>
-<span class="line"><span class="line-number">61</span></span>
-<span class="line"><span class="line-number">62</span><span style="color:#D73A49;--shiki-dark:#F97583">    class</span><span style="color:#E36209;--shiki-dark:#FFAB70"> NaiveRAG,AdvancedRAG,ModularRAG</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> base</span></span>
-<span class="line"><span class="line-number">63</span><span style="color:#D73A49;--shiki-dark:#F97583">    class</span><span style="color:#E36209;--shiki-dark:#FFAB70"> MultiModalRAG,LongRAG,GraphRAG,LightRAG,SELFRAG,CRAG,SpeculativeRAG,AgenticRAG,RAGAsSubmodule,RAGAsService,EdgeRAG</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> extend</span></span>
-<span class="line"><span class="line-number">64</span><span style="color:#D73A49;--shiki-dark:#F97583">    class</span><span style="color:#E36209;--shiki-dark:#FFAB70"> 基础架构层,模态扩展,检索增强,生成优化,智能融合,部署模式</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> group</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">flowchart TB
+    subgraph 基础架构层
+        NaiveRAG[&quot;Naive RAG&quot;]
+        AdvancedRAG[&quot;Advanced RAG&quot;]
+        ModularRAG[&quot;Modular RAG&quot;]
+    end
+
+    subgraph 模态扩展
+        MultiModalRAG[&quot;多模态 RAG&quot;]
+        LongRAG[&quot;Long RAG&quot;]
+    end
+
+    subgraph 检索增强
+        GraphRAG[&quot;GraphRAG&quot;]
+        LightRAG[&quot;LightRAG&quot;]
+    end
+
+    subgraph 生成优化
+        SELFRAG[&quot;SELF-RAG&quot;]
+        CRAG[&quot;CRAG&quot;]
+        SpeculativeRAG[&quot;Speculative RAG&quot;]
+    end
+
+    subgraph 智能融合
+        AgenticRAG[&quot;Agentic RAG&quot;]
+        RAGAsSubmodule[&quot;RAG as Agent Submodule&quot;]
+    end
+
+    subgraph 部署模式
+        RAGAsService[&quot;RAG as a Service&quot;]
+        EdgeRAG[&quot;Edge RAG&quot;]
+    end
+
+    %% 基础架构层内部流向
+    NaiveRAG --&gt; AdvancedRAG
+    AdvancedRAG --&gt; ModularRAG
+
+    %% 基础架构层 → 各扩展方向
+    NaiveRAG --&gt; MultiModalRAG
+    MultiModalRAG --&gt; LongRAG
+
+    NaiveRAG --&gt; GraphRAG
+    GraphRAG --&gt; LightRAG
+
+    NaiveRAG --&gt; SELFRAG
+    SELFRAG --&gt; CRAG
+    CRAG --&gt; SpeculativeRAG
+
+    %% 智能融合
+    ModularRAG --&gt; AgenticRAG
+    AgenticRAG --&gt; RAGAsSubmodule
+
+    %% 部署模式
+    ModularRAG --&gt; RAGAsService
+    RAGAsService --&gt; EdgeRAG
+
+    %% 样式
+    classDef base fill:#dbeafe,stroke:#2563eb,stroke-width:2px
+    classDef extend fill:#ede9fe,stroke:#7c3aed,stroke-width:1.5px
+    classDef group fill:#fefce8,stroke:#ca8a04,stroke-width:1px
+
+    class NaiveRAG,AdvancedRAG,ModularRAG base
+    class MultiModalRAG,LongRAG,GraphRAG,LightRAG,SELFRAG,CRAG,SpeculativeRAG,AgenticRAG,RAGAsSubmodule,RAGAsService,EdgeRAG extend
+    class 基础架构层,模态扩展,检索增强,生成优化,智能融合,部署模式 group</pre></div>
 <h3 id="naive-rag-框架">Naive RAG 框架</h3>
 <blockquote>
 <p>简单直接的基础架构</p>
 </blockquote>
 <h4 id="工作原理">工作原理</h4>
 <p>Naive RAG 是 RAG 的原始形态，架构极简，<strong>线性流程</strong>的基础实现。核心流程为 “单轮检索 + 直接生成”：</p>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">flowchart</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> LR</span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#6A737D;--shiki-dark:#6A737D">    %% 节点定义（带形状和图标）</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Documents</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"📄 Documents"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Query</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"🔍 Query"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">5</span><span style="color:#E36209;--shiki-dark:#FFAB70">    EmbeddingsModel</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Embeddings Model"</span><span style="color:#D73A49;--shiki-dark:#F97583">))</span></span>
-<span class="line"><span class="line-number">6</span><span style="color:#E36209;--shiki-dark:#FFAB70">    VectorDB</span><span style="color:#D73A49;--shiki-dark:#F97583">{</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Vector DB"</span><span style="color:#D73A49;--shiki-dark:#F97583">}</span></span>
-<span class="line"><span class="line-number">7</span><span style="color:#E36209;--shiki-dark:#FFAB70">    SimilarDocs</span><span style="color:#D73A49;--shiki-dark:#F97583">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Documents similar to query"</span><span style="color:#D73A49;--shiki-dark:#F97583">)</span></span>
-<span class="line"><span class="line-number">8</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Prompt</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Prompt = Query + Similar Documents"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">9</span><span style="color:#E36209;--shiki-dark:#FFAB70">    LLM</span><span style="color:#D73A49;--shiki-dark:#F97583">((</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"LLM"</span><span style="color:#D73A49;--shiki-dark:#F97583">))</span></span>
-<span class="line"><span class="line-number">10</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Response</span><span style="color:#D73A49;--shiki-dark:#F97583">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Generated response"</span><span style="color:#D73A49;--shiki-dark:#F97583">)</span></span>
-<span class="line"><span class="line-number">11</span></span>
-<span class="line"><span class="line-number">12</span><span style="color:#6A737D;--shiki-dark:#6A737D">    %% 知识库索引流程（蓝色箭头方向）</span></span>
-<span class="line"><span class="line-number">13</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Documents </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> EmbeddingsModel</span></span>
-<span class="line"><span class="line-number">14</span><span style="color:#E36209;--shiki-dark:#FFAB70">    EmbeddingsModel </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> VectorDB</span></span>
-<span class="line"><span class="line-number">15</span></span>
-<span class="line"><span class="line-number">16</span><span style="color:#6A737D;--shiki-dark:#6A737D">    %% 查询检索与生成流程（绿色箭头方向）</span></span>
-<span class="line"><span class="line-number">17</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Query </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> EmbeddingsModel</span></span>
-<span class="line"><span class="line-number">18</span><span style="color:#E36209;--shiki-dark:#FFAB70">    VectorDB </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> SimilarDocs</span></span>
-<span class="line"><span class="line-number">19</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Query </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> Prompt</span></span>
-<span class="line"><span class="line-number">20</span><span style="color:#E36209;--shiki-dark:#FFAB70">    SimilarDocs </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> Prompt</span></span>
-<span class="line"><span class="line-number">21</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Prompt </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> LLM</span></span>
-<span class="line"><span class="line-number">22</span><span style="color:#E36209;--shiki-dark:#FFAB70">    LLM </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> Response</span></span>
-<span class="line"><span class="line-number">23</span></span>
-<span class="line"><span class="line-number">24</span><span style="color:#6A737D;--shiki-dark:#6A737D">    %% 样式定义：蓝色 = 知识库侧，绿色 = 查询侧</span></span>
-<span class="line"><span class="line-number">25</span><span style="color:#D73A49;--shiki-dark:#F97583">    classDef</span><span style="color:#E36209;--shiki-dark:#FFAB70"> blue</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> fill:#dbeafe,stroke:#2563eb,stroke-width:2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#E36209;--shiki-dark:#FFAB70">5px</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">color</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">1e3a8a</span></span>
-<span class="line"><span class="line-number">26</span><span style="color:#D73A49;--shiki-dark:#F97583">    classDef</span><span style="color:#E36209;--shiki-dark:#FFAB70"> green</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> fill:#dcfce7,stroke:#16a34a,stroke-width:2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#E36209;--shiki-dark:#FFAB70">5px</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">color</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">14532d</span></span>
-<span class="line"><span class="line-number">27</span></span>
-<span class="line"><span class="line-number">28</span><span style="color:#D73A49;--shiki-dark:#F97583">    class</span><span style="color:#E36209;--shiki-dark:#FFAB70"> Documents,EmbeddingsModel,VectorDB</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> blue</span></span>
-<span class="line"><span class="line-number">29</span><span style="color:#D73A49;--shiki-dark:#F97583">    class</span><span style="color:#E36209;--shiki-dark:#FFAB70"> Query,SimilarDocs,Prompt,LLM,Response</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> green</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">flowchart LR
+    %% 节点定义（带形状和图标）
+    Documents[&quot;📄 Documents&quot;]
+    Query[&quot;🔍 Query&quot;]
+    EmbeddingsModel((&quot;Embeddings Model&quot;))
+    VectorDB{&quot;Vector DB&quot;}
+    SimilarDocs(&quot;Documents similar to query&quot;)
+    Prompt[&quot;Prompt = Query + Similar Documents&quot;]
+    LLM((&quot;LLM&quot;))
+    Response(&quot;Generated response&quot;)
+
+    %% 知识库索引流程（蓝色箭头方向）
+    Documents --&gt; EmbeddingsModel
+    EmbeddingsModel --&gt; VectorDB
+
+    %% 查询检索与生成流程（绿色箭头方向）
+    Query --&gt; EmbeddingsModel
+    VectorDB --&gt; SimilarDocs
+    Query --&gt; Prompt
+    SimilarDocs --&gt; Prompt
+    Prompt --&gt; LLM
+    LLM --&gt; Response
+
+    %% 样式定义：蓝色 = 知识库侧，绿色 = 查询侧
+    classDef blue fill:#dbeafe,stroke:#2563eb,stroke-width:2.5px,color:#1e3a8a
+    classDef green fill:#dcfce7,stroke:#16a34a,stroke-width:2.5px,color:#14532d
+
+    class Documents,EmbeddingsModel,VectorDB blue
+    class Query,SimilarDocs,Prompt,LLM,Response green</pre></div>
 <p>执行顺序：</p>
 <ol>
 <li>
@@ -701,48 +701,48 @@
 <p>精度升级，优化检索与生成的协同</p>
 </blockquote>
 <p>Advanced RAG 是 Naive RAG 的进阶版，核心目标是<strong>提升检索精度与生成质量</strong>，在基础 RAG 上增加<strong>检索前优化、检索中增强、检索后处理</strong>三个环节：</p>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">flowchart</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> LR</span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#D73A49;--shiki-dark:#F97583">    subgraph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> 检索前优化</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#E36209;--shiki-dark:#FFAB70">        QueryRewrite</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"查询重写"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#E36209;--shiki-dark:#FFAB70">        QueryExpand</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"查询扩展"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">5</span><span style="color:#E36209;--shiki-dark:#FFAB70">        HyDE</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"HyDE假设文档生成"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">6</span><span style="color:#24292E;--shiki-dark:#E1E4E8">        </span></span>
-<span class="line"><span class="line-number">7</span><span style="color:#E36209;--shiki-dark:#FFAB70">        QueryRewrite </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> QueryExpand</span></span>
-<span class="line"><span class="line-number">8</span><span style="color:#E36209;--shiki-dark:#FFAB70">        QueryExpand </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> HyDE</span></span>
-<span class="line"><span class="line-number">9</span><span style="color:#D73A49;--shiki-dark:#F97583">    end</span></span>
-<span class="line"><span class="line-number">10</span></span>
-<span class="line"><span class="line-number">11</span><span style="color:#D73A49;--shiki-dark:#F97583">    subgraph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> 检索阶段</span></span>
-<span class="line"><span class="line-number">12</span><span style="color:#E36209;--shiki-dark:#FFAB70">        HybridSearch</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"混合检索"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">13</span><span style="color:#E36209;--shiki-dark:#FFAB70">        MultiRecall</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"多路召回"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">14</span><span style="color:#24292E;--shiki-dark:#E1E4E8">        </span></span>
-<span class="line"><span class="line-number">15</span><span style="color:#E36209;--shiki-dark:#FFAB70">        HybridSearch </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> MultiRecall</span></span>
-<span class="line"><span class="line-number">16</span><span style="color:#D73A49;--shiki-dark:#F97583">    end</span></span>
-<span class="line"><span class="line-number">17</span></span>
-<span class="line"><span class="line-number">18</span><span style="color:#D73A49;--shiki-dark:#F97583">    subgraph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> 检索后优化</span></span>
-<span class="line"><span class="line-number">19</span><span style="color:#E36209;--shiki-dark:#FFAB70">        Reranking</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"重排序 Reranking"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">20</span><span style="color:#E36209;--shiki-dark:#FFAB70">        ContextCompress</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"上下文压缩"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">21</span><span style="color:#E36209;--shiki-dark:#FFAB70">        ResultFilter</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"结果过滤"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">22</span><span style="color:#24292E;--shiki-dark:#E1E4E8">        </span></span>
-<span class="line"><span class="line-number">23</span><span style="color:#E36209;--shiki-dark:#FFAB70">        Reranking </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> ContextCompress</span></span>
-<span class="line"><span class="line-number">24</span><span style="color:#E36209;--shiki-dark:#FFAB70">        ContextCompress </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> ResultFilter</span></span>
-<span class="line"><span class="line-number">25</span><span style="color:#D73A49;--shiki-dark:#F97583">    end</span></span>
-<span class="line"><span class="line-number">26</span></span>
-<span class="line"><span class="line-number">27</span><span style="color:#6A737D;--shiki-dark:#6A737D">    %% 跨阶段连接</span></span>
-<span class="line"><span class="line-number">28</span><span style="color:#E36209;--shiki-dark:#FFAB70">    HyDE </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> HybridSearch</span></span>
-<span class="line"><span class="line-number">29</span><span style="color:#E36209;--shiki-dark:#FFAB70">    MultiRecall </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> Reranking</span></span>
-<span class="line"><span class="line-number">30</span></span>
-<span class="line"><span class="line-number">31</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style 检索前优化 fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fefce8</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ca8a04</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#E36209;--shiki-dark:#FFAB70">5px</span></span>
-<span class="line"><span class="line-number">32</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style 检索阶段 fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fefce8</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ca8a04</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#E36209;--shiki-dark:#FFAB70">5px</span></span>
-<span class="line"><span class="line-number">33</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style 检索后优化 fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fefce8</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ca8a04</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#E36209;--shiki-dark:#FFAB70">5px</span></span>
-<span class="line"><span class="line-number">34</span><span style="color:#24292E;--shiki-dark:#E1E4E8">    </span></span>
-<span class="line"><span class="line-number">35</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style QueryRewrite fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ede9fe</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">7c3aed</span></span>
-<span class="line"><span class="line-number">36</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style QueryExpand fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ede9fe</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">7c3aed</span></span>
-<span class="line"><span class="line-number">37</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style HyDE fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ede9fe</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">7c3aed</span></span>
-<span class="line"><span class="line-number">38</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style HybridSearch fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ede9fe</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">7c3aed</span></span>
-<span class="line"><span class="line-number">39</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style MultiRecall fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ede9fe</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">7c3aed</span></span>
-<span class="line"><span class="line-number">40</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style Reranking fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ede9fe</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">7c3aed</span></span>
-<span class="line"><span class="line-number">41</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style ContextCompress fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ede9fe</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">7c3aed</span></span>
-<span class="line"><span class="line-number">42</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style ResultFilter fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ede9fe</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">7c3aed</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">flowchart LR
+    subgraph 检索前优化
+        QueryRewrite[&quot;查询重写&quot;]
+        QueryExpand[&quot;查询扩展&quot;]
+        HyDE[&quot;HyDE假设文档生成&quot;]
+
+        QueryRewrite --&gt; QueryExpand
+        QueryExpand --&gt; HyDE
+    end
+
+    subgraph 检索阶段
+        HybridSearch[&quot;混合检索&quot;]
+        MultiRecall[&quot;多路召回&quot;]
+
+        HybridSearch --&gt; MultiRecall
+    end
+
+    subgraph 检索后优化
+        Reranking[&quot;重排序 Reranking&quot;]
+        ContextCompress[&quot;上下文压缩&quot;]
+        ResultFilter[&quot;结果过滤&quot;]
+
+        Reranking --&gt; ContextCompress
+        ContextCompress --&gt; ResultFilter
+    end
+
+    %% 跨阶段连接
+    HyDE --&gt; HybridSearch
+    MultiRecall --&gt; Reranking
+
+    style 检索前优化 fill:#fefce8,stroke:#ca8a04,stroke-width:1.5px
+    style 检索阶段 fill:#fefce8,stroke:#ca8a04,stroke-width:1.5px
+    style 检索后优化 fill:#fefce8,stroke:#ca8a04,stroke-width:1.5px
+
+    style QueryRewrite fill:#ede9fe,stroke:#7c3aed
+    style QueryExpand fill:#ede9fe,stroke:#7c3aed
+    style HyDE fill:#ede9fe,stroke:#7c3aed
+    style HybridSearch fill:#ede9fe,stroke:#7c3aed
+    style MultiRecall fill:#ede9fe,stroke:#7c3aed
+    style Reranking fill:#ede9fe,stroke:#7c3aed
+    style ContextCompress fill:#ede9fe,stroke:#7c3aed
+    style ResultFilter fill:#ede9fe,stroke:#7c3aed</pre></div>
 <h4 id="工作原理-2">工作原理</h4>
 <p>在保留 “检索 - 生成” 核心流程的基础上，Advanced RAG 增加了<strong>多环节优化的检索增强</strong>：</p>
 <ul>
@@ -815,36 +815,36 @@
 <p>例如，当需要接入表格数据时，仅需替换 “分块器” 为表格解析专用模块，其他模块保持不变。</p>
 </blockquote>
 <p>将系统拆分为独立模块，像&quot;乐高积木&quot;一样灵活组合：</p>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">flowchart</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> TB</span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#D73A49;--shiki-dark:#F97583">    subgraph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> 扩展模块</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#E36209;--shiki-dark:#FFAB70">        Memory</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"记忆模块"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#E36209;--shiki-dark:#FFAB70">        Routing</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"路由模块"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">5</span><span style="color:#E36209;--shiki-dark:#FFAB70">        Search</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"搜索模块"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">6</span><span style="color:#E36209;--shiki-dark:#FFAB70">        Fusion</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"融合模块"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">7</span><span style="color:#D73A49;--shiki-dark:#F97583">    end</span></span>
-<span class="line"><span class="line-number">8</span></span>
-<span class="line"><span class="line-number">9</span><span style="color:#D73A49;--shiki-dark:#F97583">    subgraph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> 核心模块</span></span>
-<span class="line"><span class="line-number">10</span><span style="color:#E36209;--shiki-dark:#FFAB70">        Retrieval</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"检索模块"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">11</span><span style="color:#E36209;--shiki-dark:#FFAB70">        Reasoning</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"推理模块"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">12</span><span style="color:#E36209;--shiki-dark:#FFAB70">        Generation</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"生成模块"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">13</span><span style="color:#D73A49;--shiki-dark:#F97583">    end</span></span>
-<span class="line"><span class="line-number">14</span></span>
-<span class="line"><span class="line-number">15</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Memory </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> Retrieval</span></span>
-<span class="line"><span class="line-number">16</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Routing </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> Retrieval</span></span>
-<span class="line"><span class="line-number">17</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Search </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> Retrieval</span></span>
-<span class="line"><span class="line-number">18</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Retrieval </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> Fusion</span></span>
-<span class="line"><span class="line-number">19</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Fusion </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> Reasoning</span></span>
-<span class="line"><span class="line-number">20</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Reasoning </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> Generation</span></span>
-<span class="line"><span class="line-number">21</span></span>
-<span class="line"><span class="line-number">22</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style 扩展模块 fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fefce8</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ca8a04</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#E36209;--shiki-dark:#FFAB70">5px</span></span>
-<span class="line"><span class="line-number">23</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style 核心模块 fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fefce8</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ca8a04</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#E36209;--shiki-dark:#FFAB70">5px</span></span>
-<span class="line"><span class="line-number">24</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style Memory fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ede9fe</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">7c3aed</span></span>
-<span class="line"><span class="line-number">25</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style Routing fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ede9fe</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">7c3aed</span></span>
-<span class="line"><span class="line-number">26</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style Search fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ede9fe</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">7c3aed</span></span>
-<span class="line"><span class="line-number">27</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style Fusion fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ede9fe</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">7c3aed</span></span>
-<span class="line"><span class="line-number">28</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style Retrieval fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">dbeafe</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">2563eb</span></span>
-<span class="line"><span class="line-number">29</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style Reasoning fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">dbeafe</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">2563eb</span></span>
-<span class="line"><span class="line-number">30</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style Generation fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">dbeafe</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">2563eb</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">flowchart TB
+    subgraph 扩展模块
+        Memory[&quot;记忆模块&quot;]
+        Routing[&quot;路由模块&quot;]
+        Search[&quot;搜索模块&quot;]
+        Fusion[&quot;融合模块&quot;]
+    end
+
+    subgraph 核心模块
+        Retrieval[&quot;检索模块&quot;]
+        Reasoning[&quot;推理模块&quot;]
+        Generation[&quot;生成模块&quot;]
+    end
+
+    Memory --&gt; Retrieval
+    Routing --&gt; Retrieval
+    Search --&gt; Retrieval
+    Retrieval --&gt; Fusion
+    Fusion --&gt; Reasoning
+    Reasoning --&gt; Generation
+
+    style 扩展模块 fill:#fefce8,stroke:#ca8a04,stroke-width:1.5px
+    style 核心模块 fill:#fefce8,stroke:#ca8a04,stroke-width:1.5px
+    style Memory fill:#ede9fe,stroke:#7c3aed
+    style Routing fill:#ede9fe,stroke:#7c3aed
+    style Search fill:#ede9fe,stroke:#7c3aed
+    style Fusion fill:#ede9fe,stroke:#7c3aed
+    style Retrieval fill:#dbeafe,stroke:#2563eb
+    style Reasoning fill:#dbeafe,stroke:#2563eb
+    style Generation fill:#dbeafe,stroke:#2563eb</pre></div>
 <table>
 <thead>
 <tr>
@@ -927,26 +927,26 @@
 <p>随着模型能力增强（小模型蒸馏专域知识、长上下文直接读取文档、推理模型内化结构信息），某些场景正在摆脱 RAG。这不是 RAG 失败，而是<strong>RAG 被更高层架构吸收</strong>。</p>
 <h2 id="graphrag知识图谱-检索融合">GraphRAG：知识图谱 + 检索融合</h2>
 <p>传统 RAG 将知识库当作独立的文本碎片，无法回答诸如&quot;找到所有同时由现任 CEO 创办且市值超千亿的公司&quot;这类需要<strong>跨文档、多跳推理</strong>的复杂问题。<strong>GraphRAG</strong> 引入知识图谱（Knowledge Graph），将实体和关系显式建模。</p>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">flowchart</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> TD</span></span>
-<span class="line"><span class="line-number">2</span><span style="color:#E36209;--shiki-dark:#FFAB70">    UserQuestion</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"用户问题"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">3</span><span style="color:#24292E;--shiki-dark:#E1E4E8">    </span></span>
-<span class="line"><span class="line-number">4</span><span style="color:#E36209;--shiki-dark:#FFAB70">    VectorSearch</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"向量检索&#x3C;br/>相关文档块"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">5</span><span style="color:#E36209;--shiki-dark:#FFAB70">    GraphSearch</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"图检索&#x3C;br/>实体关系子图"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">6</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Fusion</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"上下文融合&#x3C;br/>文档块 + 图路径"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">7</span><span style="color:#24292E;--shiki-dark:#E1E4E8">    </span></span>
-<span class="line"><span class="line-number">8</span><span style="color:#E36209;--shiki-dark:#FFAB70">    UserQuestion </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> VectorSearch</span></span>
-<span class="line"><span class="line-number">9</span><span style="color:#E36209;--shiki-dark:#FFAB70">    UserQuestion </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> GraphSearch</span></span>
-<span class="line"><span class="line-number">10</span><span style="color:#E36209;--shiki-dark:#FFAB70">    VectorSearch </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> Fusion</span></span>
-<span class="line"><span class="line-number">11</span><span style="color:#E36209;--shiki-dark:#FFAB70">    GraphSearch </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> Fusion</span></span>
-<span class="line"><span class="line-number">12</span><span style="color:#24292E;--shiki-dark:#E1E4E8">    </span></span>
-<span class="line"><span class="line-number">13</span><span style="color:#E36209;--shiki-dark:#FFAB70">    Example</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"实体 A → 关系 → 实体 B&#x3C;br/>实体 B → 关系 → 实体 C"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
-<span class="line"><span class="line-number">14</span><span style="color:#E36209;--shiki-dark:#FFAB70">    VectorSearch </span><span style="color:#24292E;--shiki-dark:#E1E4E8">~~~ </span><span style="color:#E36209;--shiki-dark:#FFAB70">Example</span></span>
-<span class="line"><span class="line-number">15</span><span style="color:#24292E;--shiki-dark:#E1E4E8">    </span></span>
-<span class="line"><span class="line-number">16</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style UserQuestion fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">f9fafb</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">9ca3af</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">2px</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">color</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">374151</span></span>
-<span class="line"><span class="line-number">17</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style VectorSearch fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ccfbf1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">14b8a6</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#E36209;--shiki-dark:#FFAB70">5px</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">color</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">0f766e</span></span>
-<span class="line"><span class="line-number">18</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style GraphSearch fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ede9fe</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">8b5cf6</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#E36209;--shiki-dark:#FFAB70">5px</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">color</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">6d28d9</span></span>
-<span class="line"><span class="line-number">19</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style Fusion fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">ffedd5</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">f97316</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-width</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span><span style="color:#E36209;--shiki-dark:#FFAB70">2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#E36209;--shiki-dark:#FFAB70">5px</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">color</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">c2410c</span></span>
-<span class="line"><span class="line-number">20</span><span style="color:#E36209;--shiki-dark:#FFAB70">    style Example fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fff</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">d1d5db</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">stroke-dasharray</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#E36209;--shiki-dark:#FFAB70">5 5</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">color</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">6b7280</span></span></code></pre>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">flowchart TD
+    UserQuestion[&quot;用户问题&quot;]
+
+    VectorSearch[&quot;向量检索&lt;br/&gt;相关文档块&quot;]
+    GraphSearch[&quot;图检索&lt;br/&gt;实体关系子图&quot;]
+    Fusion[&quot;上下文融合&lt;br/&gt;文档块 + 图路径&quot;]
+
+    UserQuestion --&gt; VectorSearch
+    UserQuestion --&gt; GraphSearch
+    VectorSearch --&gt; Fusion
+    GraphSearch --&gt; Fusion
+
+    Example[&quot;实体 A → 关系 → 实体 B&lt;br/&gt;实体 B → 关系 → 实体 C&quot;]
+    VectorSearch ~~~ Example
+
+    style UserQuestion fill:#f9fafb,stroke:#9ca3af,stroke-width:2px,color:#374151
+    style VectorSearch fill:#ccfbf1,stroke:#14b8a6,stroke-width:2.5px,color:#0f766e
+    style GraphSearch fill:#ede9fe,stroke:#8b5cf6,stroke-width:2.5px,color:#6d28d9
+    style Fusion fill:#ffedd5,stroke:#f97316,stroke-width:2.5px,color:#c2410c
+    style Example fill:#fff,stroke:#d1d5db,stroke-dasharray: 5 5,color:#6b7280</pre></div>
 <h3 id="graphrag-核心步骤">GraphRAG 核心步骤</h3>
 <ol>
 <li><strong>知识构建</strong>：离线阶段使用 LLM 从文档提取三元组（主体、关系、客体），写入 Neo4j 等图数据库。</li>
@@ -986,5 +986,6 @@
 
   <script src="/assets/js/theme.js"></script>
   <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/mermaid.js" defer></script>
 </body>
 </html>

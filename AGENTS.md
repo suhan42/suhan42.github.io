@@ -92,7 +92,9 @@ status: published 或 draft
 
 模板变量默认转义。只有站点配置和受控生成的 HTML 可以显式标记 safe；禁止客户端代码用未转义字符串拼接文章数据。
 
-`node_modules/` 不进入 git；站点资源不引用 `node_modules` 内文件。代码高亮由 Shiki 在构建期生成，`assets/vendor/` 只保留 `bootstrap-icons` 和 `katex`。
+`node_modules/` 不进入 git；站点资源不引用 `node_modules` 内文件。代码高亮由 Shiki 在构建期生成，`assets/vendor/` 只保留 `bootstrap-icons`、`katex` 和 `mermaid`。
+
+`mermaid` 代码块由 `scripts/markdown-it-mermaid.mjs` 输出为 `.mermaid` 容器，客户端 `assets/js/mermaid.js` 只在页面存在图表时按需加载 `assets/vendor/mermaid/` 的本地 ESM 运行时；图表跟随明暗 scheme 切换重绘，普通页面不下载该运行时。
 
 ### 3.5 设计参考
 
@@ -107,7 +109,8 @@ status: published 或 draft
 ## 4. 构建与发布
 
 - 构建产物 `site/` 提交到仓库；GitHub Pages 发布源固定为 `gh-pages` 分支根目录（由 `site/` 子树生成），不得把 `main` 根目录设为 Pages 源，也不得把 `gh-pages` 合并回 `main`；构建、验收和发布由人工执行，不使用 CI/CD。
-- 发布命令固定为：`npm ci` → `npm run validate:content` → `npm run test:first-image` → `npm run test:post-assets` → `npm run test:markdown` → `npm run test:image-policy` → `npm run test:theme` → `npm run assets:sync` → `npm run build` → `npm run validate:output` → 人工验收 → 用户明确要求提交时才 `git commit` → 推送 `main` → `npm run publish:pages:check` → `npm run publish:pages`。
+- 发布命令固定为：`npm ci` → `npm run validate:content` → `npm run test:first-image` → `npm run test:post-assets` → `npm run test:markdown` → `npm run test:image-policy` → `npm run test:theme` → `npm run assets:sync` → `npm run build` → `npm run test:mermaid` → `npm run validate:output` → 人工验收 → 用户明确要求提交时才 `git commit` → 推送 `main` → `npm run publish:pages:check` → `npm run publish:pages`。
+- `test:mermaid` 使用 Playwright Chromium 验证构建后的图表渲染和主题切换；浏览器缺失时先执行 `npx playwright install chromium`。
 - 发布前确认新增文章的相对图片已完成源文件归档：图片位于 `assets/images/<命名空间>/`，Markdown/HTML 已改写为 `/assets/images/...`，文章目录中的原图已删除；`npm run build` 的 `prebuild` 会自动执行，仍应人工检查迁移输出和 `git status`。
 - 发布产物必须在本地构建和验收通过，合并到 `main` 并经用户确认推送后，再同步到 `gh-pages` 发布分支。
 

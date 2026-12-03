@@ -1,9 +1,10 @@
 {
   "it": {
+    "ai": "AI",
     "blog": "博客",
     "database": "数据库",
+    "design": "设计",
     "docker": "Docker",
-    "flowchart": "程序流程图",
     "git": "Git",
     "linux": "Linux",
     "llm": "LLM",

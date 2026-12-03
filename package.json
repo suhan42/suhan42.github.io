@@ -9,6 +9,7 @@
     "@shikijs/transformers": "4.6.0",
     "katex": "0.19.1",
     "markdown-it": "^14.3.3",
+    "mermaid": "12.4.1",
     "playwright": "^1.65.0",
     "shiki": "4.6.0"
   },
@@ -22,6 +23,7 @@
     "test:markdown": "node scripts/test-markdown.mjs",
     "test:image-policy": "node scripts/test-image-policy.mjs",
     "test:theme": "node scripts/test-theme-config.mjs",
+    "test:mermaid": "node scripts/test-mermaid.mjs",
     "fonts:prune": "node scripts/prune-katex-fonts.mjs",
     "publish:pages:check": "node scripts/publish-pages.mjs --check",
     "publish:pages": "node scripts/publish-pages.mjs",

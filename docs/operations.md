@@ -27,10 +27,13 @@ npm run test:image-policy
 npm run test:theme
 npm run assets:sync
 npm run build
+npm run test:mermaid
 npm run validate:output
 ```
 
 `npm run build` 的 `prebuild` 会先执行 `validate:content`，通过后才执行 `assets:sync --write`；这样内容或子分类错误不会在校验失败前先改动源图片。
+
+`npm run test:mermaid` 用 Playwright Chromium 打开构建后的含图表文章，检查 SVG 是否生成、是否有语法错误，并切换明暗主题确认重绘；浏览器缺失时先执行 `npx playwright install chromium`。
 
 ## 必须人工确认
 
@@ -40,6 +43,7 @@ npm run validate:output
 4. 首页封面、正文图片和远程图片在浏览器中实际加载，重点检查 CSDN、CNBlogs、SegmentFault 防盗链图片。
 5. 四套主题 `night`、`paper`、`nocturne`、`nocturne-bright` 的正文、代码块、表格和导航可读。
 6. 390px 移动端导航、文章目录、代码块横向滚动和图片缩放正常。
+7. 含 Mermaid 的文章在明暗主题下都能显示 SVG 图表，切主题后颜色跟随变化，窄屏下图表可横向滚动。
 7. 重要旧 URL 跳转到新 URL，目标页面不是 404。
 8. 构建产物不引用 `node_modules`，不包含反斜杠路径。
 9. `git status` 中的源文件、图片迁移和 `site/` 变更符合预期。

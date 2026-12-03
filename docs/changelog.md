@@ -2,6 +2,25 @@
 
 最新内容放前面；同一天合并写，聚焦具体内容，不记录过多 git 操作。
 
+## 2026-12-03
+
+### 分类调整与新增文章
+
+- `flowchart` 子分类更名为 `design`：目录 `src/content/posts/flowchart/` 改为 `src/content/posts/design/`，`category-labels.json` 展示名改为“设计”，程序流程图图片命名空间从 `assets/images/flowchart/` 迁到 `assets/images/design/`，正文 9 处引用同步改写。
+- 新增 `ai` 子分类：目录 `src/content/posts/ai/`，展示名“AI”，《RelayKit》归入该分类。
+- 新增《权限模型：从ACL到RBAC、ABAC、PBAC，到权限设计落地》，slug `permission-model`，父分类 `it`、子分类 `design`，标签 `security`；正文含 Nunjucks 敏感文本，front matter 使用 `templateEngineOverride: md`。
+- 新增《RelayKit：Go 模块在四种LLM大模型协议间完成请求、响应与流式转换》，slug `relaykit`，父分类 `it`、子分类 `ai`，标签 `llm`；文末许可证链接改为 new-api 固定 commit 地址，避免 `../LICENSE` 造成输出断链。
+- 内容清点同步 `成本.md` 的父分类现状 `essay`。
+- 验证结果：`validate:content` 通过 63 个文件，`build` 生成 110 个模板文件、120 个 HTML 页面，`validate:output` 通过 63 篇 published、40 个页面包含 Shiki 代码块，sitemap 98 个 URL。
+
+### Mermaid 图表渲染
+
+- 新增 `scripts/markdown-it-mermaid.mjs`，把 `mermaid` 围栏代码块输出为 `.mermaid` 容器，不再走 Shiki 代码高亮。
+- 引入 `mermaid@12.4.1` 为开发依赖，并把 ESM 入口和分块运行时复制到 `assets/vendor/mermaid/`；普通页面不加载，只有含图表的文章按需加载。
+- 新增 `assets/js/mermaid.js`，按 `data-theme` 的明暗 scheme 初始化图表，切换明暗 scheme 后自动重绘；`assets/css/markdown.css` 增加图表容器和窄屏横向滚动样式。
+- 新增 `npm run test:mermaid`，用 Playwright Chromium 验证 SVG 渲染、语法错误和主题切换；7 篇含 Mermaid 的文章共 47 个图全部通过。
+- 文档同步：README、AGENTS、architecture、operations 更新 Mermaid 写作方式、vendor 边界和发布命令。
+
 ## 2026-11-19
 
 ### 文档收敛

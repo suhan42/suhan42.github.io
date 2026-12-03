@@ -131,6 +131,39 @@ html:is([data-theme="paper"], [data-theme="nocturne-bright"]) .post-body pre.shi
   user-select: none;
 }
 
+/* Mermaid 图表：渲染前显示源码作为兜底，渲染成功后 Mermaid 会把 SVG 写入同一节点。 */
+.post-body .mermaid-figure {
+  margin: 24px 0;
+}
+
+.post-body pre.mermaid {
+  margin: 0;
+  padding: 18px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background-color: var(--surface-2);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.post-body pre.mermaid[data-mermaid-ready="true"] {
+  padding: 12px;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: normal;
+  text-align: center;
+}
+
+.post-body pre.mermaid svg {
+  display: block;
+  max-width: none;
+  height: auto;
+  margin: 0 auto;
+}
+
 .post-body .math-display {
   margin: 1.2rem 0;
   overflow-x: auto;

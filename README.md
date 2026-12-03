@@ -22,6 +22,7 @@ npm run test:markdown  # 校验自定义 Markdown 规则和代码保护边界
 npm run test:image-policy # 校验防盗链图床 no-referrer 注入范围
 npm run test:theme     # 校验 themes.json 与 themes.css 的主题颜色一致
 npm run build          # 清理 site/ 并执行 Eleventy 构建
+npm run test:mermaid   # 用 Chromium 校验 Mermaid 图表渲染和主题切换
 npm run serve          # 本地预览，默认 http://localhost:8080
 ```
 
@@ -73,10 +74,11 @@ status: published                     # 或 draft，draft 不进首页和公开�
 6. 子分类由 front matter 的 `subcategory` 显式声明，目录名必须与它一致：例如 `src/content/posts/git/example.md` 中目录是 `git`，front matter 就写 `subcategory: git`，`category: it` 仍是父分类。根目录文章不写 `subcategory`。目录名和 id 只允许小写英文、数字和连字符；中文只作为展示名配置在 `src/_data/category-labels.json`，例如 `database` 显示“数据库”、`operations-research` 显示“运筹学”。
 7. Markdown 行内高亮使用 `==文字==`，构建后会渲染为 `<mark>文字</mark>`；普通比较表达式请放进代码块或行内代码。
 8. 数学公式使用 `$...$` 行内写法或 `$$...$$` 块级写法，构建期由 KaTeX 渲染；公式不要放在代码块里。
-9. 上下标使用 `H~2~O` 和 `y^2^=4`；公式内部的上下标请放在 `$...$` 或 `$$...$$` 中。
-10. Callouts 使用 `> [!NOTE]`、`> [!TIP]`、`> [!IMPORTANT]`、`> [!WARNING]`、`> [!CAUTION]`，后接引用正文。
-11. `assets:sync` 按“复制到 `assets/images/<命名空间>/` → 改写正文和 front matter `cover` → 校验写入 → 删除源图”的顺序执行，任一步失败会自动回滚并保留系统临时目录里的迁移日志。日常写作直接运行 `npm run build` 即可；需要单独预览时运行 `npm run assets:sync`，确认后执行 `npm run assets:sync -- --write`。相对图片必须位于当前文章目录内；出现 `../` 或跨文章目录引用时会明确报错，不自动猜测共享图片。
-12. 页面标题始终取 front matter 的 `title`，由布局统一渲染；正文 H1/H2 都只是内容标题，允许重复使用 H1，不接管页面标题，模板不强制降级。目录会把页面标题放在首项，正文第一个 H1 与 `title` 同名时不重复插入。
+9. Mermaid 图表使用围栏代码块（语言标记写 `mermaid`），构建后由本地 Mermaid 运行时渲染成 SVG，并跟随明暗主题切换重绘；没有图表的页面不会加载运行时。
+10. 上下标使用 `H~2~O` 和 `y^2^=4`；公式内部的上下标请放在 `$...$` 或 `$$...$$` 中。
+11. Callouts 使用 `> [!NOTE]`、`> [!TIP]`、`> [!IMPORTANT]`、`> [!WARNING]`、`> [!CAUTION]`，后接引用正文。
+12. `assets:sync` 按“复制到 `assets/images/<命名空间>/` → 改写正文和 front matter `cover` → 校验写入 → 删除源图”的顺序执行，任一步失败会自动回滚并保留系统临时目录里的迁移日志。日常写作直接运行 `npm run build` 即可；需要单独预览时运行 `npm run assets:sync`，确认后执行 `npm run assets:sync -- --write`。相对图片必须位于当前文章目录内；出现 `../` 或跨文章目录引用时会明确报错，不自动猜测共享图片。
+13. 页面标题始终取 front matter 的 `title`，由布局统一渲染；正文 H1/H2 都只是内容标题，允许重复使用 H1，不接管页面标题，模板不强制降级。目录会把页面标题放在首项，正文第一个 H1 与 `title` 同名时不重复插入。
 
 标签统一使用受控集合：`llm`、`agent`、`rag`、`prompt`、`database`、`linux`、`git`、`markdown`、`python`、`operations-research`、`security`、`workflow`、`static-site`、`wechat`、`c`、`cpp`、`essay`、`game`。新增文章优先复用这些标签，不再添加一次性细碎标签。
 
@@ -102,7 +104,7 @@ npm run build
 
 站点使用四套可切换主题：`night` 是夜航深色、`paper` 是纸墨浅色、`nocturne` 是 Nocturne 深色、`nocturne-bright` 是 Nocturne Bright 浅色。Nocturne 两套主题使用各自的标题/正文字体栈和完整正文组件规则，`night` / `paper` 保持原色板和原字体。`base.njk` 在首帧前恢复用户选择，没有保存值时跟随系统配色；`assets/js/theme.js` 负责菜单选择、持久化和无障碍标签更新。
 
-页面样式按 `assets/css/themes.css`（主题变量）、`assets/css/main.css`（站点组件）、`assets/css/markdown.css`（正文内容层）三份加载，基础站点不再加载 Bootstrap、jQuery 和 hc-mobile-nav；`assets/vendor/` 只保留实际使用的 `bootstrap-icons` 和 `katex`。移动导航使用原生 `details`，主题菜单和移动菜单都支持键盘操作。
+页面样式按 `assets/css/themes.css`（主题变量）、`assets/css/main.css`（站点组件）、`assets/css/markdown.css`（正文内容层）三份加载，基础站点不再加载 Bootstrap、jQuery 和 hc-mobile-nav；`assets/vendor/` 只保留实际使用的 `bootstrap-icons`、`katex` 和 `mermaid`。移动导航使用原生 `details`，主题菜单和移动菜单都支持键盘操作。
 
 文章页目录由正文标题自动生成，不要求手写目录数据。桌面端显示在正文左侧并随页面滚动吸附，收起后正文从 880px 扩展到 1000px；移动端折叠在正文上方。Markdown 标题和文章型 HTML 里的标题都会参与生成。
 
@@ -134,6 +136,7 @@ npm run test:theme		# 校验 themes.json 与 themes.css 的主题颜色一致
 
 npm run assets:sync		# 预览源图片归档计划；build 的 prebuild 会自动执行写入
 npm run build				# 清理 site/ 并执行 Eleventy 构建
+npm run test:mermaid		# 用 Chromium 校验 Mermaid 图表渲染和主题切换
 npm run validate:output		# 校验构建后的 site/
 
 # git

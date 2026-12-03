@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0d14">
+  <meta name="description" content="suhan 的个人博客，收录技术笔记、随笔和交互作品。">
+  <title>权限模型：从ACL到RBAC、ABAC、PBAC，到权限设计落地 - Suhan</title>
+
+  <script type="application/json" id="theme-config">[{"id":"night","label":"夜航深色","color":"#0b0d14","scheme":"dark","default":true},{"id":"paper","label":"纸墨浅色","color":"#f7f4ee","scheme":"light","default":true},{"id":"nocturne","label":"Nocturne 深色","color":"#211d25","scheme":"dark"},{"id":"nocturne-bright","label":"Nocturne Bright","color":"#fbf8ff","scheme":"light"}]</script>
+  <script>
+    // 在首帧前恢复主题，避免刷新时闪白或闪黑；没有保存值时跟随系统偏好。
+    (() => {
+      let stored = null;
+      try {
+        stored = localStorage.getItem("site-theme");
+      } catch (error) {
+        stored = null;
+      }
+      const themeConfigElement = document.getElementById("theme-config");
+      const themeConfig = themeConfigElement ? JSON.parse(themeConfigElement.textContent) : [];
+      const systemScheme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      const defaultTheme = themeConfig.find(item => item.scheme === systemScheme && item.default)?.id || themeConfig[0]?.id || "night";
+      const theme = themeConfig.some(item => item.id === stored) ? stored : defaultTheme;
+      document.documentElement.dataset.theme = theme;
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      if (themeColor) themeColor.content = themeConfig.find(item => item.id === theme)?.color || "#0b0d14";
+    })();
+  </script>
+
+  <link href="/assets/images/suhan.png" rel="icon">
+  <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/assets/css/themes.css?v=3b4463b8c8" rel="stylesheet">
+  <link href="/assets/css/main.css?v=3b4463b8c8" rel="stylesheet">
+  <link href="/assets/css/markdown.css?v=3b4463b8c8" rel="stylesheet">
+  <link href="/assets/vendor/katex/katex.min.css" rel="stylesheet">
+</head>
+<body>
+  <a class="visually-hidden" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="brand" aria-label="Suhan 首页">
+      <img src="/assets/images/suhan.png" alt="" class="brand-mark" width="28" height="28" aria-hidden="true">
+      <span class="brand-name">Suhan</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      <ul class="nav-links">
+        <li><a href="/" class="nav-link">Home</a></li>
+        <li><a href="/categories/essay/" class="nav-link">Essay</a></li>
+        <li><a href="/categories/it/" class="nav-link is-active" aria-current="page">IT</a></li>
+        <li><a href="/categories/acgn/" class="nav-link">ACGN</a></li>
+        <li><a href="/about/" class="nav-link">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a href="https://github.com/suhan42" class="icon-link" target="_blank" rel="noopener" aria-label="GitHub">
+        <span class="bi bi-github" aria-hidden="true"></span>
+      </a>
+
+      <details class="theme-picker" data-theme-picker>
+        <summary class="theme-toggle" data-theme-toggle aria-label="选择主题" title="选择主题">
+          <span class="icon-sun bi bi-brightness-high" aria-hidden="true"></span>
+          <span class="icon-moon bi bi-moon-stars" aria-hidden="true"></span>
+        </summary>
+        <div class="theme-menu" role="group" aria-label="主题选择">
+          <button type="button" class="theme-option" data-theme-option="night" aria-pressed="false"><span class="theme-swatch" style="--swatch: #0b0d14" aria-hidden="true"></span>夜航深色</button>
+          <button type="button" class="theme-option" data-theme-option="paper" aria-pressed="false"><span class="theme-swatch" style="--swatch: #f7f4ee" aria-hidden="true"></span>纸墨浅色</button>
+          <button type="button" class="theme-option" data-theme-option="nocturne" aria-pressed="false"><span class="theme-swatch" style="--swatch: #211d25" aria-hidden="true"></span>Nocturne 深色</button>
+          <button type="button" class="theme-option" data-theme-option="nocturne-bright" aria-pressed="false"><span class="theme-swatch" style="--swatch: #fbf8ff" aria-hidden="true"></span>Nocturne Bright</button>
+        </div>
+      </details>
+
+      <details class="mobile-nav">
+        <summary class="icon-link" aria-label="打开导航菜单">
+          <span class="bi bi-list" aria-hidden="true"></span>
+        </summary>
+        <nav class="mobile-menu" aria-label="移动导航">
+          <a href="/">Home</a>
+          <a href="/categories/essay/">Essay</a>
+          <a href="/categories/it/" class="is-active" aria-current="page">IT</a>
+          <a href="/categories/acgn/">ACGN</a>
+          <a href="/about/">About</a>
+          <a href="/archive/">Archive</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+  <main id="main" class="layout post-layout-shell" tabindex="-1">
+<div class="post-layout">
+  <details class="post-toc" open>
+    <summary aria-label="收起文章目录">
+      <span>目录</span>
+      <span class="bi bi-chevron-double-left toc-toggle-glyph" aria-hidden="true"></span>
+    </summary>
+    <nav aria-label="文章目录">
+      <ol class="toc-list">
+<li class="toc-item toc-level-1"><a href="#%E6%9D%83%E9%99%90%E6%A8%A1%E5%9E%8B%E4%BB%8Eacl%E5%88%B0rbacabacpbac%E5%88%B0%E6%9D%83%E9%99%90%E8%AE%BE%E8%AE%A1%E8%90%BD%E5%9C%B0">权限模型：从ACL到RBAC、ABAC、PBAC，到权限设计落地</a></li>
+<li class="toc-item toc-level-2"><a href="#0-%E4%BB%8E-acl-%E8%B8%A9%E5%9D%91%E8%AF%B4%E8%B5%B7%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E6%BC%94%E8%BF%9B%E5%88%B0-rbac">0. 从 ACL 踩坑说起：为什么要演进到 RBAC</a></li>
+<li class="toc-item toc-level-2"><a href="#1-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E6%9D%83%E9%99%90%E6%A8%A1%E5%9E%8B">1. 为什么需要权限模型</a></li>
+<li class="toc-item toc-level-2"><a href="#2-rbac%E5%9F%BA%E4%BA%8E%E8%A7%92%E8%89%B2%E7%9A%84%E8%AE%BF%E9%97%AE%E6%8E%A7%E5%88%B6">2. RBAC：基于角色的访问控制</a></li>
+<li class="toc-item toc-level-3"><a href="#21-%E5%9F%BA%E6%9C%AC%E5%85%B3%E7%B3%BB">2.1 基本关系</a></li>
+<li class="toc-item toc-level-3"><a href="#22-%E5%B8%B8%E8%A7%81%E7%9A%84%E6%9D%83%E9%99%90%E5%B1%82%E7%BA%A7">2.2 常见的权限层级</a></li>
+<li class="toc-item toc-level-3"><a href="#23-rbac-%E7%9A%84%E5%B8%B8%E8%A7%81%E5%8F%98%E4%BD%93">2.3 RBAC 的常见变体</a></li>
+<li class="toc-item toc-level-4"><a href="#rbac0%E5%9F%BA%E7%A1%80%E6%A8%A1%E5%9E%8B">RBAC0：基础模型</a></li>
+<li class="toc-item toc-level-4"><a href="#rbac1%E5%B8%A6%E8%A7%92%E8%89%B2%E7%BB%A7%E6%89%BF">RBAC1：带角色继承</a></li>
+<li class="toc-item toc-level-4"><a href="#rbac2%E5%B8%A6%E7%BA%A6%E6%9D%9F">RBAC2：带约束</a></li>
+<li class="toc-item toc-level-4"><a href="#rbac3%E7%BB%9F%E4%B8%80%E6%A8%A1%E5%9E%8B">RBAC3：统一模型</a></li>
+<li class="toc-item toc-level-3"><a href="#24-%E7%94%A8%E6%88%B7%E7%BB%84%E6%89%B9%E9%87%8F%E5%8A%A0%E4%BA%BA%E7%9A%84%E6%95%91%E6%98%9F">2.4 用户组：批量加人的救星</a></li>
+<li class="toc-item toc-level-3"><a href="#25-rbac-%E7%9A%84%E4%BC%98%E7%82%B9%E5%92%8C%E5%B1%80%E9%99%90">2.5 RBAC 的优点和局限</a></li>
+<li class="toc-item toc-level-2"><a href="#3-abac%E5%9F%BA%E4%BA%8E%E5%B1%9E%E6%80%A7%E7%9A%84%E8%AE%BF%E9%97%AE%E6%8E%A7%E5%88%B6">3. ABAC：基于属性的访问控制</a></li>
+<li class="toc-item toc-level-3"><a href="#31-%E5%9B%9B%E7%B1%BB%E5%85%B3%E9%94%AE%E5%B1%9E%E6%80%A7">3.1 四类关键属性</a></li>
+<li class="toc-item toc-level-3"><a href="#32-%E5%85%B8%E5%9E%8B%E8%A7%84%E5%88%99%E7%A4%BA%E4%BE%8B">3.2 典型规则示例</a></li>
+<li class="toc-item toc-level-3"><a href="#33-abac-%E7%9A%84%E4%BC%98%E7%82%B9%E5%92%8C%E5%B1%80%E9%99%90">3.3 ABAC 的优点和局限</a></li>
+<li class="toc-item toc-level-2"><a href="#4-pbac%E5%9F%BA%E4%BA%8E%E7%AD%96%E7%95%A5%E7%9A%84%E8%AE%BF%E9%97%AE%E6%8E%A7%E5%88%B6">4. PBAC：基于策略的访问控制</a></li>
+<li class="toc-item toc-level-2"><a href="#5-%E5%85%B6%E4%BB%96%E5%B8%B8%E8%A7%81%E6%9D%83%E9%99%90%E6%80%9D%E6%83%B3">5. 其他常见权限思想</a></li>
+<li class="toc-item toc-level-3"><a href="#51-acl%E8%AE%BF%E9%97%AE%E6%8E%A7%E5%88%B6%E5%88%97%E8%A1%A8">5.1 ACL：访问控制列表</a></li>
+<li class="toc-item toc-level-3"><a href="#52-dac%E8%87%AA%E4%B8%BB%E8%AE%BF%E9%97%AE%E6%8E%A7%E5%88%B6">5.2 DAC：自主访问控制</a></li>
+<li class="toc-item toc-level-3"><a href="#53-mac%E5%BC%BA%E5%88%B6%E8%AE%BF%E9%97%AE%E6%8E%A7%E5%88%B6">5.3 MAC：强制访问控制</a></li>
+<li class="toc-item toc-level-3"><a href="#54-rebac%E5%9F%BA%E4%BA%8E%E5%85%B3%E7%B3%BB%E7%9A%84%E8%AE%BF%E9%97%AE%E6%8E%A7%E5%88%B6">5.4 ReBAC：基于关系的访问控制</a></li>
+<li class="toc-item toc-level-2"><a href="#6-%E6%A8%A1%E5%9E%8B%E9%80%89%E6%8B%A9%E5%BB%BA%E8%AE%AE">6. 模型选择建议</a></li>
+<li class="toc-item toc-level-2"><a href="#7-%E6%8E%A8%E8%8D%90%E8%90%BD%E5%9C%B0%E6%96%B9%E6%A1%88">7. 推荐落地方案</a></li>
+<li class="toc-item toc-level-3"><a href="#71-%E5%85%88%E6%8A%8A-rbac-%E5%BA%95%E5%BA%A7%E5%81%9A%E7%A8%B3">7.1 先把 RBAC 底座做稳</a></li>
+<li class="toc-item toc-level-3"><a href="#72-%E5%9B%9B%E7%A7%8D%E6%9D%83%E9%99%90%E7%B2%92%E5%BA%A6%E8%8F%9C%E5%8D%95%E6%93%8D%E4%BD%9C%E6%95%B0%E6%8D%AE%E5%AD%97%E6%AE%B5">7.2 四种权限粒度：菜单、操作、数据、字段</a></li>
+<li class="toc-item toc-level-3"><a href="#73-%E6%8E%A5%E5%8F%A3%E5%B1%82%E7%BB%9F%E4%B8%80%E9%89%B4%E6%9D%83">7.3 接口层统一鉴权</a></li>
+<li class="toc-item toc-level-3"><a href="#74-%E6%95%B0%E6%8D%AE%E6%9D%83%E9%99%90%E5%8D%95%E7%8B%AC%E8%AE%BE%E8%AE%A1">7.4 数据权限单独设计</a></li>
+<li class="toc-item toc-level-3"><a href="#75-%E6%9D%83%E9%99%90%E7%BC%93%E5%AD%98%E8%AE%BE%E8%AE%A1">7.5 权限缓存设计</a></li>
+<li class="toc-item toc-level-2"><a href="#8-%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5%E8%A6%81%E7%82%B9">8. 工程实践要点</a></li>
+<li class="toc-item toc-level-3"><a href="#81-%E5%89%8D%E5%90%8E%E7%AB%AF%E6%9D%83%E9%99%90%E8%81%8C%E8%B4%A3%E5%88%86%E7%A6%BB">8.1 前后端权限职责分离</a></li>
+<li class="toc-item toc-level-3"><a href="#82-%E6%9D%83%E9%99%90%E7%B2%92%E5%BA%A6%E8%A6%81%E5%85%8B%E5%88%B6">8.2 权限粒度要克制</a></li>
+<li class="toc-item toc-level-3"><a href="#83-%E9%BB%98%E8%AE%A4%E6%8B%92%E7%BB%9D">8.3 默认拒绝</a></li>
+<li class="toc-item toc-level-3"><a href="#84-%E6%9C%80%E5%B0%8F%E6%9D%83%E9%99%90%E5%8E%9F%E5%88%99">8.4 最小权限原则</a></li>
+<li class="toc-item toc-level-3"><a href="#85-%E5%AE%A1%E8%AE%A1%E5%92%8C%E5%8F%AF%E8%A7%A3%E9%87%8A%E6%80%A7">8.5 审计和可解释性</a></li>
+<li class="toc-item toc-level-2"><a href="#9-%E5%B8%B8%E8%A7%81%E9%94%99%E8%AF%AF%E5%92%8C%E8%A7%84%E9%81%BF%E6%96%B9%E5%BC%8F">9. 常见错误和规避方式</a></li>
+<li class="toc-item toc-level-2"><a href="#10-%E4%B8%80%E5%8F%A5%E8%AF%9D%E6%80%BB%E7%BB%93">10. 一句话总结</a></li>
+<li class="toc-item toc-level-2"><a href="#%E5%8F%82%E8%80%83">参考</a></li>
+</ol>
+    </nav>
+  </details>
+
+  <article class="post-page">
+    <div class="post-meta">
+      <a href="/categories/it/design/" class="post-category">
+        it / 设计      </a>
+      <time datetime="2026-12-03">2026-12-03</time>
+      <span aria-hidden="true">/</span>
+      <a href="/tags/security/">#security</a>
+    </div>
+
+    <h1 id="post-title" class="post-title">权限模型：从ACL到RBAC、ABAC、PBAC，到权限设计落地</h1>
+
+    <div class="post-body">
+<h1 id="权限模型从acl到rbacabacpbac到权限设计落地">权限模型：从ACL到RBAC、ABAC、PBAC，到权限设计落地</h1>
+<blockquote>
+<p>权限模型是描述&quot;谁能对什么资源做什么操作&quot;的一整套规则体系。它的核心不是&quot;给用户加权限&quot;这么简单，而是要在不同的业务规模、组织结构和安全要求下，选择合适的授权方式，让权限既可控又可维护。</p>
+</blockquote>
+<h2 id="0-从-acl-踩坑说起为什么要演进到-rbac">0. 从 ACL 踩坑说起：为什么要演进到 RBAC</h2>
+<p>ACL（Access Control List，访问控制列表）最直观的做法是：<strong>直接在资源或用户身上维护一条条授权记录</strong>。系统只有几个人时，这样很快；但人一多、资源一多，授权关系就会失控。</p>
+<p>假设一个后台有 20 个接口，50 个运营人员都要拥有其中 15 个接口的访问权。如果直接给用户挂权限，就要维护 <code>50 × 15 = 750</code> 条用户-权限关系；一旦某个接口权限调整，还可能要改几十条记录。</p>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">flowchart LR
+    subgraph ACL[直接授权：用户挂权限]
+        U1[用户 A] --&gt; P1[接口权限 1]
+        U1 --&gt; P2[接口权限 2]
+        U2[用户 B] --&gt; P3[接口权限 1]
+        U2 --&gt; P4[接口权限 2]
+        U3[用户 C] --&gt; P5[接口权限 1]
+        U3 --&gt; P6[接口权限 2]
+    end
+
+    subgraph RBAC[角色授权：权限挂在角色上]
+        UA[用户 A] --&gt; R[运营角色]
+        UB[用户 B] --&gt; R
+        UC[用户 C] --&gt; R
+        R --&gt; RP[同一组接口权限]
+    end</pre></div>
+<p>RBAC 的价值就在这里：先把这组权限收敛成一个角色，再把角色分配给用户。同样的 50 个用户和 15 个权限，只需要维护 50 条用户-角色关系和 15 条角色-权限关系。权限调整时改角色即可，不需要遍历所有用户。</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>ACL 直接授权</th>
+<th>RBAC 角色授权</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>授权对象</td>
+<td>用户直接关联权限</td>
+<td>用户关联角色，角色关联权限</td>
+</tr>
+<tr>
+<td>批量加人</td>
+<td>逐个用户重复配置</td>
+<td>加入已有角色即可</td>
+</tr>
+<tr>
+<td>权限调整</td>
+<td>可能修改大量用户记录</td>
+<td>只修改角色权限</td>
+</tr>
+<tr>
+<td>职责表达</td>
+<td>很难看出岗位含义</td>
+<td>角色名能体现岗位、职责</td>
+</tr>
+<tr>
+<td>适用场景</td>
+<td>少量特殊资源、个人协作</td>
+<td>组织化后台、多用户业务系统</td>
+</tr>
+</tbody>
+</table>
+<p>所以，ACL 不是错误方案，而是适合&quot;少数资源的特殊授权&quot;。真正的问题是：<strong>把它当成组织化系统的主权限模型，规模一大就会变成维护灾难</strong>。RBAC 正是为了解决这个问题而出现的。</p>
+<h2 id="1-为什么需要权限模型">1. 为什么需要权限模型</h2>
+<p>随着系统从个人工具成长为多用户、多部门、多角色的平台，权限问题会经历几个典型阶段：</p>
+<ol>
+<li><strong>写死权限</strong>：代码里直接判断&quot;用户是不是管理员&quot;，早期最快，但每新增一个权限点都要改代码。</li>
+<li><strong>用户直接挂权限</strong>：把权限记录到用户身上，看似灵活，但用户多了之后授权会变得混乱且难审计。</li>
+<li><strong>基于角色的权限控制（RBAC）</strong>：把权限挂在&quot;角色&quot;上，用户绑定角色，通过角色间接获得权限，大幅降低重复配置成本。</li>
+<li><strong>基于属性的权限控制（ABAC）</strong>：除了角色，还要考虑部门、数据归属、资源状态、时间、IP 等上下文条件。</li>
+<li><strong>基于策略的权限控制（PBAC）</strong>：把授权规则抽象成集中管理的策略，更适合复杂组织和跨系统治理。</li>
+</ol>
+<p>权限系统通常要同时回答两个问题：</p>
+<ul>
+<li><strong>认证（Authentication）</strong>：证明&quot;你是谁&quot;，比如账号密码登录、Token 校验。</li>
+<li><strong>授权（Authorization）</strong>：决定&quot;你能做什么&quot;，比如某个用户能否访问 <code>/admin/user/list</code> 接口。</li>
+</ul>
+<p>这两者经常被混为一谈，但它们是完全不同的阶段。认证解决身份可信问题，授权解决访问边界问题。</p>
+<h2 id="2-rbac基于角色的访问控制">2. RBAC：基于角色的访问控制</h2>
+<p>RBAC 是目前业务系统中最常用的权限模型，核心思想是：<strong>不直接把权限分配给用户，而是先分配给角色，再让用户绑定角色</strong>。</p>
+<h3 id="21-基本关系">2.1 基本关系</h3>
+<p>RBAC 的核心实体有四个：</p>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">flowchart LR
+    U[用户 User]
+    R[角色 Role]
+    P[权限 Permission]
+    RES[资源 Resource]
+
+    U -- &quot;绑定 N:M&quot; --&gt; R
+    R -- &quot;关联 N:M&quot; --&gt; P
+    P -- &quot;作用于&quot; --&gt; RES</pre></div>
+<p>图中用户和角色是多对多关系，角色和权限也是多对多关系。资源是权限最终保护的对象，可以是菜单、接口、按钮、数据行或字段。</p>
+<p>一个更完整的数据库表结构通常如下：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>sys_user           用户表</span></span>
+<span class="line"><span class="line-number">2</span><span>sys_role           角色表</span></span>
+<span class="line"><span class="line-number">3</span><span>sys_menu           菜单/资源表</span></span>
+<span class="line"><span class="line-number">4</span><span>sys_permission     权限表，如按钮、接口、数据权限点</span></span>
+<span class="line"><span class="line-number">5</span><span>sys_user_role      用户-角色关联表</span></span>
+<span class="line"><span class="line-number">6</span><span>sys_role_menu      角色-菜单关联表</span></span>
+<span class="line"><span class="line-number">7</span><span>sys_role_permission 角色-权限关联表</span></span></code></pre>
+<p>在很多中小型系统里，<code>sys_menu</code>、<code>sys_permission</code> 可能合并成一张表，用 <code>type</code> 字段区分目录、菜单、按钮或接口。</p>
+<h3 id="22-常见的权限层级">2.2 常见的权限层级</h3>
+<p>RBAC 通常不只是控制页面，而是分成多个层次：</p>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>控制内容</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>菜单权限</td>
+<td>用户能看到哪些页面</td>
+<td>用户管理、订单管理、日志管理</td>
+</tr>
+<tr>
+<td>页面元素权限</td>
+<td>页面里能看到哪些按钮</td>
+<td>新增、编辑、删除、导出、审核</td>
+</tr>
+<tr>
+<td>接口权限</td>
+<td>前端按钮只是入口，后端接口必须再校验一次</td>
+<td><code>POST /admin/user</code>、<code>DELETE /admin/user/{id}</code></td>
+</tr>
+<tr>
+<td>数据权限</td>
+<td>同一个接口能看到或操作哪些数据</td>
+<td>只能看本部门、只能看本人创建的订单</td>
+</tr>
+<tr>
+<td>字段权限</td>
+<td>同一条数据里能看到哪些字段</td>
+<td>普通用户看不到手机号、薪资、成本价</td>
+</tr>
+</tbody>
+</table>
+<p>这里最容易犯的错误是：<strong>只隐藏了前端按钮，却没有在后端接口做权限校验</strong>。前端控制只是交互体验，真正的安全边界必须放在后端。</p>
+<h3 id="23-rbac-的常见变体">2.3 RBAC 的常见变体</h3>
+<h4 id="rbac0基础模型">RBAC0：基础模型</h4>
+<p>最基础的&quot;用户 - 角色 - 权限&quot;关系。</p>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">flowchart LR
+    U[用户] --&gt; R[角色]
+    R --&gt; P[权限]</pre></div>
+<p>适用场景：小型管理系统、后台菜单权限、接口权限。</p>
+<h4 id="rbac1带角色继承">RBAC1：带角色继承</h4>
+<p>角色之间可以存在父子关系，子角色自动继承父角色的权限。</p>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">flowchart TD
+    A[总经理角色] --&gt;|继承| B[部门经理角色]
+    B --&gt;|继承| C[普通员工角色]
+
+    A -.拥有全部权限.-&gt; AP[总经理权限集合]
+    B -.继承总经理权限 + 自身权限.-&gt; BP[部门经理权限集合]
+    C -.继承部门经理权限 + 自身权限.-&gt; CP[普通员工权限集合]</pre></div>
+<p>优点是能减少重复配置，缺点是继承链一旦过深，权限追溯会变难。</p>
+<h4 id="rbac2带约束">RBAC2：带约束</h4>
+<p>在 RBAC0 的基础上增加约束条件，例如：</p>
+<ul>
+<li><strong>互斥角色</strong>：一个人不能同时是&quot;申请人&quot;和&quot;审批人&quot;。</li>
+<li><strong>最小权限原则</strong>：只授予完成工作所必需的最小权限。</li>
+<li><strong>角色数量限制</strong>：一个用户最多能同时拥有几个敏感角色。</li>
+</ul>
+<p>这类约束在财务、采购、审批流等场景非常重要。</p>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">flowchart LR
+    U[用户]
+    R1[申请人角色]
+    R2[审批人角色]
+    X{{互斥约束}}
+
+    U --&gt; R1
+    U -.冲突时禁止同时绑定.- R2
+    R1 -.约束控制.- X
+    R2 -.约束控制.- X</pre></div>
+<h4 id="rbac3统一模型">RBAC3：统一模型</h4>
+<p>同时支持角色继承和约束，是功能最完整的 RBAC 形态。但业务系统通常不会一上来就实现 RBAC3，因为它会增加理解成本和维护复杂度。</p>
+<h3 id="24-用户组批量加人的救星">2.4 用户组：批量加人的救星</h3>
+<p>用户组可以理解为&quot;一批用户的集合&quot;。它不是要替代角色，而是在用户和角色之间增加一层批量管理机制。</p>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">flowchart LR
+    U1[新员工 A]
+    U2[新员工 B]
+    U3[新员工 C]
+    G[用户组：华东区运营]
+    R1[角色：运营专员]
+    R2[角色：订单查看]
+    P1[订单列表权限]
+    P2[订单详情权限]
+
+    U1 --&gt; G
+    U2 --&gt; G
+    U3 --&gt; G
+    G --&gt; R1
+    G --&gt; R2
+    R1 --&gt; P1
+    R2 --&gt; P2</pre></div>
+<p>假如公司新来 30 个同岗位员工，如果没有用户组，管理员需要给 30 个人逐个绑定角色；有了&quot;华东区运营&quot;用户组后，只需要把新人加入用户组，用户组已绑定的角色和权限就会自动生效。</p>
+<p>适合用用户组的场景包括：</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>用户组示例</th>
+<th>收益</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>批量入职</td>
+<td>新员工组、外包人员组</td>
+<td>入职后只加组，不逐个配权限</td>
+</tr>
+<tr>
+<td>组织协作</td>
+<td>华东区运营组、A 项目组</td>
+<td>按团队统一授权，人员变动更简单</td>
+</tr>
+<tr>
+<td>临时授权</td>
+<td>大促值班组、项目临时协作组</td>
+<td>到期移除用户组即可批量回收权限</td>
+</tr>
+<tr>
+<td>多租户/机构</td>
+<td>租户 A 管理员组、机构 B 只读组</td>
+<td>避免同一套角色在多个租户里重复配置</td>
+</tr>
+</tbody>
+</table>
+<p>用户组的优点是能显著降低批量加人、换组、回收权限的成本；缺点是链路从&quot;用户 → 角色&quot;变成&quot;用户 → 用户组 → 角色 → 权限&quot;后，查询实际权限时要同时合并直接角色和用户组角色，排查权限来源也要更清晰。</p>
+<p>工程上建议保留&quot;权限来源&quot;信息，例如最终判断权限时能看出某个权限来自<code>用户直接绑定角色</code>、<code>用户组 A 绑定角色</code>还是<code>部门默认组绑定角色</code>。否则用户加入多个用户组后，很难回答&quot;他为什么有这个权限&quot;。</p>
+<h3 id="25-rbac-的优点和局限">2.5 RBAC 的优点和局限</h3>
+<p><strong>优点：</strong></p>
+<ul>
+<li>模型直观，符合组织结构中的&quot;岗位、职责、角色&quot;概念。</li>
+<li>授权成本低，权限变更通常只改角色，不用逐个用户调整。</li>
+<li>便于审计，可以回答&quot;某个角色有哪些权限&quot;和&quot;某个用户继承了哪些权限&quot;。</li>
+</ul>
+<p><strong>局限：</strong></p>
+<ul>
+<li>角色爆炸：业务一旦复杂，会出现&quot;华东区 A 产品线运营专员&quot;&quot;华南区 B 产品线只读专员&quot;这类大量细碎角色。</li>
+<li>对上下文表达不足：很难自然地描述&quot;只能看本人创建的资源&quot;&quot;只能在工作时间访问&quot;&quot;只能审批金额小于 5000 元的订单&quot;。</li>
+<li>数据权限和字段权限需要额外设计，不能只靠&quot;角色表 + 权限表&quot;解决。</li>
+</ul>
+<p>因此，RBAC 适合作为主体授权框架，但当数据隔离和上下文条件变复杂时，通常要和 ABAC 结合。</p>
+<h2 id="3-abac基于属性的访问控制">3. ABAC：基于属性的访问控制</h2>
+<p>ABAC 的核心思想是：<strong>授权不再只看角色，而是根据主体属性、资源属性、环境属性和操作类型动态计算</strong>。</p>
+<p>可以把它理解成一个判断函数：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>主体属性 + 资源属性 + 环境属性 + 操作类型 → 允许 / 拒绝</span></span></code></pre>
+<h3 id="31-四类关键属性">3.1 四类关键属性</h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>含义</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主体属性</td>
+<td>访问者的特征</td>
+<td>用户 ID、部门、岗位、职级、标签、安全等级</td>
+</tr>
+<tr>
+<td>资源属性</td>
+<td>被访问对象的特征</td>
+<td>创建人、所属部门、所属租户、状态、密级、金额</td>
+</tr>
+<tr>
+<td>环境属性</td>
+<td>请求发生时的上下文</td>
+<td>时间、IP、设备、网络区域、风险等级</td>
+</tr>
+<tr>
+<td>操作属性</td>
+<td>要执行的动作</td>
+<td>查看、创建、修改、删除、导出、审批</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-典型规则示例">3.2 典型规则示例</h3>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>允许用户查看订单，当且仅当：</span></span>
+<span class="line"><span class="line-number">2</span><span>  用户部门 == 订单所属部门</span></span>
+<span class="line"><span class="line-number">3</span><span>  且 用户岗位是"订单专员"</span></span>
+<span class="line"><span class="line-number">4</span><span>  且 订单状态不是"已归档"</span></span>
+<span class="line"><span class="line-number">5</span><span>  且 当前时间在工作时间内</span></span></code></pre>
+<p>这类规则用纯 RBAC 表达会很别扭，但用 ABAC 就很自然。</p>
+<h3 id="33-abac-的优点和局限">3.3 ABAC 的优点和局限</h3>
+<p><strong>优点：</strong></p>
+<ul>
+<li>能表达复杂的数据隔离规则，比如按部门、租户、创建人、区域、金额、状态控制。</li>
+<li>灵活性高，适合多租户、中台、平台型系统。</li>
+<li>可以减少角色数量，把上下文逻辑从角色中剥离出来。</li>
+</ul>
+<p><strong>局限：</strong></p>
+<ul>
+<li>规则分散后容易变得难理解，排查&quot;为什么这个用户没权限&quot;会比 RBAC 更复杂。</li>
+<li>每次鉴权可能需要加载用户、部门、资源归属等更多数据，要关注性能。</li>
+<li>规则冲突、优先级、默认拒绝、显式拒绝都需要明确设计。</li>
+</ul>
+<h2 id="4-pbac基于策略的访问控制">4. PBAC：基于策略的访问控制</h2>
+<p>PBAC 可以看作 ABAC 的工程化升级。它把授权规则集中成可管理的策略对象，通常包含：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>策略名称</span></span>
+<span class="line"><span class="line-number">2</span><span>作用对象：哪些用户、部门、角色、服务</span></span>
+<span class="line"><span class="line-number">3</span><span>作用资源：哪些 API、菜单、数据集、字段</span></span>
+<span class="line"><span class="line-number">4</span><span>生效条件：环境、时间、风险等级等上下文</span></span>
+<span class="line"><span class="line-number">5</span><span>效果：允许 / 拒绝</span></span>
+<span class="line"><span class="line-number">6</span><span>优先级：多条策略冲突时如何取舍</span></span></code></pre>
+<p>一个策略可以表示为：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span class="line-number">2</span><span style="color:#005CC5;--shiki-dark:#79B8FF">  "name"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"部门内订单查看"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">3</span><span style="color:#005CC5;--shiki-dark:#79B8FF">  "effect"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"allow"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">4</span><span style="color:#005CC5;--shiki-dark:#79B8FF">  "subjects"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: [</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"role:order_operator"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span class="line-number">5</span><span style="color:#005CC5;--shiki-dark:#79B8FF">  "resources"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: [</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"order:*"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span class="line-number">6</span><span style="color:#005CC5;--shiki-dark:#79B8FF">  "actions"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: [</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"order:read"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span class="line-number">7</span><span style="color:#005CC5;--shiki-dark:#79B8FF">  "condition"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"subject.deptId == resource.deptId"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">8</span><span style="color:#005CC5;--shiki-dark:#79B8FF">  "priority"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">100</span></span>
+<span class="line"><span class="line-number">9</span><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p>PBAC 的价值不在于&quot;又发明了一种新模型&quot;，而在于把权限规则从代码里抽出来，变成可以集中配置、版本管理、灰度发布、审计追溯的策略资产。</p>
+<p>它的典型落地方向包括：</p>
+<ul>
+<li>集中式策略引擎，业务服务通过 SDK 或接口调用鉴权。</li>
+<li>策略版本化，权限变更前能评审、变更后能回滚。</li>
+<li>策略测试，上线前验证&quot;某类用户访问某类资源&quot;的预期结果。</li>
+<li>统一审计，记录谁在什么时间、因为命中哪条策略被允许或拒绝。</li>
+</ul>
+<h2 id="5-其他常见权限思想">5. 其他常见权限思想</h2>
+<h3 id="51-acl访问控制列表">5.1 ACL：访问控制列表</h3>
+<p>ACL 直接在资源上维护&quot;哪些主体可以访问&quot;的列表。</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>文档 A</span></span>
+<span class="line"><span class="line-number">2</span><span>  - 用户 1：可读</span></span>
+<span class="line"><span class="line-number">3</span><span>  - 用户 2：可读、可写</span></span>
+<span class="line"><span class="line-number">4</span><span>  - 部门 3：可读</span></span></code></pre>
+<p>ACL 适合资源数量可控、协作关系明确的场景，例如网盘、文档、项目空间。</p>
+<p>优点是直观，针对某个资源能一眼看出谁有权限；缺点是资源多了之后列表维护成本高，很难体现组织和岗位关系。</p>
+<h3 id="52-dac自主访问控制">5.2 DAC：自主访问控制</h3>
+<p>DAC 的特点是资源的所有者可以自主决定把权限授予谁。例如个人文档的创建者可以把文档分享给其他同事。</p>
+<p>它适合个人协作场景，但在企业级系统里要小心：如果每个人都随意授权，权限边界会很快失控。</p>
+<h3 id="53-mac强制访问控制">5.3 MAC：强制访问控制</h3>
+<p>MAC 由系统按安全级别强制控制访问，资源所有者不能随意变更权限。常见于军工、涉密系统或高安全等级平台。</p>
+<p>典型规则是&quot;不上读、不下写&quot;，即低密级用户不能读高密级信息，高密级用户不能把信息写入低密级区域。</p>
+<h3 id="54-rebac基于关系的访问控制">5.4 ReBAC：基于关系的访问控制</h3>
+<p>ReBAC 关注主体和资源之间的关系，例如：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>用户是文档的 owner</span></span>
+<span class="line"><span class="line-number">2</span><span>用户是文档所在团队的 member</span></span>
+<span class="line"><span class="line-number">3</span><span>用户是某条评论的 author</span></span>
+<span class="line"><span class="line-number">4</span><span>用户是某个组织空间的 admin</span></span></code></pre>
+<p>它适合社交网络、协同文档、云盘、组织空间这类关系复杂的产品。Google Zanzibar 是这个方向的代表性设计。</p>
+<h2 id="6-模型选择建议">6. 模型选择建议</h2>
+<p>不要一上来就追求最复杂的模型。更合理的路径是按业务阶段演进：</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>推荐模型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单体后台、少量角色</td>
+<td>RBAC0</td>
+<td>先做用户、角色、权限、菜单的稳定基础</td>
+</tr>
+<tr>
+<td>多组织、多部门</td>
+<td>RBAC + 数据权限</td>
+<td>增加部门、租户、数据范围字段</td>
+</tr>
+<tr>
+<td>平台型、多租户、中台</td>
+<td>RBAC + ABAC</td>
+<td>用属性规则控制数据隔离和上下文</td>
+</tr>
+<tr>
+<td>权限要求集中治理</td>
+<td>PBAC / 策略引擎</td>
+<td>把规则抽成策略资产，统一鉴权入口</td>
+</tr>
+<tr>
+<td>协同文档、网盘、社交</td>
+<td>ReBAC 或 ACL</td>
+<td>按资源关系和个人授权控制访问</td>
+</tr>
+</tbody>
+</table>
+<p>实际项目里很少只用一种模型。常见的组合是：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>RBAC 管粗粒度角色</span></span>
+<span class="line"><span class="line-number">2</span><span>ABAC 管数据范围和上下文</span></span>
+<span class="line"><span class="line-number">3</span><span>ACL/ReBAC 管特殊资源协作关系</span></span>
+<span class="line"><span class="line-number">4</span><span>PBAC 把这些规则统一策略化</span></span></code></pre>
+<h2 id="7-推荐落地方案">7. 推荐落地方案</h2>
+<h3 id="71-先把-rbac-底座做稳">7.1 先把 RBAC 底座做稳</h3>
+<p>最小可用的表结构如下：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#D73A49;--shiki-dark:#F97583">CREATE</span><span style="color:#D73A49;--shiki-dark:#F97583"> TABLE</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> sys_user</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span></span>
+<span class="line"><span class="line-number">2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  id </span><span style="color:#D73A49;--shiki-dark:#F97583">BIGINT</span><span style="color:#D73A49;--shiki-dark:#F97583"> PRIMARY KEY</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">3</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  username </span><span style="color:#D73A49;--shiki-dark:#F97583">VARCHAR</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">64</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">NOT NULL</span><span style="color:#D73A49;--shiki-dark:#F97583"> UNIQUE</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">4</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  dept_id </span><span style="color:#D73A49;--shiki-dark:#F97583">BIGINT</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">5</span><span style="color:#D73A49;--shiki-dark:#F97583">  status</span><span style="color:#D73A49;--shiki-dark:#F97583"> TINYINT</span><span style="color:#D73A49;--shiki-dark:#F97583"> NOT NULL</span><span style="color:#D73A49;--shiki-dark:#F97583"> DEFAULT</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 1</span></span>
+<span class="line"><span class="line-number">6</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span class="line-number">7</span></span>
+<span class="line"><span class="line-number">8</span><span style="color:#D73A49;--shiki-dark:#F97583">CREATE</span><span style="color:#D73A49;--shiki-dark:#F97583"> TABLE</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> sys_role</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span></span>
+<span class="line"><span class="line-number">9</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  id </span><span style="color:#D73A49;--shiki-dark:#F97583">BIGINT</span><span style="color:#D73A49;--shiki-dark:#F97583"> PRIMARY KEY</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">10</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  role_name </span><span style="color:#D73A49;--shiki-dark:#F97583">VARCHAR</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">64</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">NOT NULL</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">11</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  role_key </span><span style="color:#D73A49;--shiki-dark:#F97583">VARCHAR</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">64</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">NOT NULL</span><span style="color:#D73A49;--shiki-dark:#F97583"> UNIQUE</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">12</span><span style="color:#D73A49;--shiki-dark:#F97583">  status</span><span style="color:#D73A49;--shiki-dark:#F97583"> TINYINT</span><span style="color:#D73A49;--shiki-dark:#F97583"> NOT NULL</span><span style="color:#D73A49;--shiki-dark:#F97583"> DEFAULT</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 1</span></span>
+<span class="line"><span class="line-number">13</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span class="line-number">14</span></span>
+<span class="line"><span class="line-number">15</span><span style="color:#D73A49;--shiki-dark:#F97583">CREATE</span><span style="color:#D73A49;--shiki-dark:#F97583"> TABLE</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> sys_menu</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span></span>
+<span class="line"><span class="line-number">16</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  id </span><span style="color:#D73A49;--shiki-dark:#F97583">BIGINT</span><span style="color:#D73A49;--shiki-dark:#F97583"> PRIMARY KEY</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">17</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  parent_id </span><span style="color:#D73A49;--shiki-dark:#F97583">BIGINT</span><span style="color:#D73A49;--shiki-dark:#F97583"> NOT NULL</span><span style="color:#D73A49;--shiki-dark:#F97583"> DEFAULT</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">18</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  menu_name </span><span style="color:#D73A49;--shiki-dark:#F97583">VARCHAR</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">64</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">NOT NULL</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">19</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  menu_type </span><span style="color:#D73A49;--shiki-dark:#F97583">CHAR</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">NOT NULL</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> COMMENT </span><span style="color:#032F62;--shiki-dark:#9ECBFF">'M 目录，C 菜单，F 按钮'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">20</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  perms </span><span style="color:#D73A49;--shiki-dark:#F97583">VARCHAR</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">128</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) COMMENT </span><span style="color:#032F62;--shiki-dark:#9ECBFF">'权限标识，如 system:user:add'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">21</span><span style="color:#D73A49;--shiki-dark:#F97583">  path</span><span style="color:#D73A49;--shiki-dark:#F97583"> VARCHAR</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">255</span><span style="color:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span class="line-number">22</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  component </span><span style="color:#D73A49;--shiki-dark:#F97583">VARCHAR</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">255</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span class="line-number">23</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span class="line-number">24</span></span>
+<span class="line"><span class="line-number">25</span><span style="color:#D73A49;--shiki-dark:#F97583">CREATE</span><span style="color:#D73A49;--shiki-dark:#F97583"> TABLE</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> sys_user_role</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span></span>
+<span class="line"><span class="line-number">26</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  user_id </span><span style="color:#D73A49;--shiki-dark:#F97583">BIGINT</span><span style="color:#D73A49;--shiki-dark:#F97583"> NOT NULL</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">27</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  role_id </span><span style="color:#D73A49;--shiki-dark:#F97583">BIGINT</span><span style="color:#D73A49;--shiki-dark:#F97583"> NOT NULL</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">28</span><span style="color:#D73A49;--shiki-dark:#F97583">  PRIMARY KEY</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (user_id, role_id)</span></span>
+<span class="line"><span class="line-number">29</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span class="line-number">30</span></span>
+<span class="line"><span class="line-number">31</span><span style="color:#D73A49;--shiki-dark:#F97583">CREATE</span><span style="color:#D73A49;--shiki-dark:#F97583"> TABLE</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> sys_permission</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span></span>
+<span class="line"><span class="line-number">32</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  id </span><span style="color:#D73A49;--shiki-dark:#F97583">BIGINT</span><span style="color:#D73A49;--shiki-dark:#F97583"> PRIMARY KEY</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">33</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  permission_name </span><span style="color:#D73A49;--shiki-dark:#F97583">VARCHAR</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">64</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">NOT NULL</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">34</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  permission_key </span><span style="color:#D73A49;--shiki-dark:#F97583">VARCHAR</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">128</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">NOT NULL</span><span style="color:#D73A49;--shiki-dark:#F97583"> UNIQUE</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> COMMENT </span><span style="color:#032F62;--shiki-dark:#9ECBFF">'权限标识，如 order:audit'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">35</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  resource_type </span><span style="color:#D73A49;--shiki-dark:#F97583">VARCHAR</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">32</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">NOT NULL</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> COMMENT </span><span style="color:#032F62;--shiki-dark:#9ECBFF">'menu、api、button、data、field'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">36</span><span style="color:#D73A49;--shiki-dark:#F97583">  status</span><span style="color:#D73A49;--shiki-dark:#F97583"> TINYINT</span><span style="color:#D73A49;--shiki-dark:#F97583"> NOT NULL</span><span style="color:#D73A49;--shiki-dark:#F97583"> DEFAULT</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 1</span></span>
+<span class="line"><span class="line-number">37</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span class="line-number">38</span></span>
+<span class="line"><span class="line-number">39</span><span style="color:#D73A49;--shiki-dark:#F97583">CREATE</span><span style="color:#D73A49;--shiki-dark:#F97583"> TABLE</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> sys_role_menu</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span></span>
+<span class="line"><span class="line-number">40</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  role_id </span><span style="color:#D73A49;--shiki-dark:#F97583">BIGINT</span><span style="color:#D73A49;--shiki-dark:#F97583"> NOT NULL</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">41</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  menu_id </span><span style="color:#D73A49;--shiki-dark:#F97583">BIGINT</span><span style="color:#D73A49;--shiki-dark:#F97583"> NOT NULL</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">42</span><span style="color:#D73A49;--shiki-dark:#F97583">  PRIMARY KEY</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (role_id, menu_id)</span></span>
+<span class="line"><span class="line-number">43</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span class="line-number">44</span></span>
+<span class="line"><span class="line-number">45</span><span style="color:#D73A49;--shiki-dark:#F97583">CREATE</span><span style="color:#D73A49;--shiki-dark:#F97583"> TABLE</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> sys_role_permission</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span></span>
+<span class="line"><span class="line-number">46</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  role_id </span><span style="color:#D73A49;--shiki-dark:#F97583">BIGINT</span><span style="color:#D73A49;--shiki-dark:#F97583"> NOT NULL</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">47</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  permission_id </span><span style="color:#D73A49;--shiki-dark:#F97583">BIGINT</span><span style="color:#D73A49;--shiki-dark:#F97583"> NOT NULL</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span class="line-number">48</span><span style="color:#D73A49;--shiki-dark:#F97583">  PRIMARY KEY</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (role_id, permission_id)</span></span>
+<span class="line"><span class="line-number">49</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
+<p>权限标识建议按业务域组织，例如：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>system:user:list</span></span>
+<span class="line"><span class="line-number">2</span><span>system:user:add</span></span>
+<span class="line"><span class="line-number">3</span><span>system:user:edit</span></span>
+<span class="line"><span class="line-number">4</span><span>system:user:delete</span></span>
+<span class="line"><span class="line-number">5</span><span>system:user:resetPassword</span></span>
+<span class="line"><span class="line-number">6</span><span>order:export</span></span>
+<span class="line"><span class="line-number">7</span><span>order:audit</span></span></code></pre>
+<h3 id="72-四种权限粒度菜单操作数据字段">7.2 四种权限粒度：菜单、操作、数据、字段</h3>
+<p>图中从左到右依次是字段、数据、操作、菜单四个层次：</p>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">flowchart LR
+    subgraph FIELD[&quot;字段权限&quot;]
+        direction TB
+        F[&quot;字段可见性&lt;br/&gt;薪资对他人不可见&quot;]
+    end
+
+    subgraph DATA[&quot;数据权限&quot;]
+        direction TB
+        D[&quot;数据范围&lt;br/&gt;本部门 / 全公司 / 自定义&quot;]
+    end
+
+    subgraph OP[&quot;操作权限&quot;]
+        direction TB
+        O[&quot;按钮：新增 / 删除 / 导出&lt;br/&gt;接口是否可调&quot;]
+    end
+
+    subgraph MENU[&quot;菜单权限&quot;]
+        direction TB
+        M[&quot;后台左侧菜单&lt;br/&gt;页面是否可见&quot;]
+    end
+
+    FIELD ~~~ DATA ~~~ OP ~~~ MENU
+
+    style FIELD fill:#FEFDE8,stroke:#E5E0A5,stroke-width:1px
+    style DATA fill:#FEFDE8,stroke:#E5E0A5,stroke-width:1px
+    style OP fill:#FEFDE8,stroke:#E5E0A5,stroke-width:1px
+    style MENU fill:#FEFDE8,stroke:#E5E0A5,stroke-width:1px
+    style F fill:#8B45F5,color:#FFFFFF,stroke:#8B45F5
+    style D fill:#CC6A08,color:#FFFFFF,stroke:#CC6A08
+    style O fill:#0B8F66,color:#FFFFFF,stroke:#0B8F66
+    style M fill:#2F6BFF,color:#FFFFFF,stroke:#2F6BFF</pre></div>
+<ol>
+<li><strong>菜单权限</strong>：控制后台左侧菜单和页面是否可见。粒度粗，挡&quot;误入&quot;，但挡不住接口直接调。</li>
+<li><strong>操作权限</strong>：控制按钮（新增/删除/导出）和后端接口是否可调。这是真正&quot;卡口&quot;的地方，必须在后端校验，前端只是 UX。</li>
+<li><strong>数据权限</strong>：控制能看到哪些范围的数据——本部门、本城市、全公司、自定义。这块最容易漏设计，很多人到上线才发现&quot;销售 A 能看到销售 B 的客户&quot;。</li>
+<li><strong>字段权限</strong>：控制字段是否可见/可编辑。比如薪资字段对 HR 可见、对其他员工不可见。</li>
+</ol>
+<p>落地时的对应关系如下：</p>
+<table>
+<thead>
+<tr>
+<th>权限粒度</th>
+<th>存储和配置位置</th>
+<th>运行时控制方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>菜单权限</td>
+<td><code>sys_menu</code> + <code>sys_role_menu</code></td>
+<td>登录后返回可见菜单树，前端渲染路由和导航</td>
+</tr>
+<tr>
+<td>操作权限</td>
+<td>前端按钮权限点 + <code>sys_permission.resource_type = 'api'</code></td>
+<td>前端控制按钮显隐，后端拦截器或注解校验 <code>permission_key</code></td>
+</tr>
+<tr>
+<td>数据权限</td>
+<td>角色上的数据范围 + 组织/资源归属关系</td>
+<td>数据访问层统一追加 <code>dept_id</code>、<code>create_by</code>、租户等条件</td>
+</tr>
+<tr>
+<td>字段权限</td>
+<td>资源字段与角色/等级的映射</td>
+<td>序列化或返回前裁剪手机号、薪资、成本价等敏感字段</td>
+</tr>
+</tbody>
+</table>
+<p>这四种粒度不是互相替代的关系。菜单权限决定&quot;能不能进入某个页面&quot;，操作权限决定&quot;页面上能不能做某个动作、请求能不能通过接口&quot;，数据权限决定&quot;进来后能看到哪些行&quot;，字段权限决定&quot;这些行里能暴露哪些列&quot;。</p>
+<p>落地顺序是：<strong>操作权限 &gt; 数据权限 &gt; 菜单权限 &gt; 字段权限</strong>。操作权限是底线（不校验等于裸奔），数据权限是业务正确性，菜单权限是体验，字段权限是锦上添花。</p>
+<p>同一个&quot;删除订单&quot;操作，前后端的控制点可以这样拆：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>操作权限：order:delete</span></span>
+<span class="line"><span class="line-number">2</span><span>  ├─ 前端：根据权限标识隐藏“删除订单”按钮</span></span>
+<span class="line"><span class="line-number">3</span><span>  └─ 后端：DELETE /order/{id} 再次校验 order:delete</span></span></code></pre>
+<h3 id="73-接口层统一鉴权">7.3 接口层统一鉴权</h3>
+<p>后端不应该在每个业务方法里手写零散的 <code>if</code> 判断，而应该把权限校验收敛到统一入口。</p>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">sequenceDiagram
+    autonumber
+    participant FE as 前端页面
+    participant GW as 网关 / 后端统一入口
+    participant AUTH as 鉴权服务
+    participant CACHE as 权限缓存
+    participant BIZ as 业务服务
+
+    FE-&gt;&gt;GW: 携带 Token 请求接口
+    GW-&gt;&gt;GW: 认证用户身份
+    GW-&gt;&gt;AUTH: 校验接口权限标识
+    AUTH-&gt;&gt;CACHE: 查询用户权限集合
+    alt 缓存命中
+        CACHE--&gt;&gt;AUTH: 返回权限集合
+    else 缓存未命中
+        AUTH-&gt;&gt;AUTH: 加载角色、权限、数据范围
+        AUTH-&gt;&gt;CACHE: 回写权限缓存
+    end
+    AUTH--&gt;&gt;GW: 返回允许 / 拒绝
+    alt 允许访问
+        GW-&gt;&gt;BIZ: 执行业务逻辑
+        BIZ--&gt;&gt;GW: 返回业务结果
+    else 拒绝访问
+        GW--&gt;&gt;FE: 返回未授权结果
+        GW-&gt;&gt;GW: 记录审计日志
+    end
+    GW--&gt;&gt;FE: 返回统一响应</pre></div>
+<p>这张时序图的关键点是：鉴权发生在业务服务之前；缓存只加速权限读取，不改变权限判断入口；拒绝请求也要进入审计链路。</p>
+<p>例如使用注解声明权限：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">@</span><span style="color:#D73A49;--shiki-dark:#F97583">PreAuthorize</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"@ss.hasPermi('system:user:add')"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span class="line-number">2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">@</span><span style="color:#D73A49;--shiki-dark:#F97583">PostMapping</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"/admin/user"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span class="line-number">3</span><span style="color:#D73A49;--shiki-dark:#F97583">public</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> ResponseEntity</span><span style="color:#D73A49;--shiki-dark:#F97583">&#x3C;</span><span style="color:#24292E;--shiki-dark:#E1E4E8">Void</span><span style="color:#D73A49;--shiki-dark:#F97583">></span><span style="color:#6F42C1;--shiki-dark:#B392F0"> addUser</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(@</span><span style="color:#D73A49;--shiki-dark:#F97583">RequestBody</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> UserCreateRequest request) {</span></span>
+<span class="line"><span class="line-number">4</span><span style="color:#24292E;--shiki-dark:#E1E4E8">    userService.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">addUser</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(request);</span></span>
+<span class="line"><span class="line-number">5</span><span style="color:#D73A49;--shiki-dark:#F97583">    return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> ResponseEntity.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">status</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(HttpStatus.CREATED).</span><span style="color:#6F42C1;--shiki-dark:#B392F0">build</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span class="line-number">6</span><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p>关键原则：</p>
+<ol>
+<li>前端按钮只做体验控制，不作为安全边界。</li>
+<li>后端接口必须根据权限标识、用户角色或统一鉴权服务做最终判断。</li>
+<li>越权访问要区分&quot;未认证&quot;和&quot;已认证但未授权&quot;，分别返回明确的错误语义。</li>
+<li>权限校验失败要记录审计日志，尤其是删除、导出、审批、支付等敏感操作。</li>
+</ol>
+<h3 id="74-数据权限单独设计">7.4 数据权限单独设计</h3>
+<p>常见的数据权限范围有：</p>
+<table>
+<thead>
+<tr>
+<th>范围</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全部数据</td>
+<td>不限制部门、租户、创建人</td>
+</tr>
+<tr>
+<td>自定义部门</td>
+<td>指定若干部门或组织节点</td>
+</tr>
+<tr>
+<td>本部门</td>
+<td>只能看当前部门数据</td>
+</tr>
+<tr>
+<td>本部门及以下</td>
+<td>能看当前部门及其子部门数据</td>
+</tr>
+<tr>
+<td>仅本人</td>
+<td>只能看自己创建或负责的数据</td>
+</tr>
+</tbody>
+</table>
+<p>实现方式通常是在查询前注入过滤条件：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span style="color:#6A737D;--shiki-dark:#6A737D">-- 本部门及以下</span></span>
+<span class="line"><span class="line-number">2</span><span style="color:#D73A49;--shiki-dark:#F97583">WHERE</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> dept_id </span><span style="color:#D73A49;--shiki-dark:#F97583">IN</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="color:#D73A49;--shiki-dark:#F97583">SELECT</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> id </span><span style="color:#D73A49;--shiki-dark:#F97583">FROM</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> sys_dept </span><span style="color:#D73A49;--shiki-dark:#F97583">WHERE</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> id </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> :currentDeptId </span><span style="color:#D73A49;--shiki-dark:#F97583">OR</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> FIND_IN_SET(:currentDeptId, ancestors))</span></span>
+<span class="line"><span class="line-number">3</span></span>
+<span class="line"><span class="line-number">4</span><span style="color:#6A737D;--shiki-dark:#6A737D">-- 仅本人</span></span>
+<span class="line"><span class="line-number">5</span><span style="color:#D73A49;--shiki-dark:#F97583">WHERE</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> create_by </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> :currentUserId</span></span></code></pre>
+<p>在 ORM 或数据访问层统一处理比在 Controller 里逐个改 SQL 更可靠，但也要注意复杂报表、导出、异步任务中的数据权限上下文不能丢失。</p>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">flowchart TD
+    A[业务请求] --&gt; B{是否已携带数据权限上下文}
+    B -- 否 --&gt; C[禁止访问或重新解析用户数据范围]
+    B -- 是 --&gt; D[数据访问层拦截]
+    D --&gt; E{数据权限范围}
+    E -- 全部数据 --&gt; F[不追加部门或创建人条件]
+    E -- 本部门 --&gt; G[追加 dept_id = 当前部门]
+    E -- 本部门及以下 --&gt; H[追加部门及子部门集合]
+    E -- 仅本人 --&gt; I[追加 create_by = 当前用户]
+    F --&gt; J[执行查询]
+    G --&gt; J
+    H --&gt; J
+    I --&gt; J
+    J --&gt; K[返回过滤后的数据]</pre></div>
+<h3 id="75-权限缓存设计">7.5 权限缓存设计</h3>
+<p>权限数据通常读取频率很高，但变更频率较低，适合加缓存。</p>
+<p>常见结构：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>user:permission:{userId} → 权限标识集合</span></span>
+<span class="line"><span class="line-number">2</span><span>user:role:{userId}       → 角色 key 集合</span></span>
+<span class="line"><span class="line-number">3</span><span>user:dataScope:{userId}  → 数据权限范围</span></span></code></pre>
+<p>注意两点：</p>
+<ol>
+<li>角色权限变化后，必须失效所有绑定该角色的用户缓存。</li>
+<li>缓存过期、主动失效、重新加载策略要一致，避免不同节点看到不同权限。</li>
+</ol>
+<h2 id="8-工程实践要点">8. 工程实践要点</h2>
+<h3 id="81-前后端权限职责分离">8.1 前后端权限职责分离</h3>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>前端</span></span>
+<span class="line"><span class="line-number">2</span><span>  - 控制菜单显隐</span></span>
+<span class="line"><span class="line-number">3</span><span>  - 控制按钮显隐</span></span>
+<span class="line"><span class="line-number">4</span><span>  - 优化用户体验</span></span>
+<span class="line"><span class="line-number">5</span><span>  - 不能作为安全边界</span></span>
+<span class="line"><span class="line-number">6</span><span></span></span>
+<span class="line"><span class="line-number">7</span><span>后端</span></span>
+<span class="line"><span class="line-number">8</span><span>  - 接口权限最终判断</span></span>
+<span class="line"><span class="line-number">9</span><span>  - 数据权限注入</span></span>
+<span class="line"><span class="line-number">10</span><span>  - 字段裁剪</span></span>
+<span class="line"><span class="line-number">11</span><span>  - 审计日志记录</span></span></code></pre>
+<p>前端的菜单和按钮配置只是让用户&quot;看不到不该操作的东西&quot;，真正的拦截必须发生在服务端。</p>
+<h3 id="82-权限粒度要克制">8.2 权限粒度要克制</h3>
+<p>不要把所有接口都做成独立权限点。过细的权限会导致：</p>
+<ul>
+<li>角色配置页面变得难用。</li>
+<li>权限数量爆炸，维护成本超过收益。</li>
+<li>管理员不知道该怎么组合权限。</li>
+</ul>
+<p>建议只对敏感操作和业务边界明显的动作设置独立权限点，例如：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>用户新增</span></span>
+<span class="line"><span class="line-number">2</span><span>用户删除</span></span>
+<span class="line"><span class="line-number">3</span><span>角色分配</span></span>
+<span class="line"><span class="line-number">4</span><span>数据导出</span></span>
+<span class="line"><span class="line-number">5</span><span>审批通过</span></span>
+<span class="line"><span class="line-number">6</span><span>退款操作</span></span>
+<span class="line"><span class="line-number">7</span><span>系统参数修改</span></span></code></pre>
+<p>普通查询接口通常由菜单权限或模块权限控制即可。</p>
+<h3 id="83-默认拒绝">8.3 默认拒绝</h3>
+<p>权限系统应该遵循默认拒绝原则：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>没有显式允许，就默认不允许。</span></span></code></pre>
+<p>同时要定义策略优先级，避免出现&quot;一条策略允许、另一条策略拒绝&quot;时结果不可预测。常见的优先级是：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>显式拒绝 > 显式允许 > 默认拒绝</span></span></code></pre>
+<h3 id="84-最小权限原则">8.4 最小权限原则</h3>
+<p>给用户和系统账号授予权限时，只授予完成当前职责所需的最小集合。</p>
+<p>例如：</p>
+<ul>
+<li>运营人员不需要数据库删除权限。</li>
+<li>只读报表用户不应该拥有导出全部数据的能力。</li>
+<li>服务账号只应该访问自己业务域内的资源。</li>
+</ul>
+<p>最小权限能显著降低误操作和横向越权的影响范围。</p>
+<h3 id="85-审计和可解释性">8.5 审计和可解释性</h3>
+<p>权限系统不能只返回&quot;没有权限&quot;，还要能支撑排查和审计：</p>
+<ul>
+<li>记录用户、时间、资源、操作、IP、设备。</li>
+<li>记录鉴权结果和命中的规则。</li>
+<li>对敏感操作保留操作前后数据快照。</li>
+<li>支持回答&quot;某个用户为什么能访问某个资源&quot;。</li>
+</ul>
+<p>复杂的 ABAC/PBAC 尚且可以被理解，前提是规则可追踪；如果连命中的规则都无法解释，排查权限问题会非常痛苦。</p>
+<h2 id="9-常见错误和规避方式">9. 常见错误和规避方式</h2>
+<table>
+<thead>
+<tr>
+<th>常见问题</th>
+<th>风险</th>
+<th>规避方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只隐藏前端按钮</td>
+<td>直接调用接口绕过权限</td>
+<td>后端接口必须统一鉴权</td>
+</tr>
+<tr>
+<td>用户直接绑权限</td>
+<td>用户数量多时配置混乱</td>
+<td>优先用角色承载权限</td>
+</tr>
+<tr>
+<td>角色数量爆炸</td>
+<td>维护成本高、配置难理解</td>
+<td>RBAC 管粗粒度，ABAC 管上下文</td>
+</tr>
+<tr>
+<td>数据权限只在列表接口生效</td>
+<td>详情、导出、异步任务越权</td>
+<td>统一数据权限过滤入口</td>
+</tr>
+<tr>
+<td>权限缓存不失效</td>
+<td>改权限后用户仍保留旧权限</td>
+<td>角色变更时批量清理用户缓存</td>
+</tr>
+<tr>
+<td>接口权限标识随意命名</td>
+<td>权限点难维护</td>
+<td>按业务域统一命名，如 <code>order:audit</code></td>
+</tr>
+<tr>
+<td>没有审计日志</td>
+<td>出问题后无法追溯</td>
+<td>关键操作记录命中规则和操作上下文</td>
+</tr>
+<tr>
+<td>超级管理员到处硬编码</td>
+<td>权限逻辑分散</td>
+<td>把特殊身份处理收敛到统一鉴权层</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10-一句话总结">10. 一句话总结</h2>
+<p>RBAC 适合作为大多数业务系统的权限底座，ABAC 负责解决数据和上下文隔离，ACL/ReBAC 适合资源协作场景，PBAC 则用于把复杂规则统一策略化。工程落地的核心是：<strong>前端只做体验控制，后端做最终鉴权，数据权限要全链路一致，权限变更必须可审计、可解释</strong>。</p>
+<h2 id="参考">参考</h2>
+<ul>
+<li><a href="https://cloud.tencent.com/developer/article/2702469">RBAC 权限模型设计与实战，看这一篇就够了 - 腾讯云开发者社区</a></li>
+<li><a href="https://blog.csdn.net/lgf228/article/details/153686221">权限模型：RBAC、ABAC、PBAC 设计思想与实战 - CSDN 博客</a></li>
+</ul>
+    </div>
+  </article>
+</div>
+  </main>
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <p class="footer-note">
+        suhan 的个人博客。写技术笔记和随笔，也维护几个手作交互页；本站由 Eleventy 构建为纯静态页面。
+      </p>
+      <p class="footer-note">&copy; 2026 suhan42</p>
+    </div>
+
+    <nav class="footer-links" aria-label="页脚链接">
+      <a href="/archive/">Archive</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="https://github.com/suhan42" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+  <script src="/assets/js/theme.js"></script>
+  <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/mermaid.js" defer></script>
+</body>
+</html>

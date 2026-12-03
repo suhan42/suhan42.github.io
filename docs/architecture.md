@@ -38,12 +38,14 @@ suhan42.github.io/
 │  │  ├─ main.css
 │  │  └─ markdown.css
 │  ├─ js/
+│  │  ├─ mermaid.js
 │  │  ├─ site.js
 │  │  └─ theme.js
 │  ├─ images/
 │  └─ vendor/
 │     ├─ bootstrap-icons/
-│     └─ katex/
+│     ├─ katex/
+│     └─ mermaid/
 │
 ├─ scripts/
 │  ├─ front-matter.mjs
@@ -52,6 +54,7 @@ suhan42.github.io/
 │  ├─ validate-output.mjs
 │  ├─ test-post-assets.mjs
 │  ├─ test-markdown.mjs
+│  ├─ test-mermaid.mjs
 │  ├─ test-theme-config.mjs
 │  ├─ prune-katex-fonts.mjs
 │  ├─ clean-site.mjs
@@ -60,6 +63,7 @@ suhan42.github.io/
 │  ├─ markdown-it-katex.mjs
 │  ├─ markdown-it-subsup.mjs
 │  ├─ markdown-it-github-alerts.mjs
+│  ├─ markdown-it-mermaid.mjs
 │  └─ publish-pages.mjs
 │
 ├─ src/
@@ -160,6 +164,8 @@ export default function (eleventyConfig) {
 Eleventy 的文章集合通过 `addCollection("publishedPosts")` 从 `src/content/posts/*.md` 和 `*.html` 构建，按 `date` 倒序排序，只保留 `status === "published"` 的文章。分类和标签聚合页分别通过 `categories` 和 `allTags` 集合从文章源派生，不依赖 Eleventy 的 `tags` 概念充当业务分类。
 
 当前构建配置已接入 Shiki 4.6.0，直接接管 markdown-it 的 `highlight`，使用 `github-light` / `github-dark` 双主题、`bundledLanguages` 全语言集和行号；旧 `assets/vendor/highlight-github.css` 已删除。选择直接接 markdown-it 是为了避免 `@shikijs/markdown-it` 引入 markdown-it 15，完整论证和回退方案见 [markdown代码块渲染分析.md](archive/2026-11-migration/markdown代码块渲染分析.md)。
+
+Mermaid 代码块由 `scripts/markdown-it-mermaid.mjs` 在构建期输出为 `.mermaid` 容器，不参与 Shiki 高亮；页面存在图表时，`assets/js/mermaid.js` 才按需加载 `assets/vendor/mermaid/` 的本地 ESM 运行时，渲染 SVG 并跟随明暗 scheme 切换重绘，没有图表的页面不下载该运行时。
 
 ## 内容模型
 
@@ -323,12 +329,13 @@ npm run test:markdown
 npm run test:image-policy
 npm run test:theme
 npm run build
+npm run test:mermaid
 npm run validate:output
 npm run publish:pages:check
 npm run publish:pages
 ```
 
-`validate:content` 校验 front matter、必填字段、slug 唯一性、日期格式、图片路径和状态枚举。`test:first-image` 校验首页首图提取规则。`test:markdown` 校验自定义 Markdown 规则和代码保护边界。`test:image-policy` 校验只给已知防盗链图床注入 no-referrer。`test:theme` 校验 `themes.json` 的 theme-color 与 `themes.css` 的主题背景一致。`build` 先清理 `site/`，再执行 Eleventy 构建。`validate:output` 检查输出文件、失效链接、反斜杠路径、对 `node_modules` 的引用和 published 文章数量。
+`validate:content` 校验 front matter、必填字段、slug 唯一性、日期格式、图片路径和状态枚举。`test:first-image` 校验首页首图提取规则。`test:markdown` 校验自定义 Markdown 规则和代码保护边界。`test:image-policy` 校验只给已知防盗链图床注入 no-referrer。`test:theme` 校验 `themes.json` 的 theme-color 与 `themes.css` 的主题背景一致。`build` 先清理 `site/`，再执行 Eleventy 构建。`test:mermaid` 用 Playwright Chromium 校验构建后的 Mermaid SVG 和主题切换重绘。`validate:output` 检查输出文件、失效链接、反斜杠路径、对 `node_modules` 的引用和 published 文章数量。
 
 `publish:pages:check` 校验当前分支为 `main`、`site/` 没有未提交改动、发布根目录包含 `index.html` 和 `.nojekyll`，但不会推送。`publish:pages` 只发布已经提交到当前 HEAD 的 `site/` 内容；必须先由项目所有者确认提交并推送 `main`，未提交的本地构建不会自动进入发布分支。
 
@@ -340,7 +347,7 @@ npm run publish:pages
 
 项目最低 Node.js 版本为 `>=20`（`package.json` 的 `engines`）；Eleventy 3.1.8 本身仍支持 Node >=18，但 Shiki 4.6 接入要求 Node >=20。
 
-`assets/` 存放站点实际需要的静态资源。当前基础模板只使用 `bootstrap-icons`、`katex` 和站点自己的 CSS/JS；旧 `highlight-github.css`、Bootstrap、hc-mobile-nav 和根目录 jQuery 已删除。旧生成脚本、`tools/`、`htmls/`、重复的 `home_data.json` 和旧的 `require.js` 已在 P5 清理提交中退役。
+`assets/` 存放站点实际需要的静态资源。当前基础模板只使用 `bootstrap-icons`、`katex`、`mermaid` 和站点自己的 CSS/JS；旧 `highlight-github.css`、Bootstrap、hc-mobile-nav 和根目录 jQuery 已删除。旧生成脚本、`tools/`、`htmls/`、重复的 `home_data.json` 和旧的 `require.js` 已在 P5 清理提交中退役。
 
 `.gitattributes` 和 `.gitignore` 统一 LF 提交、二进制文件和忽略规则。新文件禁止 BOM。文档、注释和提交信息使用中文。
 

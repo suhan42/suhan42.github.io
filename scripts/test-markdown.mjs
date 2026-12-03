@@ -5,12 +5,14 @@ import markPlugin from "./markdown-it-mark.mjs";
 import markdownItKatex from "./markdown-it-katex.mjs";
 import markdownItSubSup from "./markdown-it-subsup.mjs";
 import markdownItGithubAlerts from "./markdown-it-github-alerts.mjs";
+import markdownItMermaid from "./markdown-it-mermaid.mjs";
 
 const md = MarkdownIt({ html: true })
   .use(markPlugin)
   .use(markdownItKatex)
   .use(markdownItSubSup)
-  .use(markdownItGithubAlerts);
+  .use(markdownItGithubAlerts)
+  .use(markdownItMermaid);
 
 const tick = String.fromCharCode(96);
 const cases = [
@@ -24,6 +26,10 @@ const cases = [
   ["删除线", "~~删除线~~", ["<s>删除线</s>"], []],
   ["行内代码保护", `${tick}H~2~O $x$ ==y==${tick}`, [`<code>H~2~O $x$ ==y==</code>`], ["<sub>", "math math-inline", "<mark>"]],
   ["代码块保护", "```text\nH~2~O $x$ ==y==\n```", ["H~2~O $x$ ==y=="], ["<sub>", "math math-inline", "<mark>"]],
+  ["Mermaid 代码块", "```mermaid\ngraph TD\n  A[开始] --> B[结束]\n```", ['class="mermaid-figure"', 'class="mermaid"', 'data-processed="skip"', "A[开始] --&gt; B[结束]"], ["class=\"shiki\""]],
+  ["Mermaid 语言大小写", "```Mermaid\ngraph TD\n  A-->B\n```", ['class="mermaid"'], ["class=\"shiki\""]],
+  ["Mermaid 源码转义", "```mermaid\ngraph TD\n  A[\"<b>\"] --> B\n```", ["&quot;&lt;b&gt;&quot;"], ["<b>"]],
+  ["Mermaid 空白归一化", "```mermaid\ngraph TD\n    \tA-->B  \n```", ["A--&gt;B"], ["\t", "B  "]],
   ["Callout 转 token", "> [!NOTE]\n> **正文**", ['class="callout callout-note"', 'data-callout-label="Note"', "<strong>正文</strong>"], ["[!NOTE]"]],
   ["Callout 五种类型", "> [!TIP]\n> Tip\n\n> [!IMPORTANT]\n> Important\n\n> [!WARNING]\n> Warning\n\n> [!CAUTION]\n> Caution", ["callout-tip", "callout-important", "callout-warning", "callout-caution"], ["[!TIP]", "[!IMPORTANT]"]]
 ];

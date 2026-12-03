@@ -1,6 +1,6 @@
 # 内容与 URL
 
-更新时间：2026-11-19
+更新时间：2026-12-03
 
 本文记录当前内容源、分类、标签、特殊页和旧 URL 跳转的实际状态。架构边界见 [architecture.md](architecture.md)，发布流程见 [operations.md](operations.md)；迁移前清单和旧 URL 原始记录见 [archive/2026-11-migration/](archive/2026-11-migration/)。
 
@@ -8,11 +8,11 @@
 
 | 项目 | 数量或状态 |
 |---|---:|
-| 文章源 | 61 |
-| published 文章 | 61 |
+| 文章源 | 63 |
+| published 文章 | 63 |
 | draft 文章 | 0 |
 | 父分类（当前使用） | 3（`acgn`、`essay`、`it`） |
-| 子分类（front matter 声明） | 10（`blog`、`database`、`docker`、`flowchart`、`git`、`linux`、`llm`、`markdown`、`operations-research`、`rag`） |
+| 子分类（front matter 声明） | 11（`ai`、`blog`、`database`、`design`、`docker`、`git`、`linux`、`llm`、`markdown`、`operations-research`、`rag`） |
 | 标签页 | 18 |
 | 独立特殊页 | 2 |
 
@@ -22,7 +22,9 @@
 
 | 源文件 | 标题 | date | slug | category | tags | status |
 |---|---|---|---|---|---|---|
-| `src/content/posts/成本.md` | 成本与成本分类 | 2026-11-18 | `cost-classification` | `it` | `operations-research` | published |
+| `src/content/posts/design/权限模型.md` | 权限模型：从ACL到RBAC、ABAC、PBAC，到权限设计落地 | 2026-12-03 | `permission-model` | `it` | `security` | published |
+| `src/content/posts/ai/RelayKit.md` | RelayKit：Go 模块在四种LLM大模型协议间完成请求、响应与流式转换 | 2026-12-03 | `relaykit` | `it` | `llm` | published |
+| `src/content/posts/成本.md` | 成本与成本分类 | 2026-11-18 | `cost-classification` | `essay` | `operations-research` | published |
 | `src/content/posts/database/1. 数据库基础.md` | 数据库基础 | 2026-11-18 | `database-basics` | `it` | `database` | published |
 | `src/content/posts/database/2.数据库设计.md` | 数据库设计 | 2026-11-18 | `database-design` | `it` | `database` | published |
 | `src/content/posts/database/3. MySQL命令.md` | MySQL 命令 | 2026-11-18 | `mysql-commands` | `it` | `database` | published |
@@ -79,7 +81,7 @@
 | `src/content/posts/what did you learn from your heartbreak.md` | what did you learn from your heartbreak | 2023-09-26 | `learn-from-heartbreak` | `essay` | `essay` | published |
 | `src/content/posts/blog/marked造轮子.md` | marked 造轮子 | 2023-01-23 | `marked-blog-generator` | `it` | `static-site`, `markdown` | published |
 | `src/content/posts/《白色相簿2》[通关推荐顺序]和[官方剧情资源全整理].html` | 《白色相簿2》[通关推荐顺序]和[官方剧情资源全整理] | 2023-01-22 | `wa2-playthrough-guide` | `acgn` | `game` | published |
-| `src/content/posts/flowchart/程序流程图.md` | 程序流程图 | 2023-01-22 | `lct` | `it` | 无 | published |
+| `src/content/posts/design/程序流程图.md` | 程序流程图 | 2023-01-22 | `lct` | `it` | 无 | published |
 | `src/content/posts/blog/静态博客框架之Hexo & Jekyll.md` | 静态博客框架之 Hexo 与 Jekyll | 2023-01-22 | `hexo-and-jekyll` | `it` | `static-site` | published |
 | `src/content/posts/c自查表.md` | C 自查表 | 2023-01-22 | `c-reference` | `it` | `c`, `cpp` | published |
 | `src/content/posts/linux/Linux命令行.md` | Linux 命令行 | 2023-01-22 | `linux-command` | `it` | `linux` | published |
@@ -90,10 +92,11 @@
 
 | 父分类 | subcategory | 目录 | 展示名 | 文章数 |
 |---|---|---|---:|---:|
+| `it` | `ai` | `ai/` | AI | 1 |
 | `it` | `blog` | `blog/` | 博客 | 2 |
 | `it` | `database` | `database/` | 数据库 | 9 |
+| `it` | `design` | `design/` | 设计 | 2 |
 | `it` | `docker` | `docker/` | Docker | 3 |
-| `it` | `flowchart` | `flowchart/` | 程序流程图 | 1 |
 | `it` | `git` | `git/` | Git | 2 |
 | `it` | `linux` | `linux/` | Linux | 6 |
 | `it` | `llm` | `llm/` | LLM | 10 |
@@ -108,14 +111,14 @@
 | 标签 | 文章数 |
 |---|---:|
 | `operations-research` | 12 |
-| `llm` | 10 |
+| `llm` | 11 |
 | `database` | 9 |
 | `linux` | 6 |
 | `agent` | 5 |
 | `markdown` | 5 |
 | `rag` | 4 |
 | `workflow` | 4 |
-| `security` | 3 |
+| `security` | 4 |
 | `c` | 2 |
 | `cpp` | 2 |
 | `git` | 2 |
@@ -170,4 +173,4 @@ GitHub Pages 只能托管静态文件，不能配置 HTTP 301。旧 URL 跳转�
 
 1. 父分类：当前实际使用 `acgn`、`essay`、`it`，是否作为最终集合需项目所有者确认；子分类由 front matter `subcategory` 显式声明并与目录保持一致。
 2. 受控标签：当前已收敛为 18 个标签页，是否作为最终集合需项目所有者确认。
-3. 目录型子分类：当前 10 个子分类均已生成分类页；新增子分类必须同时创建英文目录并在文章 front matter 写同名 `subcategory`，根目录文章不写该字段。
+3. 目录型子分类：当前 11 个子分类均已生成分类页；新增子分类必须同时创建英文目录并在文章 front matter 写同名 `subcategory`，根目录文章不写该字段。
