@@ -133,6 +133,23 @@ hr {
   list-style: none;
 }
 
+.nav-links > .nav-group-start {
+  position: relative;
+  margin-left: 8px;
+  padding-left: 12px;
+}
+
+.nav-links > .nav-group-start::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 1px;
+  height: 16px;
+  background-color: var(--hairline);
+  transform: translateY(-50%);
+}
+
 .nav-link {
   display: inline-flex;
   align-items: center;
@@ -325,6 +342,21 @@ html:is([data-theme="paper"], [data-theme="nocturne-bright"]) .theme-toggle .ico
   transition: color 140ms var(--ease), background-color 140ms var(--ease);
 }
 
+.mobile-menu a.nav-group-start {
+  position: relative;
+  margin-top: 9px;
+}
+
+.mobile-menu a.nav-group-start::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: 10px;
+  left: 10px;
+  height: 1px;
+  background-color: var(--hairline);
+}
+
 .mobile-menu a:hover,
 .mobile-menu a:focus-visible {
   color: var(--text);
@@ -497,51 +529,51 @@ html:is([data-theme="paper"], [data-theme="nocturne-bright"]) .theme-toggle .ico
   transform: translateX(2px) scale(0.99);
 }
 
-.works-rail-item[data-accent="night"] {
+:is(.works-rail-item, .work-card)[data-accent="night"] {
   --work-accent: #7b96c4;
 }
 
-.works-rail-item[data-accent="gold"] {
+:is(.works-rail-item, .work-card)[data-accent="gold"] {
   --work-accent: #d9a04a;
 }
 
-.works-rail-item[data-accent="blue"] {
+:is(.works-rail-item, .work-card)[data-accent="blue"] {
   --work-accent: #6ea8c9;
 }
 
-[data-theme="paper"] .works-rail-item[data-accent="night"] {
+[data-theme="paper"] :is(.works-rail-item, .work-card)[data-accent="night"] {
   --work-accent: #38455f;
 }
 
-[data-theme="paper"] .works-rail-item[data-accent="gold"] {
+[data-theme="paper"] :is(.works-rail-item, .work-card)[data-accent="gold"] {
   --work-accent: #a66b1f;
 }
 
-[data-theme="paper"] .works-rail-item[data-accent="blue"] {
+[data-theme="paper"] :is(.works-rail-item, .work-card)[data-accent="blue"] {
   --work-accent: #4f7e99;
 }
 
-[data-theme="nocturne"] .works-rail-item[data-accent="night"] {
+[data-theme="nocturne"] :is(.works-rail-item, .work-card)[data-accent="night"] {
   --work-accent: #b080ff;
 }
 
-[data-theme="nocturne"] .works-rail-item[data-accent="gold"] {
+[data-theme="nocturne"] :is(.works-rail-item, .work-card)[data-accent="gold"] {
   --work-accent: #ffcf99;
 }
 
-[data-theme="nocturne"] .works-rail-item[data-accent="blue"] {
+[data-theme="nocturne"] :is(.works-rail-item, .work-card)[data-accent="blue"] {
   --work-accent: #80f4ff;
 }
 
-[data-theme="nocturne-bright"] .works-rail-item[data-accent="night"] {
+[data-theme="nocturne-bright"] :is(.works-rail-item, .work-card)[data-accent="night"] {
   --work-accent: #7542bd;
 }
 
-[data-theme="nocturne-bright"] .works-rail-item[data-accent="gold"] {
+[data-theme="nocturne-bright"] :is(.works-rail-item, .work-card)[data-accent="gold"] {
   --work-accent: #9a5a16;
 }
 
-[data-theme="nocturne-bright"] .works-rail-item[data-accent="blue"] {
+[data-theme="nocturne-bright"] :is(.works-rail-item, .work-card)[data-accent="blue"] {
   --work-accent: #008494;
 }
 
@@ -608,6 +640,137 @@ html:is([data-theme="paper"], [data-theme="nocturne-bright"]) .theme-toggle .ico
   color: var(--text);
   opacity: 1;
   transform: translate(0, 0);
+}
+
+/* Works 页：作品卡保留右侧栏的印章语言，但用更大的信息块承载标题和摘要。 */
+.works-page {
+  --card-accent: var(--accent);
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.works-page > .post-meta {
+  margin-bottom: 16px;
+}
+
+.works-page > .post-title {
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.works-intro {
+  max-width: 640px;
+  margin: 0 0 32px;
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.work-card {
+  --work-accent: var(--accent);
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 18px;
+  gap: 16px;
+  align-items: center;
+  min-height: 168px;
+  padding: 20px;
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--work-accent) 13%, transparent), transparent 58%),
+    var(--surface);
+  overflow: hidden;
+  isolation: isolate;
+  transition: border-color 160ms var(--ease), background 160ms var(--ease), box-shadow 220ms var(--ease), transform 220ms var(--ease);
+}
+
+.work-card:hover,
+.work-card:focus-visible {
+  border-color: color-mix(in srgb, var(--work-accent) 44%, var(--hairline));
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--work-accent) 22%, transparent), transparent 64%),
+    var(--surface-2);
+  box-shadow: 0 18px 36px -28px rgba(0, 0, 0, 0.7);
+  transform: translateY(-2px);
+}
+
+.work-card-mark {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid color-mix(in srgb, var(--work-accent) 30%, transparent);
+  border-radius: 14px;
+  background-color: color-mix(in srgb, var(--work-accent) 16%, transparent);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1;
+  transform: rotate(-4deg);
+  transition: background-color 160ms var(--ease), transform 180ms var(--ease);
+}
+
+.work-card:hover .work-card-mark,
+.work-card:focus-visible .work-card-mark {
+  background-color: color-mix(in srgb, var(--work-accent) 24%, transparent);
+  transform: rotate(0deg);
+}
+
+.work-card-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.work-card-kind {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.work-card-title {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.work-card-note {
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.work-card-arrow {
+  align-self: start;
+  justify-self: end;
+  color: var(--text-3);
+  font-size: 14px;
+  opacity: 0.45;
+  transition: color 140ms var(--ease), opacity 140ms var(--ease), transform 160ms var(--ease);
+}
+
+.work-card:hover .work-card-arrow,
+.work-card:focus-visible .work-card-arrow {
+  color: var(--work-accent);
+  opacity: 1;
+  transform: translate(2px, -2px);
 }
 
 /* 首页文章卡：沿用紧凑横向排版；有正文图片时取消帘幕裁切，没有图片时只保留文字。 */
@@ -1542,6 +1705,14 @@ html:is([data-theme="paper"], [data-theme="nocturne-bright"]) .theme-toggle .ico
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .works-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .work-card {
+    min-height: 0;
+  }
+
   .post-media {
     width: var(--media-width);
     height: var(--media-height);
@@ -1587,6 +1758,23 @@ html:is([data-theme="paper"], [data-theme="nocturne-bright"]) .theme-toggle .ico
 @media (max-width: 480px) {
   .hero-title {
     font-size: 30px;
+  }
+
+  .work-card {
+    grid-template-columns: 48px minmax(0, 1fr) 16px;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .work-card-mark {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 18px;
+  }
+
+  .work-card-title {
+    font-size: 20px;
   }
 
   .rail {
