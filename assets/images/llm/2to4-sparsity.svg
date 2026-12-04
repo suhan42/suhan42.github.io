@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <text x="40" y="44" font-family="Microsoft YaHei, Arial, sans-serif" font-size="24" font-weight="700" fill="#1f2937">2:4 半结构化稀疏：每 4 个连续权重最多保留 2 个非零值</text>
+  <text x="40" y="82" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" fill="#4b5563">原始权重（每 4 个一组）</text>
+  <g font-family="Microsoft YaHei, Arial, sans-serif" font-size="16">
+    <g transform="translate(40,105)">
+      <text x="0" y="-10" fill="#6b7280">组 1</text>
+      <rect x="0" y="0" width="52" height="52" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="26" y="32" text-anchor="middle" fill="#1e3a8a">0.8</text>
+      <rect x="57" y="0" width="52" height="52" rx="8" fill="#f3f4f6" stroke="#d1d5db"/><text x="83" y="32" text-anchor="middle" fill="#6b7280">-0.2</text>
+      <rect x="114" y="0" width="52" height="52" rx="8" fill="#f3f4f6" stroke="#d1d5db"/><text x="140" y="32" text-anchor="middle" fill="#6b7280">0.1</text>
+      <rect x="171" y="0" width="52" height="52" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="197" y="32" text-anchor="middle" fill="#1e3a8a">0.5</text>
+    </g>
+    <g transform="translate(281,105)">
+      <text x="0" y="-10" fill="#6b7280">组 2</text>
+      <rect x="0" y="0" width="52" height="52" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="26" y="32" text-anchor="middle" fill="#1e3a8a">-0.7</text>
+      <rect x="57" y="0" width="52" height="52" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="83" y="32" text-anchor="middle" fill="#1e3a8a">0.3</text>
+      <rect x="114" y="0" width="52" height="52" rx="8" fill="#f3f4f6" stroke="#d1d5db"/><text x="140" y="32" text-anchor="middle" fill="#6b7280">0.2</text>
+      <rect x="171" y="0" width="52" height="52" rx="8" fill="#f3f4f6" stroke="#d1d5db"/><text x="197" y="32" text-anchor="middle" fill="#6b7280">-0.1</text>
+    </g>
+    <g transform="translate(522,105)">
+      <text x="0" y="-10" fill="#6b7280">组 3</text>
+      <rect x="0" y="0" width="52" height="52" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="26" y="32" text-anchor="middle" fill="#1e3a8a">0.4</text>
+      <rect x="57" y="0" width="52" height="52" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="83" y="32" text-anchor="middle" fill="#1e3a8a">-0.6</text>
+      <rect x="114" y="0" width="52" height="52" rx="8" fill="#f3f4f6" stroke="#d1d5db"/><text x="140" y="32" text-anchor="middle" fill="#6b7280">0.05</text>
+      <rect x="171" y="0" width="52" height="52" rx="8" fill="#f3f4f6" stroke="#d1d5db"/><text x="197" y="32" text-anchor="middle" fill="#6b7280">0.2</text>
+    </g>
+    <g transform="translate(763,105)">
+      <text x="0" y="-10" fill="#6b7280">组 4</text>
+      <rect x="0" y="0" width="52" height="52" rx="8" fill="#f3f4f6" stroke="#d1d5db"/><text x="26" y="32" text-anchor="middle" fill="#6b7280">0.1</text>
+      <rect x="57" y="0" width="52" height="52" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="83" y="32" text-anchor="middle" fill="#1e3a8a">0.9</text>
+      <rect x="114" y="0" width="52" height="52" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="140" y="32" text-anchor="middle" fill="#1e3a8a">-0.3</text>
+      <rect x="171" y="0" width="52" height="52" rx="8" fill="#f3f4f6" stroke="#d1d5db"/><text x="197" y="32" text-anchor="middle" fill="#6b7280">0.2</text>
+    </g>
+  </g>
+  <text x="40" y="202" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" fill="#4b5563">2:4 稀疏后（每组只保留幅值最大的 2 个）</text>
+  <g font-family="Microsoft YaHei, Arial, sans-serif" font-size="16">
+    <g transform="translate(40,225)">
+      <rect x="0" y="0" width="52" height="52" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="26" y="32" text-anchor="middle" fill="#1e3a8a">0.8</text>
+      <rect x="57" y="0" width="52" height="52" rx="8" fill="#f3f4f6" stroke="#d1d5db"/><text x="83" y="32" text-anchor="middle" fill="#6b7280">0</text>
+      <rect x="114" y="0" width="52" height="52" rx="8" fill="#f3f4f6" stroke="#d1d5db"/><text x="140" y="32" text-anchor="middle" fill="#6b7280">0</text>
+      <rect x="171" y="0" width="52" height="52" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="197" y="32" text-anchor="middle" fill="#1e3a8a">0.5</text>
+    </g>
+    <g transform="translate(281,225)">
+      <rect x="0" y="0" width="52" height="52" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="26" y="32" text-anchor="middle" fill="#1e3a8a">-0.7</text>
+      <rect x="57" y="0" width="52" height="52" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="83" y="32" text-anchor="middle" fill="#1e3a8a">0.3</text>
+      <rect x="114" y="0" width="52" height="52" rx="8" fill="#f3f4f6" stroke="#d1d5db"/><text x="140" y="32" text-anchor="middle" fill="#6b7280">0</text>
+      <rect x="171" y="0" width="52" height="52" rx="8" fill="#f3f4f6" stroke="#d1d5db"/><text x="197" y="32" text-anchor="middle" fill="#6b7280">0</text>
+    </g>
+    <g transform="translate(522,225)">
+      <rect x="0" y="0" width="52" height="52" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="26" y="32" text-anchor="middle" fill="#1e3a8a">0.4</text>
+      <rect x="57" y="0" width="52" height="52" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="83" y="32" text-anchor="middle" fill="#1e3a8a">-0.6</text>
+      <rect x="114" y="0" width="52" height="52" rx="8" fill="#f3f4f6" stroke="#d1d5db"/><text x="140" y="32" text-anchor="middle" fill="#6b7280">0</text>
+      <rect x="171" y="0" width="52" height="52" rx="8" fill="#f3f4f6" stroke="#d1d5db"/><text x="197" y="32" text-anchor="middle" fill="#6b7280">0</text>
+    </g>
+    <g transform="translate(763,225)">
+      <rect x="0" y="0" width="52" height="52" rx="8" fill="#f3f4f6" stroke="#d1d5db"/><text x="26" y="32" text-anchor="middle" fill="#6b7280">0</text>
+      <rect x="57" y="0" width="52" height="52" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="83" y="32" text-anchor="middle" fill="#1e3a8a">0.9</text>
+      <rect x="114" y="0" width="52" height="52" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="140" y="32" text-anchor="middle" fill="#1e3a8a">-0.3</text>
+      <rect x="171" y="0" width="52" height="52" rx="8" fill="#f3f4f6" stroke="#d1d5db"/><text x="197" y="32" text-anchor="middle" fill="#6b7280">0</text>
+    </g>
+  </g>
+<text x="40" y="316" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#6b7280">蓝色：保留权重；灰色：置零。固定 2:4 模式可被部分稀疏张量核心利用。</text>
+<text x="40" y="340" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#6b7280">端到端加速仍取决于 kernel、稀疏率和模型结构。</text>
+</svg>

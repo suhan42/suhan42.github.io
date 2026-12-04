@@ -8,9 +8,9 @@
   <meta name="description" content="suhan 的个人博客，收录技术笔记、随笔和交互作品。">
   <title>Category: 运筹学 - Suhan</title>
 
-  <script type="application/json" id="theme-config">[{"id":"night","label":"夜航深色","color":"#0b0d14","scheme":"dark","default":true},{"id":"paper","label":"纸墨浅色","color":"#f7f4ee","scheme":"light","default":true},{"id":"nocturne","label":"Nocturne 深色","color":"#211d25","scheme":"dark"},{"id":"nocturne-bright","label":"Nocturne Bright","color":"#fbf8ff","scheme":"light"}]</script>
+  <script type="application/json" id="theme-config" data-default-theme="nocturne-bright">[{"id":"night","label":"夜航深色","color":"#0b0d14","scheme":"dark","default":true},{"id":"paper","label":"纸墨浅色","color":"#f7f4ee","scheme":"light","default":true},{"id":"nocturne","label":"Nocturne 深色","color":"#211d25","scheme":"dark"},{"id":"nocturne-bright","label":"Nocturne Bright","color":"#fbf8ff","scheme":"light"}]</script>
   <script>
-    // 在首帧前恢复主题，避免刷新时闪白或闪黑；没有保存值时跟随系统偏好。
+    // 在首帧前恢复主题，优先使用站点默认主题；未配置时再按系统明暗回退。
     (() => {
       let stored = null;
       try {
@@ -20,8 +20,11 @@
       }
       const themeConfigElement = document.getElementById("theme-config");
       const themeConfig = themeConfigElement ? JSON.parse(themeConfigElement.textContent) : [];
+      const configuredDefault = themeConfigElement?.dataset.defaultTheme || "";
       const systemScheme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      const defaultTheme = themeConfig.find(item => item.scheme === systemScheme && item.default)?.id || themeConfig[0]?.id || "night";
+      const defaultTheme = themeConfig.some(item => item.id === configuredDefault)
+        ? configuredDefault
+        : themeConfig.find(item => item.scheme === systemScheme && item.default)?.id || themeConfig[0]?.id || "night";
       const theme = themeConfig.some(item => item.id === stored) ? stored : defaultTheme;
       document.documentElement.dataset.theme = theme;
       const themeColor = document.querySelector('meta[name="theme-color"]');
@@ -31,9 +34,9 @@
 
   <link href="/assets/images/suhan.png" rel="icon">
   <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="/assets/css/themes.css?v=e06fa67698" rel="stylesheet">
-  <link href="/assets/css/main.css?v=e06fa67698" rel="stylesheet">
-  <link href="/assets/css/markdown.css?v=e06fa67698" rel="stylesheet">
+  <link href="/assets/css/themes.css?v=e48d9ffb1c" rel="stylesheet">
+  <link href="/assets/css/main.css?v=e48d9ffb1c" rel="stylesheet">
+  <link href="/assets/css/markdown.css?v=e48d9ffb1c" rel="stylesheet">
   <link href="/assets/vendor/katex/katex.min.css" rel="stylesheet">
 </head>
 <body>
@@ -60,6 +63,11 @@
     <div class="header-actions">
       <a href="https://github.com/suhan42" class="icon-link" target="_blank" rel="noopener" aria-label="GitHub">
         <span class="bi bi-github" aria-hidden="true"></span>
+      </a>
+      <a href="https://x.com/suhan42_" class="icon-link" target="_blank" rel="noopener" aria-label="X (Twitter)">
+        <svg class="icon-x" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" fill="currentColor"/>
+        </svg>
       </a>
 
       <details class="theme-picker" data-theme-picker>
@@ -210,33 +218,13 @@
       <p class="post-summary">it / 运筹学</p>
       <div class="post-list">
 
-<article class="post-card" data-category="it">
-  <div class="post-media" data-category="it" aria-hidden="true">
-    <img src="/assets/images/break-even-analysis/10%E4%BA%A7%E5%93%81%E6%88%90%E6%9C%AC.jpg" alt="" class="post-cover" loading="lazy" decoding="async">
-  </div>
-
-  <div class="post-body-area">
-    <div class="post-meta">
-      <a href="/categories/it/operations-research/" class="post-category">
-        it / 运筹学      </a>
-      <time datetime="2026-11-18">2026-11-18</time>
-    </div>
-
-    <a href="/posts/break-even-analysis/" class="card-link">
-      <h3 class="post-title">盈亏分析模型</h3>
-    </a>
-
-    <p class="post-summary">介绍盈亏分析、盈亏平衡分析、产品成本结构和成品销售分析。</p>
-  </div>
-</article>
-
 <article class="post-card no-cover" data-category="it">
 
   <div class="post-body-area">
     <div class="post-meta">
       <a href="/categories/it/operations-research/" class="post-category">
         it / 运筹学      </a>
-      <time datetime="2026-11-18">2026-11-18</time>
+      <time datetime="2022-10-13">2022-10-13</time>
     </div>
 
     <a href="/posts/simulation-basics/" class="card-link">
@@ -247,157 +235,23 @@
   </div>
 </article>
 
-<article class="post-card no-cover" data-category="it">
-
-  <div class="post-body-area">
-    <div class="post-meta">
-      <a href="/categories/it/operations-research/" class="post-category">
-        it / 运筹学      </a>
-      <time datetime="2026-11-18">2026-11-18</time>
-    </div>
-
-    <a href="/posts/operations-research-introduction/" class="card-link">
-      <h3 class="post-title">运筹学导论</h3>
-    </a>
-
-    <p class="post-summary">介绍运筹学的定义、分析程序和企业领导的主要职责。</p>
-  </div>
-</article>
-
 <article class="post-card" data-category="it">
   <div class="post-media" data-category="it" aria-hidden="true">
-    <img src="/assets/images/forecasting-methods/x.png" alt="" class="post-cover" loading="lazy" decoding="async">
+    <img src="/assets/images/break-even-analysis/10%E4%BA%A7%E5%93%81%E6%88%90%E6%9C%AC.jpg" alt="" class="post-cover" loading="lazy" decoding="async">
   </div>
 
   <div class="post-body-area">
     <div class="post-meta">
       <a href="/categories/it/operations-research/" class="post-category">
         it / 运筹学      </a>
-      <time datetime="2026-11-18">2026-11-18</time>
+      <time datetime="2022-10-12">2022-10-12</time>
     </div>
 
-    <a href="/posts/forecasting-methods/" class="card-link">
-      <h3 class="post-title">预测方法</h3>
+    <a href="/posts/break-even-analysis/" class="card-link">
+      <h3 class="post-title">盈亏分析模型</h3>
     </a>
 
-    <p class="post-summary">梳理预测的定义、方法和分类、预测程序以及特尔斐法。</p>
-  </div>
-</article>
-
-<article class="post-card" data-category="it">
-  <div class="post-media" data-category="it" aria-hidden="true">
-    <img src="/assets/images/decision-analysis/3%E5%A4%A7%E5%A4%A7.png" alt="" class="post-cover" loading="lazy" decoding="async">
-  </div>
-
-  <div class="post-body-area">
-    <div class="post-meta">
-      <a href="/categories/it/operations-research/" class="post-category">
-        it / 运筹学      </a>
-      <time datetime="2026-11-18">2026-11-18</time>
-    </div>
-
-    <a href="/posts/decision-analysis/" class="card-link">
-      <h3 class="post-title">决策分析</h3>
-    </a>
-
-    <p class="post-summary">介绍决策的定义、分类、程序以及不同环境下的决策方法。</p>
-  </div>
-</article>
-
-<article class="post-card" data-category="it">
-  <div class="post-media" data-category="it" aria-hidden="true">
-    <img src="/assets/images/inventory-management/4EOQ.png" alt="" class="post-cover" loading="lazy" decoding="async">
-  </div>
-
-  <div class="post-body-area">
-    <div class="post-meta">
-      <a href="/categories/it/operations-research/" class="post-category">
-        it / 运筹学      </a>
-      <time datetime="2026-11-18">2026-11-18</time>
-    </div>
-
-    <a href="/posts/inventory-management/" class="card-link">
-      <h3 class="post-title">库存管理</h3>
-    </a>
-
-    <p class="post-summary">整理工业企业的库存种类、库存管理、存货台套法和 ABC 分析法。</p>
-  </div>
-</article>
-
-<article class="post-card no-cover" data-category="it">
-
-  <div class="post-body-area">
-    <div class="post-meta">
-      <a href="/categories/it/operations-research/" class="post-category">
-        it / 运筹学      </a>
-      <time datetime="2026-11-18">2026-11-18</time>
-    </div>
-
-    <a href="/posts/linear-programming/" class="card-link">
-      <h3 class="post-title">线性规划</h3>
-    </a>
-
-    <p class="post-summary">介绍线性规划的定义、模型结构、建模步骤和图解法。</p>
-  </div>
-</article>
-
-<article class="post-card" data-category="it">
-  <div class="post-media" data-category="it" aria-hidden="true">
-    <img src="/assets/images/transportation-problem/6%E8%BF%90%E4%BB%B7%E8%A1%A8.png" alt="" class="post-cover" loading="lazy" decoding="async">
-  </div>
-
-  <div class="post-body-area">
-    <div class="post-meta">
-      <a href="/categories/it/operations-research/" class="post-category">
-        it / 运筹学      </a>
-      <time datetime="2026-11-18">2026-11-18</time>
-    </div>
-
-    <a href="/posts/transportation-problem/" class="card-link">
-      <h3 class="post-title">运输问题</h3>
-    </a>
-
-    <p class="post-summary">梳理运输问题的结构、表上作业法和供需平衡的求解方法。</p>
-  </div>
-</article>
-
-<article class="post-card" data-category="it">
-  <div class="post-media" data-category="it" aria-hidden="true">
-    <img src="/assets/images/network-planning/7%E7%BD%91%E7%BB%9C%E6%97%B6%E9%97%B4.jpg" alt="" class="post-cover" loading="lazy" decoding="async">
-  </div>
-
-  <div class="post-body-area">
-    <div class="post-meta">
-      <a href="/categories/it/operations-research/" class="post-category">
-        it / 运筹学      </a>
-      <time datetime="2026-11-18">2026-11-18</time>
-    </div>
-
-    <a href="/posts/network-planning/" class="card-link">
-      <h3 class="post-title">网络计划技术</h3>
-    </a>
-
-    <p class="post-summary">介绍网络计划技术、箭线式网络图和网络时间的计算方法。</p>
-  </div>
-</article>
-
-<article class="post-card" data-category="it">
-  <div class="post-media" data-category="it" aria-hidden="true">
-    <img src="/assets/images/graph-theory/8%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A0%91.jpg" alt="" class="post-cover" loading="lazy" decoding="async">
-  </div>
-
-  <div class="post-body-area">
-    <div class="post-meta">
-      <a href="/categories/it/operations-research/" class="post-category">
-        it / 运筹学      </a>
-      <time datetime="2026-11-18">2026-11-18</time>
-    </div>
-
-    <a href="/posts/graph-theory/" class="card-link">
-      <h3 class="post-title">图论方法</h3>
-    </a>
-
-    <p class="post-summary">整理图的基本概念、树、逐步生成法和最小枝杈树。</p>
+    <p class="post-summary">介绍盈亏分析、盈亏平衡分析、产品成本结构和成品销售分析。</p>
   </div>
 </article>
 
@@ -410,7 +264,7 @@
     <div class="post-meta">
       <a href="/categories/it/operations-research/" class="post-category">
         it / 运筹学      </a>
-      <time datetime="2026-11-18">2026-11-18</time>
+      <time datetime="2022-10-11">2022-10-11</time>
     </div>
 
     <a href="/posts/markov-analysis/" class="card-link">
@@ -418,6 +272,160 @@
     </a>
 
     <p class="post-summary">介绍马尔科夫分析的数学原理、计算步骤和主要结论。</p>
+  </div>
+</article>
+
+<article class="post-card" data-category="it">
+  <div class="post-media" data-category="it" aria-hidden="true">
+    <img src="/assets/images/graph-theory/8%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A0%91.jpg" alt="" class="post-cover" loading="lazy" decoding="async">
+  </div>
+
+  <div class="post-body-area">
+    <div class="post-meta">
+      <a href="/categories/it/operations-research/" class="post-category">
+        it / 运筹学      </a>
+      <time datetime="2022-10-10">2022-10-10</time>
+    </div>
+
+    <a href="/posts/graph-theory/" class="card-link">
+      <h3 class="post-title">图论方法</h3>
+    </a>
+
+    <p class="post-summary">整理图的基本概念、树、逐步生成法和最小枝杈树。</p>
+  </div>
+</article>
+
+<article class="post-card" data-category="it">
+  <div class="post-media" data-category="it" aria-hidden="true">
+    <img src="/assets/images/network-planning/7%E7%BD%91%E7%BB%9C%E6%97%B6%E9%97%B4.jpg" alt="" class="post-cover" loading="lazy" decoding="async">
+  </div>
+
+  <div class="post-body-area">
+    <div class="post-meta">
+      <a href="/categories/it/operations-research/" class="post-category">
+        it / 运筹学      </a>
+      <time datetime="2022-10-09">2022-10-09</time>
+    </div>
+
+    <a href="/posts/network-planning/" class="card-link">
+      <h3 class="post-title">网络计划技术</h3>
+    </a>
+
+    <p class="post-summary">介绍网络计划技术、箭线式网络图和网络时间的计算方法。</p>
+  </div>
+</article>
+
+<article class="post-card" data-category="it">
+  <div class="post-media" data-category="it" aria-hidden="true">
+    <img src="/assets/images/transportation-problem/6%E8%BF%90%E4%BB%B7%E8%A1%A8.png" alt="" class="post-cover" loading="lazy" decoding="async">
+  </div>
+
+  <div class="post-body-area">
+    <div class="post-meta">
+      <a href="/categories/it/operations-research/" class="post-category">
+        it / 运筹学      </a>
+      <time datetime="2022-10-08">2022-10-08</time>
+    </div>
+
+    <a href="/posts/transportation-problem/" class="card-link">
+      <h3 class="post-title">运输问题</h3>
+    </a>
+
+    <p class="post-summary">梳理运输问题的结构、表上作业法和供需平衡的求解方法。</p>
+  </div>
+</article>
+
+<article class="post-card no-cover" data-category="it">
+
+  <div class="post-body-area">
+    <div class="post-meta">
+      <a href="/categories/it/operations-research/" class="post-category">
+        it / 运筹学      </a>
+      <time datetime="2022-10-07">2022-10-07</time>
+    </div>
+
+    <a href="/posts/linear-programming/" class="card-link">
+      <h3 class="post-title">线性规划</h3>
+    </a>
+
+    <p class="post-summary">介绍线性规划的定义、模型结构、建模步骤和图解法。</p>
+  </div>
+</article>
+
+<article class="post-card" data-category="it">
+  <div class="post-media" data-category="it" aria-hidden="true">
+    <img src="/assets/images/inventory-management/4EOQ.png" alt="" class="post-cover" loading="lazy" decoding="async">
+  </div>
+
+  <div class="post-body-area">
+    <div class="post-meta">
+      <a href="/categories/it/operations-research/" class="post-category">
+        it / 运筹学      </a>
+      <time datetime="2022-10-05">2022-10-05</time>
+    </div>
+
+    <a href="/posts/inventory-management/" class="card-link">
+      <h3 class="post-title">库存管理</h3>
+    </a>
+
+    <p class="post-summary">整理工业企业的库存种类、库存管理、存货台套法和 ABC 分析法。</p>
+  </div>
+</article>
+
+<article class="post-card" data-category="it">
+  <div class="post-media" data-category="it" aria-hidden="true">
+    <img src="/assets/images/decision-analysis/3%E5%A4%A7%E5%A4%A7.png" alt="" class="post-cover" loading="lazy" decoding="async">
+  </div>
+
+  <div class="post-body-area">
+    <div class="post-meta">
+      <a href="/categories/it/operations-research/" class="post-category">
+        it / 运筹学      </a>
+      <time datetime="2022-10-04">2022-10-04</time>
+    </div>
+
+    <a href="/posts/decision-analysis/" class="card-link">
+      <h3 class="post-title">决策分析</h3>
+    </a>
+
+    <p class="post-summary">介绍决策的定义、分类、程序以及不同环境下的决策方法。</p>
+  </div>
+</article>
+
+<article class="post-card" data-category="it">
+  <div class="post-media" data-category="it" aria-hidden="true">
+    <img src="/assets/images/forecasting-methods/x.png" alt="" class="post-cover" loading="lazy" decoding="async">
+  </div>
+
+  <div class="post-body-area">
+    <div class="post-meta">
+      <a href="/categories/it/operations-research/" class="post-category">
+        it / 运筹学      </a>
+      <time datetime="2022-10-03">2022-10-03</time>
+    </div>
+
+    <a href="/posts/forecasting-methods/" class="card-link">
+      <h3 class="post-title">预测方法</h3>
+    </a>
+
+    <p class="post-summary">梳理预测的定义、方法和分类、预测程序以及特尔斐法。</p>
+  </div>
+</article>
+
+<article class="post-card no-cover" data-category="it">
+
+  <div class="post-body-area">
+    <div class="post-meta">
+      <a href="/categories/it/operations-research/" class="post-category">
+        it / 运筹学      </a>
+      <time datetime="2022-10-02">2022-10-02</time>
+    </div>
+
+    <a href="/posts/operations-research-introduction/" class="card-link">
+      <h3 class="post-title">运筹学导论</h3>
+    </a>
+
+    <p class="post-summary">介绍运筹学的定义、分析程序和企业领导的主要职责。</p>
   </div>
 </article>
       </div>
@@ -431,7 +439,8 @@
   <div class="footer-inner">
     <div>
       <p class="footer-note">
-        suhan 的个人博客。写技术笔记和随笔，也维护几个手作交互页；本站由 Eleventy 构建为纯静态页面。
+        suhan 的个人博客，写技术笔记和随笔，也维护几个手作交互页。本站由 Eleventy 构建。
+        <a href="https://github.com/suhan42/typora-nocturne-theme" target="_blank" rel="noopener">Nocturne Theme</a> 为本站提供两个主题。
       </p>
       <p class="footer-note">&copy; 2026 suhan42</p>
     </div>

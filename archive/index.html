@@ -8,9 +8,9 @@
   <meta name="description" content="suhan 的个人博客，收录技术笔记、随笔和交互作品。">
   <title>Archive - Suhan</title>
 
-  <script type="application/json" id="theme-config">[{"id":"night","label":"夜航深色","color":"#0b0d14","scheme":"dark","default":true},{"id":"paper","label":"纸墨浅色","color":"#f7f4ee","scheme":"light","default":true},{"id":"nocturne","label":"Nocturne 深色","color":"#211d25","scheme":"dark"},{"id":"nocturne-bright","label":"Nocturne Bright","color":"#fbf8ff","scheme":"light"}]</script>
+  <script type="application/json" id="theme-config" data-default-theme="nocturne-bright">[{"id":"night","label":"夜航深色","color":"#0b0d14","scheme":"dark","default":true},{"id":"paper","label":"纸墨浅色","color":"#f7f4ee","scheme":"light","default":true},{"id":"nocturne","label":"Nocturne 深色","color":"#211d25","scheme":"dark"},{"id":"nocturne-bright","label":"Nocturne Bright","color":"#fbf8ff","scheme":"light"}]</script>
   <script>
-    // 在首帧前恢复主题，避免刷新时闪白或闪黑；没有保存值时跟随系统偏好。
+    // 在首帧前恢复主题，优先使用站点默认主题；未配置时再按系统明暗回退。
     (() => {
       let stored = null;
       try {
@@ -20,8 +20,11 @@
       }
       const themeConfigElement = document.getElementById("theme-config");
       const themeConfig = themeConfigElement ? JSON.parse(themeConfigElement.textContent) : [];
+      const configuredDefault = themeConfigElement?.dataset.defaultTheme || "";
       const systemScheme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      const defaultTheme = themeConfig.find(item => item.scheme === systemScheme && item.default)?.id || themeConfig[0]?.id || "night";
+      const defaultTheme = themeConfig.some(item => item.id === configuredDefault)
+        ? configuredDefault
+        : themeConfig.find(item => item.scheme === systemScheme && item.default)?.id || themeConfig[0]?.id || "night";
       const theme = themeConfig.some(item => item.id === stored) ? stored : defaultTheme;
       document.documentElement.dataset.theme = theme;
       const themeColor = document.querySelector('meta[name="theme-color"]');
@@ -31,9 +34,9 @@
 
   <link href="/assets/images/suhan.png" rel="icon">
   <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="/assets/css/themes.css?v=e06fa67698" rel="stylesheet">
-  <link href="/assets/css/main.css?v=e06fa67698" rel="stylesheet">
-  <link href="/assets/css/markdown.css?v=e06fa67698" rel="stylesheet">
+  <link href="/assets/css/themes.css?v=e48d9ffb1c" rel="stylesheet">
+  <link href="/assets/css/main.css?v=e48d9ffb1c" rel="stylesheet">
+  <link href="/assets/css/markdown.css?v=e48d9ffb1c" rel="stylesheet">
   <link href="/assets/vendor/katex/katex.min.css" rel="stylesheet">
 </head>
 <body>
@@ -60,6 +63,11 @@
     <div class="header-actions">
       <a href="https://github.com/suhan42" class="icon-link" target="_blank" rel="noopener" aria-label="GitHub">
         <span class="bi bi-github" aria-hidden="true"></span>
+      </a>
+      <a href="https://x.com/suhan42_" class="icon-link" target="_blank" rel="noopener" aria-label="X (Twitter)">
+        <svg class="icon-x" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" fill="currentColor"/>
+        </svg>
       </a>
 
       <details class="theme-picker" data-theme-picker>
@@ -102,9 +110,15 @@
     <h2 class="section-title">2026</h2>
     <ul class="rail-links archive-links">
       <li>
-        <a href="/posts/relaykit/">
-          <time class="archive-date">2026-12-03</time>
-          <span>RelayKit：Go 模块在四种LLM大模型协议间完成请求、响应与流式转换</span>
+        <a href="/posts/moe-architecture/">
+          <time class="archive-date">2026-12-04</time>
+          <span>大模型 MoE 架构：稀疏激活、路由与工程落地全景</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/model-compression/">
+          <time class="archive-date">2026-12-04</time>
+          <span>量化、蒸馏与剪枝：大模型压缩与推理加速全景</span>
         </a>
       </li>
       <li>
@@ -114,81 +128,15 @@
         </a>
       </li>
       <li>
-        <a href="/posts/database-basics/">
-          <time class="archive-date">2026-11-18</time>
-          <span>数据库基础</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/database-design/">
-          <time class="archive-date">2026-11-18</time>
-          <span>数据库设计</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/mysql-commands/">
-          <time class="archive-date">2026-11-18</time>
-          <span>MySQL 命令</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/database-programming/">
-          <time class="archive-date">2026-11-18</time>
-          <span>数据库编程</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/database-procedural-objects/">
-          <time class="archive-date">2026-11-18</time>
-          <span>过程式数据库对象</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/transactions-and-concurrency/">
-          <time class="archive-date">2026-11-18</time>
-          <span>事务与并发控制</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/database-security/">
-          <time class="archive-date">2026-11-18</time>
-          <span>数据库安全与保护</span>
+        <a href="/posts/relaykit/">
+          <time class="archive-date">2026-12-02</time>
+          <span>RelayKit：Go 模块在四种LLM大模型协议间完成请求、响应与流式转换</span>
         </a>
       </li>
       <li>
         <a href="/posts/redis-basics/">
           <time class="archive-date">2026-11-18</time>
           <span>Redis 入门</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/git-commit-convention/">
-          <time class="archive-date">2026-11-18</time>
-          <span>Git Commit 规范</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/git-usage/">
-          <time class="archive-date">2026-11-18</time>
-          <span>Git 使用</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/wsl2-ubuntu-setup/">
-          <time class="archive-date">2026-11-18</time>
-          <span>WSL2 配置 Ubuntu</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/shell-script/">
-          <time class="archive-date">2026-11-18</time>
-          <span>Shell 脚本</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/vi-and-vim/">
-          <time class="archive-date">2026-11-18</time>
-          <span>vi 与 vim</span>
         </a>
       </li>
       <li>
@@ -204,225 +152,111 @@
         </a>
       </li>
       <li>
-        <a href="/posts/agent-architecture/">
-          <time class="archive-date">2026-11-18</time>
-          <span>Agent 架构</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/dify-workflow/">
-          <time class="archive-date">2026-11-18</time>
-          <span>Dify 工作流</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/function-calling/">
-          <time class="archive-date">2026-11-18</time>
-          <span>Function Calling 与工具调用</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/harness-engineering/">
-          <time class="archive-date">2026-11-18</time>
-          <span>Harness Engineering（驾驭工程）</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/hermes-agent/">
-          <time class="archive-date">2026-11-18</time>
-          <span>Hermes Agent</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/llm-api-tuning/">
-          <time class="archive-date">2026-11-18</time>
-          <span>LLM API 调参</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/llm-basics/">
-          <time class="archive-date">2026-11-18</time>
-          <span>LLM 基础</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/prompt-engineering/">
-          <time class="archive-date">2026-11-18</time>
-          <span>Prompt Engineering</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/moe-architecture/">
-          <time class="archive-date">2026-11-18</time>
-          <span>大模型 MoE 架构资料</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/model-compression/">
-          <time class="archive-date">2026-11-18</time>
-          <span>模型量化、蒸馏和剪枝</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/markdown-math/">
-          <time class="archive-date">2026-11-18</time>
-          <span>Markdown 中数学公式编辑</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/mermaid-diagrams/">
-          <time class="archive-date">2026-11-18</time>
-          <span>Mermaid 画图</span>
-        </a>
-      </li>
-      <li>
         <a href="/posts/typora-license-analysis/">
           <time class="archive-date">2026-11-18</time>
           <span>Typora 授权与激活机制分析</span>
         </a>
       </li>
       <li>
-        <a href="/posts/break-even-analysis/">
-          <time class="archive-date">2026-11-18</time>
-          <span>盈亏分析模型</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/simulation-basics/">
-          <time class="archive-date">2026-11-18</time>
-          <span>模拟的基本概念</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/operations-research-introduction/">
-          <time class="archive-date">2026-11-18</time>
-          <span>运筹学导论</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/forecasting-methods/">
-          <time class="archive-date">2026-11-18</time>
-          <span>预测方法</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/decision-analysis/">
-          <time class="archive-date">2026-11-18</time>
-          <span>决策分析</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/inventory-management/">
-          <time class="archive-date">2026-11-18</time>
-          <span>库存管理</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/linear-programming/">
-          <time class="archive-date">2026-11-18</time>
-          <span>线性规划</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/transportation-problem/">
-          <time class="archive-date">2026-11-18</time>
-          <span>运输问题</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/network-planning/">
-          <time class="archive-date">2026-11-18</time>
-          <span>网络计划技术</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/graph-theory/">
-          <time class="archive-date">2026-11-18</time>
-          <span>图论方法</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/markov-analysis/">
-          <time class="archive-date">2026-11-18</time>
-          <span>马尔科夫分析</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/python-notes/">
-          <time class="archive-date">2026-11-18</time>
-          <span>Python 笔记</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/python-concurrency/">
-          <time class="archive-date">2026-11-18</time>
-          <span>Python 线程、进程与异步</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/rag-basics/">
-          <time class="archive-date">2026-11-18</time>
-          <span>RAG 基础</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/rag-evaluation/">
-          <time class="archive-date">2026-11-18</time>
-          <span>RAG 评估与回测</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/rag-retrieval-config/">
-          <time class="archive-date">2026-11-18</time>
-          <span>RAG 检索配置</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/vector-database/">
-          <time class="archive-date">2026-11-18</time>
-          <span>向量数据库</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/wechat-miniprogram/">
-          <time class="archive-date">2026-11-18</time>
-          <span>微信小程序开发</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/cost-classification/">
-          <time class="archive-date">2026-11-18</time>
-          <span>成本与成本分类</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/docker-usage/">
-          <time class="archive-date">2026-11-11</time>
-          <span>Docker 使用</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/docker-custom-install/">
-          <time class="archive-date">2026-11-11</time>
-          <span>Docker 自定义安装</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/docker-compose-config/">
-          <time class="archive-date">2026-11-11</time>
-          <span>docker-compose.yml 和 docker-compose.override.yml</span>
-        </a>
-      </li>
-      <li>
-        <a href="/posts/typora-index/">
-          <time class="archive-date">2026-10-22</time>
-          <span>typora 手册</span>
+        <a href="/posts/wsl2-ubuntu-setup/">
+          <time class="archive-date">2026-11-17</time>
+          <span>WSL2 配置 Ubuntu</span>
         </a>
       </li>
       <li>
         <a href="/posts/postgresql-vs-mysql/">
           <time class="archive-date">2026-09-17</time>
           <span>PostgreSQL 与 MySQL 对比</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/docker-compose-config/">
+          <time class="archive-date">2026-08-05</time>
+          <span>docker-compose.yml 和 docker-compose.override.yml</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/rag-evaluation/">
+          <time class="archive-date">2026-06-23</time>
+          <span>RAG 评估与回测</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/rag-retrieval-config/">
+          <time class="archive-date">2026-06-17</time>
+          <span>RAG 检索配置</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/llm-api-tuning/">
+          <time class="archive-date">2026-06-10</time>
+          <span>LLM API 调参</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/vector-database/">
+          <time class="archive-date">2026-06-10</time>
+          <span>向量数据库</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/dify-workflow/">
+          <time class="archive-date">2026-06-08</time>
+          <span>Dify 工作流</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/function-calling/">
+          <time class="archive-date">2026-06-07</time>
+          <span>Function Calling 与工具调用</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/hermes-agent/">
+          <time class="archive-date">2026-06-07</time>
+          <span>Hermes Agent</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/agent-architecture/">
+          <time class="archive-date">2026-06-06</time>
+          <span>Agent 架构</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/harness-engineering/">
+          <time class="archive-date">2026-06-06</time>
+          <span>Harness Engineering（驾驭工程）</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/llm-basics/">
+          <time class="archive-date">2026-06-06</time>
+          <span>LLM 基础</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/rag-basics/">
+          <time class="archive-date">2026-06-06</time>
+          <span>RAG 基础</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/prompt-engineering/">
+          <time class="archive-date">2026-05-10</time>
+          <span>Prompt Engineering</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/docker-usage/">
+          <time class="archive-date">2026-03-02</time>
+          <span>Docker 使用</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/docker-custom-install/">
+          <time class="archive-date">2026-03-01</time>
+          <span>Docker 自定义安装</span>
         </a>
       </li>
     </ul>
@@ -442,6 +276,54 @@
     <h2 class="section-title">2024</h2>
     <ul class="rail-links archive-links">
       <li>
+        <a href="/posts/wechat-miniprogram/">
+          <time class="archive-date">2024-10-10</time>
+          <span>微信小程序开发</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/database-basics/">
+          <time class="archive-date">2024-06-20</time>
+          <span>数据库基础</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/database-design/">
+          <time class="archive-date">2024-06-20</time>
+          <span>数据库设计</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/mysql-commands/">
+          <time class="archive-date">2024-06-20</time>
+          <span>MySQL 命令</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/database-programming/">
+          <time class="archive-date">2024-06-20</time>
+          <span>数据库编程</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/database-procedural-objects/">
+          <time class="archive-date">2024-06-20</time>
+          <span>过程式数据库对象</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/transactions-and-concurrency/">
+          <time class="archive-date">2024-06-20</time>
+          <span>事务与并发控制</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/database-security/">
+          <time class="archive-date">2024-06-20</time>
+          <span>数据库安全与保护</span>
+        </a>
+      </li>
+      <li>
         <a href="/posts/doxygen-comments/">
           <time class="archive-date">2024-04-22</time>
           <span>Doxygen 注释</span>
@@ -453,9 +335,39 @@
     <h2 class="section-title">2023</h2>
     <ul class="rail-links archive-links">
       <li>
+        <a href="/posts/python-concurrency/">
+          <time class="archive-date">2023-11-24</time>
+          <span>Python 线程、进程与异步</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/python-notes/">
+          <time class="archive-date">2023-11-19</time>
+          <span>Python 笔记</span>
+        </a>
+      </li>
+      <li>
         <a href="/posts/learn-from-heartbreak/">
           <time class="archive-date">2023-09-26</time>
           <span>what did you learn from your heartbreak</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/mermaid-diagrams/">
+          <time class="archive-date">2023-03-04</time>
+          <span>Mermaid 画图</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/markdown-math/">
+          <time class="archive-date">2023-03-03</time>
+          <span>Markdown 中数学公式编辑</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/typora-index/">
+          <time class="archive-date">2023-02-24</time>
+          <span>typora 手册</span>
         </a>
       </li>
       <li>
@@ -471,12 +383,6 @@
         </a>
       </li>
       <li>
-        <a href="/posts/c-reference/">
-          <time class="archive-date">2023-01-22</time>
-          <span>C 自查表</span>
-        </a>
-      </li>
-      <li>
         <a href="/posts/lct/">
           <time class="archive-date">2023-01-22</time>
           <span>程序流程图</span>
@@ -489,9 +395,121 @@
         </a>
       </li>
       <li>
+        <a href="/posts/shell-script/">
+          <time class="archive-date">2023-01-22</time>
+          <span>Shell 脚本</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/vi-and-vim/">
+          <time class="archive-date">2023-01-22</time>
+          <span>vi 与 vim</span>
+        </a>
+      </li>
+      <li>
         <a href="/posts/wa2-playthrough-guide/">
           <time class="archive-date">2023-01-22</time>
           <span>《白色相簿2》[通关推荐顺序]和[官方剧情资源全整理]</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="archive-year">
+    <h2 class="section-title">2022</h2>
+    <ul class="rail-links archive-links">
+      <li>
+        <a href="/posts/cost-classification/">
+          <time class="archive-date">2022-11-18</time>
+          <span>成本与成本分类</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/simulation-basics/">
+          <time class="archive-date">2022-10-13</time>
+          <span>模拟的基本概念</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/break-even-analysis/">
+          <time class="archive-date">2022-10-12</time>
+          <span>盈亏分析模型</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/markov-analysis/">
+          <time class="archive-date">2022-10-11</time>
+          <span>马尔科夫分析</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/git-commit-convention/">
+          <time class="archive-date">2022-10-10</time>
+          <span>Git Commit 规范</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/graph-theory/">
+          <time class="archive-date">2022-10-10</time>
+          <span>图论方法</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/network-planning/">
+          <time class="archive-date">2022-10-09</time>
+          <span>网络计划技术</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/transportation-problem/">
+          <time class="archive-date">2022-10-08</time>
+          <span>运输问题</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/linear-programming/">
+          <time class="archive-date">2022-10-07</time>
+          <span>线性规划</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/inventory-management/">
+          <time class="archive-date">2022-10-05</time>
+          <span>库存管理</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/decision-analysis/">
+          <time class="archive-date">2022-10-04</time>
+          <span>决策分析</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/forecasting-methods/">
+          <time class="archive-date">2022-10-03</time>
+          <span>预测方法</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/operations-research-introduction/">
+          <time class="archive-date">2022-10-02</time>
+          <span>运筹学导论</span>
+        </a>
+      </li>
+      <li>
+        <a href="/posts/git-usage/">
+          <time class="archive-date">2022-06-10</time>
+          <span>Git 使用</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="archive-year">
+    <h2 class="section-title">2021</h2>
+    <ul class="rail-links archive-links">
+      <li>
+        <a href="/posts/c-reference/">
+          <time class="archive-date">2021-10-22</time>
+          <span>C 自查表</span>
         </a>
       </li>
     </ul>
@@ -504,7 +522,8 @@
   <div class="footer-inner">
     <div>
       <p class="footer-note">
-        suhan 的个人博客。写技术笔记和随笔，也维护几个手作交互页；本站由 Eleventy 构建为纯静态页面。
+        suhan 的个人博客，写技术笔记和随笔，也维护几个手作交互页。本站由 Eleventy 构建。
+        <a href="https://github.com/suhan42/typora-nocturne-theme" target="_blank" rel="noopener">Nocturne Theme</a> 为本站提供两个主题。
       </p>
       <p class="footer-note">&copy; 2026 suhan42</p>
     </div>
