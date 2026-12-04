@@ -13,7 +13,9 @@
   const themeConfig = JSON.parse(configElement.textContent);
   const themeColors = Object.fromEntries(themeConfig.map(theme => [theme.id, theme.color]));
   const themeLabels = Object.fromEntries(themeConfig.map(theme => [theme.id, theme.label]));
+  const configuredDefault = configElement.dataset.defaultTheme || "";
   const defaultThemeForScheme = (scheme) => {
+    if (configuredDefault && themeColors[configuredDefault]) return configuredDefault;
     return themeConfig.find(theme => theme.scheme === scheme && theme.default)?.id || themeConfig[0].id;
   };
 

@@ -8,9 +8,9 @@
   <meta name="description" content="suhan 的个人博客，收录技术笔记、随笔和交互作品。">
   <title>数据库安全与保护 - Suhan</title>
 
-  <script type="application/json" id="theme-config">[{"id":"night","label":"夜航深色","color":"#0b0d14","scheme":"dark","default":true},{"id":"paper","label":"纸墨浅色","color":"#f7f4ee","scheme":"light","default":true},{"id":"nocturne","label":"Nocturne 深色","color":"#211d25","scheme":"dark"},{"id":"nocturne-bright","label":"Nocturne Bright","color":"#fbf8ff","scheme":"light"}]</script>
+  <script type="application/json" id="theme-config" data-default-theme="nocturne-bright">[{"id":"night","label":"夜航深色","color":"#0b0d14","scheme":"dark","default":true},{"id":"paper","label":"纸墨浅色","color":"#f7f4ee","scheme":"light","default":true},{"id":"nocturne","label":"Nocturne 深色","color":"#211d25","scheme":"dark"},{"id":"nocturne-bright","label":"Nocturne Bright","color":"#fbf8ff","scheme":"light"}]</script>
   <script>
-    // 在首帧前恢复主题，避免刷新时闪白或闪黑；没有保存值时跟随系统偏好。
+    // 在首帧前恢复主题，优先使用站点默认主题；未配置时再按系统明暗回退。
     (() => {
       let stored = null;
       try {
@@ -20,8 +20,11 @@
       }
       const themeConfigElement = document.getElementById("theme-config");
       const themeConfig = themeConfigElement ? JSON.parse(themeConfigElement.textContent) : [];
+      const configuredDefault = themeConfigElement?.dataset.defaultTheme || "";
       const systemScheme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      const defaultTheme = themeConfig.find(item => item.scheme === systemScheme && item.default)?.id || themeConfig[0]?.id || "night";
+      const defaultTheme = themeConfig.some(item => item.id === configuredDefault)
+        ? configuredDefault
+        : themeConfig.find(item => item.scheme === systemScheme && item.default)?.id || themeConfig[0]?.id || "night";
       const theme = themeConfig.some(item => item.id === stored) ? stored : defaultTheme;
       document.documentElement.dataset.theme = theme;
       const themeColor = document.querySelector('meta[name="theme-color"]');
@@ -31,9 +34,9 @@
 
   <link href="/assets/images/suhan.png" rel="icon">
   <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="/assets/css/themes.css?v=e06fa67698" rel="stylesheet">
-  <link href="/assets/css/main.css?v=e06fa67698" rel="stylesheet">
-  <link href="/assets/css/markdown.css?v=e06fa67698" rel="stylesheet">
+  <link href="/assets/css/themes.css?v=e48d9ffb1c" rel="stylesheet">
+  <link href="/assets/css/main.css?v=e48d9ffb1c" rel="stylesheet">
+  <link href="/assets/css/markdown.css?v=e48d9ffb1c" rel="stylesheet">
   <link href="/assets/vendor/katex/katex.min.css" rel="stylesheet">
 </head>
 <body>
@@ -60,6 +63,11 @@
     <div class="header-actions">
       <a href="https://github.com/suhan42" class="icon-link" target="_blank" rel="noopener" aria-label="GitHub">
         <span class="bi bi-github" aria-hidden="true"></span>
+      </a>
+      <a href="https://x.com/suhan42_" class="icon-link" target="_blank" rel="noopener" aria-label="X (Twitter)">
+        <svg class="icon-x" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" fill="currentColor"/>
+        </svg>
       </a>
 
       <details class="theme-picker" data-theme-picker>
@@ -135,7 +143,7 @@
     <div class="post-meta">
       <a href="/categories/it/database/" class="post-category">
         it / 数据库      </a>
-      <time datetime="2026-11-18">2026-11-18</time>
+      <time datetime="2024-06-20">2024-06-20</time>
       <span aria-hidden="true">/</span>
       <a href="/tags/database/">#database</a>
       <a href="/tags/security/">#security</a>
@@ -579,7 +587,8 @@ DBMS查找数据字典，进行合法权限检查。</li>
   <div class="footer-inner">
     <div>
       <p class="footer-note">
-        suhan 的个人博客。写技术笔记和随笔，也维护几个手作交互页；本站由 Eleventy 构建为纯静态页面。
+        suhan 的个人博客，写技术笔记和随笔，也维护几个手作交互页。本站由 Eleventy 构建。
+        <a href="https://github.com/suhan42/typora-nocturne-theme" target="_blank" rel="noopener">Nocturne Theme</a> 为本站提供两个主题。
       </p>
       <p class="footer-note">&copy; 2026 suhan42</p>
     </div>

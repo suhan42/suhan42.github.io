@@ -2,6 +2,7 @@
   "title": "Suhan",
   "url": "https://suhan42.github.io",
   "author": "suhan42",
+  "defaultTheme": "nocturne-bright",
   "language": "zh-CN",
   "timezone": "Asia/Shanghai",
   "nav": [
@@ -13,6 +14,7 @@
     { "label": "About", "url": "/about/" }
   ],
   "social": {
-    "github": "https://github.com/suhan42"
+    "github": "https://github.com/suhan42",
+    "x": "https://x.com/suhan42_"
   }
 }

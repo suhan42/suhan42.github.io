@@ -1,6 +1,6 @@
 ---
 title: WSL2 配置 Ubuntu
-date: 2026-11-18
+date: 2026-11-17
 slug: wsl2-ubuntu-setup
 category: it
 subcategory: linux

@@ -10,7 +10,7 @@ status: published
 ---
 
   -Rindo:
-  
+
   Thank you for leaving. This just shows that you weren't for me. Those who stay are supposed to stay, those who to go are supposed to go. Rejection is a chisel for perfection. *NO* means next opportunity or new options.
 
  SO, It's not heartbreak, it's heart shape. Nothing can break your heart. Heart is not breakable.

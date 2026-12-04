@@ -1,6 +1,6 @@
 # 站点架构
 
-更新时间：2026-12-03
+更新时间：2026-12-04
 
 本文是当前站点架构、目录职责、内容数据模型、模板体系、构建输出、路由规则和 GitHub Pages 发布边界的唯一事实来源。构建发布流程见 [operations.md](operations.md)，历史迁移计划和阶段证据见 [archive/2026-11-migration/](archive/2026-11-migration/)。
 
@@ -71,7 +71,8 @@ suhan42.github.io/
 │  │  ├─ site.json
 │  │  ├─ themes.json
 │  │  ├─ category-labels.json
-│  │  └─ custom-pages.json
+│  │  ├─ custom-pages.json
+│  │  └─ projects.json
 │  │
 │  ├─ _includes/
 │  │  ├─ layouts/
@@ -239,24 +240,22 @@ base.njk
 └─ partials/site-footer.njk
 ```
 
-`index.njk` 使用 Eleventy pagination，每页显示十篇 published 文章。第 1 页输出 `/`，后续页输出 `/page/2/`、`/page/3/`。`post.njk` 通过 `posts.11tydata.json` 应用，输出标题、日期、分类、标签、可收起的自动目录和正文阅读线；桌面端收起目录后正文从 880px 扩展到 1000px。`category.njk` 与 `tag.njk` 分别生成分类页和标签页，`archive.njk` 按年份归档，`404.njk` 输出站点骨架下的错误页。`src/content/pages/works.html` 输出 `/works/`，直接读取 `custom-pages.json` 渲染作品索引，不维护第二份作品元数据。
+`index.njk` 使用 Eleventy pagination，每页显示十篇 published 文章。第 1 页输出 `/`，后续页输出 `/page/2/`、`/page/3/`。`post.njk` 通过 `posts.11tydata.json` 应用，输出标题、日期、分类、标签、可收起的自动目录和正文阅读线；桌面端收起目录后正文从 880px 扩展到 1000px。`category.njk` 与 `tag.njk` 分别生成分类页和标签页，`archive.njk` 按年份归档，`404.njk` 输出站点骨架下的错误页。`src/content/pages/works.html` 输出 `/works/`，直接读取 `custom-pages.json` 渲染站内交互页，并读取 `projects.json` 渲染外部开源项目，不维护第二份作品元数据。
 
-首页主内容以 hero 和 Latest 两个分区组织，Works 同时保留在右侧栏做紧凑索引，并由 `/works/` 提供完整索引。特殊页数据来自 `custom-pages.json`，文章数据来自 `collections.publishedPosts`，home、侧栏和作品集页不硬编码内容：
+首页顶部介绍区采用双栏结构：左侧是无衬线短标题、导语和阅读入口，右侧展示 `collections.publishedPosts` 的最新文章，底部统计笔记、子分类和作品数量。移动端按顺序堆叠；“浏览笔记”跳转到 `#latest`。介绍区下方保留原有 Latest 文章卡片与右侧 Works、分类、标签索引，`/works/` 继续提供完整作品索引。特殊页数据来自 `custom-pages.json`，内容统计与最近更新由现有集合生成：
 
 ```text
-┌──────────────────────────────────────────────────────┐
-│ Suhan                  Home IT ACGN │ Works About ◐ │
-├───────────────────────────────────────────┬──────────┤
-│ 夜里读书，纸上写笔记，偶尔做一点小作品。       │ Works    │
-│ 这里是 suhan 的个人博客……                     │ DM/NY    │
-│                                           │          │
-│ Latest                                    │ Categories│
-│ ┌───────────────────────────────────────┐ │          │
-│ │ 2023-09-26 · essay  文章标题            │ │          │
-│ │ 摘要文本……                              │ │          │
-│ └───────────────────────────────────────┘ │          │
-│ [1] [2]                              Next │ Tags     │
-└───────────────────────────────────────────┴──────────┘
+Suhan                         导航 · 主题切换
+──────────────────────────────────────────
+记录技术，                    最近更新
+实现想法。                    文章标题 / 日期
+简短介绍                      摘要与阅读入口
+[浏览笔记 ↓]  关于我 ↗
+笔记数 · 主题数 · 作品数
+──────────────────────────────────────────
+Latest                        Works
+原有文章卡片与配图            Categories
+原有分页                      Tags / Elsewhere
 ```
 
 文章页保持约 880px 的单一阅读线，不叠加侧栏：
@@ -274,7 +273,7 @@ base.njk
 └────────────────────────────────────────────┘
 ```
 
-主题初始化内联在 `base.njk` 的 head 中，避免首帧闪白或闪黑；`assets/js/theme.js` 只负责用户选择、持久化、系统偏好变化和菜单状态更新。header 在桌面端使用完整导航，移动端使用原生 `details` 折叠菜单，不引第三方菜单库。
+主题初始化内联在 `base.njk` 的 head 中，避免首帧闪白或闪黑；`site.json` 的 `defaultTheme` 当前指定 `nocturne-bright`，没有本地选择时优先使用它，未配置时才按系统明暗回退。`assets/js/theme.js` 只负责用户选择、持久化、系统偏好变化和菜单状态更新。header 在桌面端使用完整导航，移动端使用原生 `details` 折叠菜单，不引第三方菜单库。
 
 模板中输出标题、摘要、标签、图片地址和 URL 时必须使用 Nunjucks 自动转义。只有站点配置和受控生成 HTML 允许使用 safe 过滤器。
 

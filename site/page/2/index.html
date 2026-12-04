@@ -8,9 +8,9 @@
   <meta name="description" content="suhan 的个人博客，收录技术笔记、随笔和交互作品。">
   <title>Suhan</title>
 
-  <script type="application/json" id="theme-config">[{"id":"night","label":"夜航深色","color":"#0b0d14","scheme":"dark","default":true},{"id":"paper","label":"纸墨浅色","color":"#f7f4ee","scheme":"light","default":true},{"id":"nocturne","label":"Nocturne 深色","color":"#211d25","scheme":"dark"},{"id":"nocturne-bright","label":"Nocturne Bright","color":"#fbf8ff","scheme":"light"}]</script>
+  <script type="application/json" id="theme-config" data-default-theme="nocturne-bright">[{"id":"night","label":"夜航深色","color":"#0b0d14","scheme":"dark","default":true},{"id":"paper","label":"纸墨浅色","color":"#f7f4ee","scheme":"light","default":true},{"id":"nocturne","label":"Nocturne 深色","color":"#211d25","scheme":"dark"},{"id":"nocturne-bright","label":"Nocturne Bright","color":"#fbf8ff","scheme":"light"}]</script>
   <script>
-    // 在首帧前恢复主题，避免刷新时闪白或闪黑；没有保存值时跟随系统偏好。
+    // 在首帧前恢复主题，优先使用站点默认主题；未配置时再按系统明暗回退。
     (() => {
       let stored = null;
       try {
@@ -20,8 +20,11 @@
       }
       const themeConfigElement = document.getElementById("theme-config");
       const themeConfig = themeConfigElement ? JSON.parse(themeConfigElement.textContent) : [];
+      const configuredDefault = themeConfigElement?.dataset.defaultTheme || "";
       const systemScheme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      const defaultTheme = themeConfig.find(item => item.scheme === systemScheme && item.default)?.id || themeConfig[0]?.id || "night";
+      const defaultTheme = themeConfig.some(item => item.id === configuredDefault)
+        ? configuredDefault
+        : themeConfig.find(item => item.scheme === systemScheme && item.default)?.id || themeConfig[0]?.id || "night";
       const theme = themeConfig.some(item => item.id === stored) ? stored : defaultTheme;
       document.documentElement.dataset.theme = theme;
       const themeColor = document.querySelector('meta[name="theme-color"]');
@@ -31,9 +34,9 @@
 
   <link href="/assets/images/suhan.png" rel="icon">
   <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="/assets/css/themes.css?v=e06fa67698" rel="stylesheet">
-  <link href="/assets/css/main.css?v=e06fa67698" rel="stylesheet">
-  <link href="/assets/css/markdown.css?v=e06fa67698" rel="stylesheet">
+  <link href="/assets/css/themes.css?v=e48d9ffb1c" rel="stylesheet">
+  <link href="/assets/css/main.css?v=e48d9ffb1c" rel="stylesheet">
+  <link href="/assets/css/markdown.css?v=e48d9ffb1c" rel="stylesheet">
   <link href="/assets/vendor/katex/katex.min.css" rel="stylesheet">
 </head>
 <body>
@@ -60,6 +63,11 @@
     <div class="header-actions">
       <a href="https://github.com/suhan42" class="icon-link" target="_blank" rel="noopener" aria-label="GitHub">
         <span class="bi bi-github" aria-hidden="true"></span>
+      </a>
+      <a href="https://x.com/suhan42_" class="icon-link" target="_blank" rel="noopener" aria-label="X (Twitter)">
+        <svg class="icon-x" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" fill="currentColor"/>
+        </svg>
       </a>
 
       <details class="theme-picker" data-theme-picker>
@@ -94,15 +102,40 @@
 </header>
 
   <main id="main" class="layout" tabindex="-1">
-    <div class="content-rail">
-      <div class="content-main">
-<section class="hero">
-  <p class="hero-eyebrow">Technical notes · essays · interactive works</p>
-  <h1 class="hero-title">夜里读书，纸上写笔记，偶尔做一点小作品。</h1>
-  <p class="hero-copy">这里是 suhan 的个人博客：技术自查表、读书随笔和 2 个手作交互页，全部由 Markdown 或 HTML 在构建期生成。</p>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-content">
+    <div class="hero-intro">
+      <p class="hero-eyebrow"><span aria-hidden="true">~/</span> suhan42 · 技术与实践</p>
+      <h1 class="hero-title" id="hero-title">记录技术，<br><span>实现想法。</span></h1>
+      <p class="hero-copy">从大模型到工程实践，整理值得复用的知识。<br>也写随笔，做些有趣的小作品。</p>
+      <div class="hero-actions">
+        <a class="hero-button" href="#latest">浏览笔记 <span class="bi bi-arrow-down" aria-hidden="true"></span></a>
+        <a class="hero-link" href="/about/">关于我 <span class="bi bi-arrow-up-right" aria-hidden="true"></span></a>
+      </div>
+    </div>
+    <a class="hero-feature" href="/posts/moe-architecture/" aria-labelledby="hero-feature-title">
+      <div class="hero-feature-meta">
+        <span>最近更新</span>
+        <time datetime="2026-12-04">2026-12-04</time>
+      </div>
+      <p class="hero-feature-topic">LLM</p>
+      <h2 id="hero-feature-title">大模型 MoE 架构：稀疏激活、路由与工程落地全景</h2>
+      <p class="hero-feature-summary">从稀疏激活、路由、容量因子、负载均衡和专家并行等角度，梳理 MoE 的原理、训练、推理与工程落地边界。</p>
+      <span class="hero-feature-footer">继续阅读 <span class="bi bi-arrow-up-right" aria-hidden="true"></span></span>
+    </a>
+  </div>
+  <div class="hero-footer">
+    <ul class="hero-stats" aria-label="站点内容概览">
+      <li><span>63</span> 篇笔记</li>
+      <li><span>11</span> 个主题</li>
+      <li><span>2</span> 件作品</li>
+    </ul>
+  </div>
 </section>
 
-<section class="posts-section">
+<div class="content-rail">
+  <div class="content-main">
+<section class="posts-section" id="latest" tabindex="-1">
   <div class="section-heading">
     <h2 class="section-title">Latest</h2>
     <p class="section-note">10 notes · newest first</p>
@@ -114,36 +147,36 @@
 
   <div class="post-body-area">
     <div class="post-meta">
-      <a href="/categories/it/git/" class="post-category">
-        it / Git      </a>
-      <time datetime="2026-11-18">2026-11-18</time>
+      <a href="/categories/it/docker/" class="post-category">
+        it / Docker      </a>
+      <time datetime="2026-08-05">2026-08-05</time>
     </div>
 
-    <a href="/posts/git-commit-convention/" class="card-link">
-      <h3 class="post-title">Git Commit 规范</h3>
+    <a href="/posts/docker-compose-config/" class="card-link">
+      <h3 class="post-title">docker-compose.yml 和 docker-compose.override.yml</h3>
     </a>
 
-    <p class="post-summary">整理 Git Commit 规范、核心分支和分支命名约定。</p>
+    <p class="post-summary">官方文档：https://docs.docker.com/compose/reference/overview/</p>
   </div>
 </article>
 
 <article class="post-card" data-category="it">
   <div class="post-media" data-category="it" aria-hidden="true">
-    <img src="/assets/images/git/work.png" alt="" class="post-cover" loading="lazy" decoding="async">
+    <img src="/assets/images/rag-evaluation/RAG%E5%9B%9E%E6%B5%8B-RAG.png" alt="" class="post-cover" loading="lazy" decoding="async">
   </div>
 
   <div class="post-body-area">
     <div class="post-meta">
-      <a href="/categories/it/git/" class="post-category">
-        it / Git      </a>
-      <time datetime="2026-11-18">2026-11-18</time>
+      <a href="/categories/it/rag/" class="post-category">
+        it / RAG      </a>
+      <time datetime="2026-06-23">2026-06-23</time>
     </div>
 
-    <a href="/posts/git-usage/" class="card-link">
-      <h3 class="post-title">Git 使用</h3>
+    <a href="/posts/rag-evaluation/" class="card-link">
+      <h3 class="post-title">RAG 评估与回测</h3>
     </a>
 
-    <p class="post-summary">覆盖 Git 工作原理、常用操作、初始配置、远程仓库和分支协作的使用笔记。</p>
+    <p class="post-summary">介绍 RAG 的评估指标、评估方法和回测指标计算方式。</p>
   </div>
 </article>
 
@@ -151,107 +184,16 @@
 
   <div class="post-body-area">
     <div class="post-meta">
-      <a href="/categories/it/linux/" class="post-category">
-        it / Linux      </a>
-      <time datetime="2026-11-18">2026-11-18</time>
+      <a href="/categories/it/rag/" class="post-category">
+        it / RAG      </a>
+      <time datetime="2026-06-17">2026-06-17</time>
     </div>
 
-    <a href="/posts/wsl2-ubuntu-setup/" class="card-link">
-      <h3 class="post-title">WSL2 配置 Ubuntu</h3>
+    <a href="/posts/rag-retrieval-config/" class="card-link">
+      <h3 class="post-title">RAG 检索配置</h3>
     </a>
 
-    <p class="post-summary">记录在 Windows 上清理旧环境、启用 WSL2 并把 Ubuntu 安装到 D 盘的完整流程。</p>
-  </div>
-</article>
-
-<article class="post-card no-cover" data-category="it">
-
-  <div class="post-body-area">
-    <div class="post-meta">
-      <a href="/categories/it/linux/" class="post-category">
-        it / Linux      </a>
-      <time datetime="2026-11-18">2026-11-18</time>
-    </div>
-
-    <a href="/posts/shell-script/" class="card-link">
-      <h3 class="post-title">Shell 脚本</h3>
-    </a>
-
-    <p class="post-summary">整理 shell 与 bash 基础、脚本文件结构、变量、引用和流程控制等语法。</p>
-  </div>
-</article>
-
-<article class="post-card no-cover" data-category="it">
-
-  <div class="post-body-area">
-    <div class="post-meta">
-      <a href="/categories/it/linux/" class="post-category">
-        it / Linux      </a>
-      <time datetime="2026-11-18">2026-11-18</time>
-    </div>
-
-    <a href="/posts/vi-and-vim/" class="card-link">
-      <h3 class="post-title">vi 与 vim</h3>
-    </a>
-
-    <p class="post-summary">整理 vi/vim 的命令模式、输入模式和底线命令模式及常用操作。</p>
-  </div>
-</article>
-
-<article class="post-card" data-category="it">
-  <div class="post-media" data-category="it" aria-hidden="true">
-    <img src="https://pica.zhimg.com/v2-33e9e02052addf660ce687dbfa58de14_1440w.jpg" alt="" class="post-cover" loading="lazy" decoding="async">
-  </div>
-
-  <div class="post-body-area">
-    <div class="post-meta">
-      <a href="/categories/it/linux/" class="post-category">
-        it / Linux      </a>
-      <time datetime="2026-11-18">2026-11-18</time>
-    </div>
-
-    <a href="/posts/linux-wifi-cracking/" class="card-link">
-      <h3 class="post-title">Linux 破解 WiFi</h3>
-    </a>
-
-    <p class="post-summary">记录在 Kali Linux 下使用常见工具进行 WiFi 安全测试的准备和操作步骤。</p>
-  </div>
-</article>
-
-<article class="post-card no-cover" data-category="it">
-
-  <div class="post-body-area">
-    <div class="post-meta">
-      <a href="/categories/it/linux/" class="post-category">
-        it / Linux      </a>
-      <time datetime="2026-11-18">2026-11-18</time>
-    </div>
-
-    <a href="/posts/linux-nic-install/" class="card-link">
-      <h3 class="post-title">Linux 网卡驱动安装</h3>
-    </a>
-
-    <p class="post-summary">记录 Linux 更换国内源、更新软件、安装内核头和网卡驱动的步骤。</p>
-  </div>
-</article>
-
-<article class="post-card" data-category="it">
-  <div class="post-media" data-category="it" aria-hidden="true">
-    <img src="https://www.runoob.com/wp-content/uploads/2026/05/d274cacd-ee56-4e65-9330-0c792d33c1a2.webp" alt="" class="post-cover" loading="lazy" decoding="async">
-  </div>
-
-  <div class="post-body-area">
-    <div class="post-meta">
-      <a href="/categories/it/llm/" class="post-category">
-        it / LLM      </a>
-      <time datetime="2026-11-18">2026-11-18</time>
-    </div>
-
-    <a href="/posts/agent-architecture/" class="card-link">
-      <h3 class="post-title">Agent 架构</h3>
-    </a>
-
-    <p class="post-summary">梳理 AI Agent 的推理规划、CoT、ReAct、记忆与工具调用等核心架构。</p>
+    <p class="post-summary">解释 RAG 知识库的基础检索、相似度过滤、BM25、向量检索和图检索参数。</p>
   </div>
 </article>
 
@@ -261,7 +203,44 @@
     <div class="post-meta">
       <a href="/categories/it/llm/" class="post-category">
         it / LLM      </a>
-      <time datetime="2026-11-18">2026-11-18</time>
+      <time datetime="2026-06-10">2026-06-10</time>
+    </div>
+
+    <a href="/posts/llm-api-tuning/" class="card-link">
+      <h3 class="post-title">LLM API 调参</h3>
+    </a>
+
+    <p class="post-summary">解释 temperature、top_p、top_k 等 LLM API 采样参数的作用和调参思路。</p>
+  </div>
+</article>
+
+<article class="post-card" data-category="it">
+  <div class="post-media" data-category="it" aria-hidden="true">
+    <img src="/assets/images/vector-database/%E5%90%91%E9%87%8F%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E4%BC%A0%E7%BB%9F%E6%95%B0%E6%8D%AE%E5%BA%93.png" alt="" class="post-cover" loading="lazy" decoding="async">
+  </div>
+
+  <div class="post-body-area">
+    <div class="post-meta">
+      <a href="/categories/it/rag/" class="post-category">
+        it / RAG      </a>
+      <time datetime="2026-06-10">2026-06-10</time>
+    </div>
+
+    <a href="/posts/vector-database/" class="card-link">
+      <h3 class="post-title">向量数据库</h3>
+    </a>
+
+    <p class="post-summary">介绍向量数据库的定位、与传统数据库的差异以及向量与嵌入的基础概念。</p>
+  </div>
+</article>
+
+<article class="post-card no-cover" data-category="it">
+
+  <div class="post-body-area">
+    <div class="post-meta">
+      <a href="/categories/it/llm/" class="post-category">
+        it / LLM      </a>
+      <time datetime="2026-06-08">2026-06-08</time>
     </div>
 
     <a href="/posts/dify-workflow/" class="card-link">
@@ -281,7 +260,7 @@
     <div class="post-meta">
       <a href="/categories/it/llm/" class="post-category">
         it / LLM      </a>
-      <time datetime="2026-11-18">2026-11-18</time>
+      <time datetime="2026-06-07">2026-06-07</time>
     </div>
 
     <a href="/posts/function-calling/" class="card-link">
@@ -289,6 +268,63 @@
     </a>
 
     <p class="post-summary">讲解 Function Calling 的原理、工具 Schema、Agentic Loop 和工具调用实践。</p>
+  </div>
+</article>
+
+<article class="post-card" data-category="it">
+  <div class="post-media" data-category="it" aria-hidden="true">
+    <img src="https://www.runoob.com/wp-content/uploads/2026/04/runoob_1778902606748.png" alt="" class="post-cover" loading="lazy" decoding="async">
+  </div>
+
+  <div class="post-body-area">
+    <div class="post-meta">
+      <a href="/categories/it/llm/" class="post-category">
+        it / LLM      </a>
+      <time datetime="2026-06-07">2026-06-07</time>
+    </div>
+
+    <a href="/posts/hermes-agent/" class="card-link">
+      <h3 class="post-title">Hermes Agent</h3>
+    </a>
+
+    <p class="post-summary">整理 Hermes Agent 的整体架构、上下文工程和机械式约束等特点。</p>
+  </div>
+</article>
+
+<article class="post-card" data-category="it">
+  <div class="post-media" data-category="it" aria-hidden="true">
+    <img src="https://www.runoob.com/wp-content/uploads/2026/05/d274cacd-ee56-4e65-9330-0c792d33c1a2.webp" alt="" class="post-cover" loading="lazy" decoding="async">
+  </div>
+
+  <div class="post-body-area">
+    <div class="post-meta">
+      <a href="/categories/it/llm/" class="post-category">
+        it / LLM      </a>
+      <time datetime="2026-06-06">2026-06-06</time>
+    </div>
+
+    <a href="/posts/agent-architecture/" class="card-link">
+      <h3 class="post-title">Agent 架构</h3>
+    </a>
+
+    <p class="post-summary">梳理 AI Agent 的推理规划、CoT、ReAct、记忆与工具调用等核心架构。</p>
+  </div>
+</article>
+
+<article class="post-card no-cover" data-category="it">
+
+  <div class="post-body-area">
+    <div class="post-meta">
+      <a href="/categories/it/llm/" class="post-category">
+        it / LLM      </a>
+      <time datetime="2026-06-06">2026-06-06</time>
+    </div>
+
+    <a href="/posts/harness-engineering/" class="card-link">
+      <h3 class="post-title">Harness Engineering（驾驭工程）</h3>
+    </a>
+
+    <p class="post-summary">介绍 Harness Engineering 的概念、案例和约束代理行为的工程方法。</p>
   </div>
 </article>
   </div>
@@ -308,7 +344,7 @@
   <a href="/page/3/" class="page-next">Next</a>
 </nav>
 </section>
-      </div>
+  </div>
 
 <aside class="rail" aria-label="站点索引">
   <section class="rail-card works-rail" aria-labelledby="works-title">
@@ -372,13 +408,13 @@
   <section class="rail-card">
     <h2 class="rail-title">Elsewhere</h2>
     <ul class="rail-links">
-      <li><a href="/archive/">Archive</a></li>
-      <li><a href="/feed.xml">RSS</a></li>
-      <li><a href="/sitemap.xml">Sitemap</a></li>
+      <li><a href="/archive/" class="rail-icon-link"><span class="bi bi-archive" aria-hidden="true"></span>Archive</a></li>
+      <li><a href="/feed.xml" class="rail-icon-link"><span class="bi bi-rss" aria-hidden="true"></span>RSS</a></li>
+      <li><a href="/sitemap.xml" class="rail-icon-link"><span class="bi bi-diagram-3" aria-hidden="true"></span>Sitemap</a></li>
     </ul>
   </section>
 </aside>
-    </div>
+</div>
   </main>
 
 
@@ -386,7 +422,8 @@
   <div class="footer-inner">
     <div>
       <p class="footer-note">
-        suhan 的个人博客。写技术笔记和随笔，也维护几个手作交互页；本站由 Eleventy 构建为纯静态页面。
+        suhan 的个人博客，写技术笔记和随笔，也维护几个手作交互页。本站由 Eleventy 构建。
+        <a href="https://github.com/suhan42/typora-nocturne-theme" target="_blank" rel="noopener">Nocturne Theme</a> 为本站提供两个主题。
       </p>
       <p class="footer-note">&copy; 2026 suhan42</p>
     </div>

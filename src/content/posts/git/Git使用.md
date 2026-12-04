@@ -1,6 +1,6 @@
 ---
 title: Git 使用
-date: 2026-11-18
+date: 2022-06-10
 slug: git-usage
 category: it
 subcategory: git

@@ -1,6 +1,6 @@
 ---
 title: C 自查表
-date: 2023-01-22
+date: 2021-10-22
 slug: c-reference
 category: it
 tags:

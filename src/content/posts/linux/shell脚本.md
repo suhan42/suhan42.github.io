@@ -1,6 +1,6 @@
 ---
 title: Shell 脚本
-date: 2026-11-18
+date: 2023-01-22
 slug: shell-script
 category: it
 subcategory: linux

@@ -8,9 +8,9 @@
   <meta name="description" content="{{ description or 'suhan 的个人博客，收录技术笔记、随笔和交互作品。' }}">
   <title>{% if title and title != site.title %}{{ title }} - {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
 
-  <script type="application/json" id="theme-config">{{ themes | dump | safe }}</script>
+  <script type="application/json" id="theme-config" data-default-theme="{{ site.defaultTheme or '' }}">{{ themes | dump | safe }}</script>
   <script>
-    // 在首帧前恢复主题，避免刷新时闪白或闪黑；没有保存值时跟随系统偏好。
+    // 在首帧前恢复主题，优先使用站点默认主题；未配置时再按系统明暗回退。
     (() => {
       let stored = null;
       try {
@@ -20,8 +20,11 @@
       }
       const themeConfigElement = document.getElementById("theme-config");
       const themeConfig = themeConfigElement ? JSON.parse(themeConfigElement.textContent) : [];
+      const configuredDefault = themeConfigElement?.dataset.defaultTheme || "";
       const systemScheme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      const defaultTheme = themeConfig.find(item => item.scheme === systemScheme && item.default)?.id || themeConfig[0]?.id || "night";
+      const defaultTheme = themeConfig.some(item => item.id === configuredDefault)
+        ? configuredDefault
+        : themeConfig.find(item => item.scheme === systemScheme && item.default)?.id || themeConfig[0]?.id || "night";
       const theme = themeConfig.some(item => item.id === stored) ? stored : defaultTheme;
       document.documentElement.dataset.theme = theme;
       const themeColor = document.querySelector('meta[name="theme-color"]');
@@ -44,16 +47,7 @@
   {% include "partials/site-header.njk" %}
 
   <main id="main" class="layout{% if postLayout %} post-layout-shell{% endif %}" tabindex="-1">
-{% if showRail %}
-    <div class="content-rail">
-      <div class="content-main">
 {{ content | trim | safe }}
-      </div>
-      {% include "partials/sidebar.njk" %}
-    </div>
-{% else %}
-{{ content | trim | safe }}
-{% endif %}
   </main>
 
   {% include "partials/site-footer.njk" %}

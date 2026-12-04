@@ -1,6 +1,6 @@
 ---
 title: Git Commit 规范
-date: 2026-11-18
+date: 2022-10-10
 slug: git-commit-convention
 category: it
 subcategory: git

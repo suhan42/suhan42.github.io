@@ -1,6 +1,6 @@
 ---
 title: Harness Engineering（驾驭工程）
-date: 2026-11-18
+date: 2026-06-06
 slug: harness-engineering
 category: it
 subcategory: llm

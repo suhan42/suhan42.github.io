@@ -1,6 +1,6 @@
 ---
 title: Dify 工作流
-date: 2026-11-18
+date: 2026-06-08
 slug: dify-workflow
 category: it
 subcategory: llm

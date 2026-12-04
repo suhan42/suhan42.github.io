@@ -6,11 +6,11 @@
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0b0d14">
   <meta name="description" content="suhan 的个人博客，收录技术笔记、随笔和交互作品。">
-  <title>大模型 MoE 架构资料 - Suhan</title>
+  <title>大模型 MoE 架构：稀疏激活、路由与工程落地全景 - Suhan</title>
 
-  <script type="application/json" id="theme-config">[{"id":"night","label":"夜航深色","color":"#0b0d14","scheme":"dark","default":true},{"id":"paper","label":"纸墨浅色","color":"#f7f4ee","scheme":"light","default":true},{"id":"nocturne","label":"Nocturne 深色","color":"#211d25","scheme":"dark"},{"id":"nocturne-bright","label":"Nocturne Bright","color":"#fbf8ff","scheme":"light"}]</script>
+  <script type="application/json" id="theme-config" data-default-theme="nocturne-bright">[{"id":"night","label":"夜航深色","color":"#0b0d14","scheme":"dark","default":true},{"id":"paper","label":"纸墨浅色","color":"#f7f4ee","scheme":"light","default":true},{"id":"nocturne","label":"Nocturne 深色","color":"#211d25","scheme":"dark"},{"id":"nocturne-bright","label":"Nocturne Bright","color":"#fbf8ff","scheme":"light"}]</script>
   <script>
-    // 在首帧前恢复主题，避免刷新时闪白或闪黑；没有保存值时跟随系统偏好。
+    // 在首帧前恢复主题，优先使用站点默认主题；未配置时再按系统明暗回退。
     (() => {
       let stored = null;
       try {
@@ -20,8 +20,11 @@
       }
       const themeConfigElement = document.getElementById("theme-config");
       const themeConfig = themeConfigElement ? JSON.parse(themeConfigElement.textContent) : [];
+      const configuredDefault = themeConfigElement?.dataset.defaultTheme || "";
       const systemScheme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      const defaultTheme = themeConfig.find(item => item.scheme === systemScheme && item.default)?.id || themeConfig[0]?.id || "night";
+      const defaultTheme = themeConfig.some(item => item.id === configuredDefault)
+        ? configuredDefault
+        : themeConfig.find(item => item.scheme === systemScheme && item.default)?.id || themeConfig[0]?.id || "night";
       const theme = themeConfig.some(item => item.id === stored) ? stored : defaultTheme;
       document.documentElement.dataset.theme = theme;
       const themeColor = document.querySelector('meta[name="theme-color"]');
@@ -31,9 +34,9 @@
 
   <link href="/assets/images/suhan.png" rel="icon">
   <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="/assets/css/themes.css?v=e06fa67698" rel="stylesheet">
-  <link href="/assets/css/main.css?v=e06fa67698" rel="stylesheet">
-  <link href="/assets/css/markdown.css?v=e06fa67698" rel="stylesheet">
+  <link href="/assets/css/themes.css?v=e48d9ffb1c" rel="stylesheet">
+  <link href="/assets/css/main.css?v=e48d9ffb1c" rel="stylesheet">
+  <link href="/assets/css/markdown.css?v=e48d9ffb1c" rel="stylesheet">
   <link href="/assets/vendor/katex/katex.min.css" rel="stylesheet">
 </head>
 <body>
@@ -60,6 +63,11 @@
     <div class="header-actions">
       <a href="https://github.com/suhan42" class="icon-link" target="_blank" rel="noopener" aria-label="GitHub">
         <span class="bi bi-github" aria-hidden="true"></span>
+      </a>
+      <a href="https://x.com/suhan42_" class="icon-link" target="_blank" rel="noopener" aria-label="X (Twitter)">
+        <svg class="icon-x" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" fill="currentColor"/>
+        </svg>
       </a>
 
       <details class="theme-picker" data-theme-picker>
@@ -94,22 +102,1169 @@
 </header>
 
   <main id="main" class="layout post-layout-shell" tabindex="-1">
-<div class="post-layout no-toc">
+<div class="post-layout">
+  <details class="post-toc" open>
+    <summary aria-label="收起文章目录">
+      <span>目录</span>
+      <span class="bi bi-chevron-double-left toc-toggle-glyph" aria-hidden="true"></span>
+    </summary>
+    <nav aria-label="文章目录">
+      <ol class="toc-list">
+<li class="toc-item toc-level-1"><a href="#%E5%A4%A7%E6%A8%A1%E5%9E%8B-moe-%E6%9E%B6%E6%9E%84%E7%A8%80%E7%96%8F%E6%BF%80%E6%B4%BB%E8%B7%AF%E7%94%B1%E4%B8%8E%E5%B7%A5%E7%A8%8B%E8%90%BD%E5%9C%B0%E5%85%A8%E6%99%AF">大模型 MoE 架构：稀疏激活、路由与工程落地全景</a></li>
+<li class="toc-item toc-level-2"><a href="#0-%E5%85%88%E7%BB%99%E7%BB%93%E8%AE%BA">0. 先给结论</a></li>
+<li class="toc-item toc-level-2"><a href="#1-%E5%85%88%E6%8A%8A%E6%9C%AF%E8%AF%AD%E5%92%8C%E8%BE%B9%E7%95%8C%E8%AF%B4%E6%B8%85%E6%A5%9A">1. 先把术语和边界说清楚</a></li>
+<li class="toc-item toc-level-3"><a href="#11-moe-%E4%B8%8D%E7%AD%89%E4%BA%8E%E8%BF%99%E4%BA%9B%E4%B8%9C%E8%A5%BF">1.1 MoE 不等于这些东西</a></li>
+<li class="toc-item toc-level-3"><a href="#12-%E7%A8%80%E7%96%8F%E6%BF%80%E6%B4%BB%E4%B8%8D%E7%AD%89%E4%BA%8E%E7%A8%80%E7%96%8F%E6%9D%83%E9%87%8D">1.2 “稀疏激活”不等于“稀疏权重”</a></li>
+<li class="toc-item toc-level-3"><a href="#13-moe-%E5%92%8C%E7%9C%81%E6%98%BE%E5%AD%98%E7%9A%84%E5%85%B3%E7%B3%BB">1.3 MoE 和“省显存”的关系</a></li>
+<li class="toc-item toc-level-2"><a href="#2-%E6%A0%B8%E5%BF%83%E7%BB%93%E6%9E%84attention-%E5%85%B1%E4%BA%ABffn-%E4%B8%93%E5%AE%B6%E5%8C%96">2. 核心结构：Attention 共享，FFN 专家化</a></li>
+<li class="toc-item toc-level-3"><a href="#21-%E6%A0%87%E5%87%86-transformer-%E4%B8%8E-moe-transformer">2.1 标准 Transformer 与 MoE Transformer</a></li>
+<li class="toc-item toc-level-3"><a href="#22-%E5%9F%BA%E6%9C%AC%E5%85%AC%E5%BC%8F">2.2 基本公式</a></li>
+<li class="toc-item toc-level-3"><a href="#23-dense-%E4%B8%8E-moe-%E7%9A%84%E5%AF%B9%E6%AF%94">2.3 Dense 与 MoE 的对比</a></li>
+<li class="toc-item toc-level-3"><a href="#24-%E4%B8%80%E4%B8%AA-moe-%E5%B1%82%E9%87%8C%E5%88%B0%E5%BA%95%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88">2.4 一个 MoE 层里到底发生了什么</a></li>
+<li class="toc-item toc-level-2"><a href="#3-%E8%B7%AF%E7%94%B1moe-%E7%9A%84%E8%B0%83%E5%BA%A6%E4%B8%AD%E6%9E%A2">3. 路由：MoE 的“调度中枢”</a></li>
+<li class="toc-item toc-level-3"><a href="#31-%E8%B7%AF%E7%94%B1%E7%9A%84%E5%9F%BA%E6%9C%AC%E6%B5%81%E7%A8%8B">3.1 路由的基本流程</a></li>
+<li class="toc-item toc-level-3"><a href="#32-top-k-%E6%80%8E%E4%B9%88%E9%80%89">3.2 Top-k 怎么选</a></li>
+<li class="toc-item toc-level-3"><a href="#33-token-choice-%E4%B8%8E-expert-choice">3.3 Token Choice 与 Expert Choice</a></li>
+<li class="toc-item toc-level-3"><a href="#34-capacity-factor-%E4%B8%8E-token-dropping">3.4 Capacity Factor 与 Token Dropping</a></li>
+<li class="toc-item toc-level-3"><a href="#35-%E8%B4%9F%E8%BD%BD%E5%9D%87%E8%A1%A1%E6%8D%9F%E5%A4%B1">3.5 负载均衡损失</a></li>
+<li class="toc-item toc-level-3"><a href="#36-expert-collapse-%E6%80%8E%E4%B9%88%E5%88%A4%E6%96%AD">3.6 Expert Collapse 怎么判断</a></li>
+<li class="toc-item toc-level-3"><a href="#37-%E8%B7%AF%E7%94%B1%E7%B2%92%E5%BA%A6tokensequence-%E8%BF%98%E6%98%AF-batch">3.7 路由粒度：Token、Sequence 还是 Batch</a></li>
+<li class="toc-item toc-level-3"><a href="#38-%E5%85%B1%E4%BA%AB%E4%B8%93%E5%AE%B6%E4%B8%8E%E7%BB%86%E7%B2%92%E5%BA%A6%E4%B8%93%E5%AE%B6">3.8 共享专家与细粒度专家</a></li>
+<li class="toc-item toc-level-2"><a href="#4-%E6%9E%B6%E6%9E%84%E5%8F%98%E4%BD%93%E4%B8%8E%E4%BB%A3%E8%A1%A8%E8%B7%AF%E7%BA%BF">4. 架构变体与代表路线</a></li>
+<li class="toc-item toc-level-3"><a href="#41-%E4%BB%8E%E7%A8%80%E7%96%8F%E9%97%A8%E6%8E%A7%E5%88%B0%E5%A4%A7%E8%A7%84%E6%A8%A1-moe">4.1 从稀疏门控到大规模 MoE</a></li>
+<li class="toc-item toc-level-3"><a href="#42-%E5%B8%B8%E8%A7%81%E7%BB%93%E6%9E%84">4.2 常见结构</a></li>
+<li class="toc-item toc-level-3"><a href="#43-%E6%A8%A1%E5%9E%8B%E4%B8%8A%E5%BE%AA%E7%8E%AFupcycling">4.3 模型上循环（Upcycling）</a></li>
+<li class="toc-item toc-level-2"><a href="#5-%E8%AE%AD%E7%BB%83%E8%B7%AF%E7%94%B1%E5%AE%B9%E9%87%8F%E5%92%8C%E5%B9%B6%E8%A1%8C%E4%B8%80%E8%B5%B7%E8%B0%83">5. 训练：路由、容量和并行一起调</a></li>
+<li class="toc-item toc-level-3"><a href="#51-%E8%AE%AD%E7%BB%83%E6%B5%81%E7%A8%8B">5.1 训练流程</a></li>
+<li class="toc-item toc-level-3"><a href="#52-%E9%A2%84%E8%AE%AD%E7%BB%83%E8%A6%81%E7%82%B9">5.2 预训练要点</a></li>
+<li class="toc-item toc-level-3"><a href="#53-%E5%BE%AE%E8%B0%83%E8%A6%81%E7%82%B9">5.3 微调要点</a></li>
+<li class="toc-item toc-level-3"><a href="#54-%E4%B8%93%E5%AE%B6%E5%B9%B6%E8%A1%8C%E4%B8%8E-all-to-all">5.4 专家并行与 All-to-All</a></li>
+<li class="toc-item toc-level-2"><a href="#6-%E6%8E%A8%E7%90%86%E4%B8%8E%E9%83%A8%E7%BD%B2moe-%E7%9C%9F%E6%AD%A3%E7%9A%84%E9%9A%BE%E7%82%B9%E5%9C%A8%E8%BF%99%E9%87%8C">6. 推理与部署：MoE 真正的难点在这里</a></li>
+<li class="toc-item toc-level-3"><a href="#61-%E5%85%88%E5%88%86%E6%B8%85%E6%80%BB%E5%8F%82%E6%95%B0%E5%92%8C%E6%BF%80%E6%B4%BB%E5%8F%82%E6%95%B0">6.1 先分清“总参数”和“激活参数”</a></li>
+<li class="toc-item toc-level-3"><a href="#62-prefill-%E4%B8%8E-decode-%E7%9A%84%E5%B7%AE%E5%BC%82">6.2 Prefill 与 Decode 的差异</a></li>
+<li class="toc-item toc-level-3"><a href="#63-%E4%B8%93%E5%AE%B6%E5%B9%B6%E8%A1%8C%E6%80%8E%E4%B9%88%E6%91%86">6.3 专家并行怎么摆</a></li>
+<li class="toc-item toc-level-3"><a href="#64-%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96%E6%89%8B%E6%AE%B5">6.4 推理优化手段</a></li>
+<li class="toc-item toc-level-3"><a href="#65-%E8%AE%AD%E7%BB%83%E4%B8%8E%E6%8E%A8%E7%90%86%E7%9A%84%E5%B7%AE%E5%BC%82">6.5 训练与推理的差异</a></li>
+<li class="toc-item toc-level-2"><a href="#7-%E4%BB%A3%E8%A1%A8%E6%A8%A1%E5%9E%8B%E4%B8%8E%E5%8F%82%E6%95%B0%E5%8F%A3%E5%BE%84">7. 代表模型与参数口径</a></li>
+<li class="toc-item toc-level-2"><a href="#8-%E4%BB%80%E4%B9%88%E5%9C%BA%E6%99%AF%E9%80%82%E5%90%88-moe">8. 什么场景适合 MoE</a></li>
+<li class="toc-item toc-level-2"><a href="#9-%E8%AF%84%E6%B5%8B%E4%B8%8D%E8%A6%81%E5%8F%AA%E6%AF%94%E8%BE%83%E5%8F%82%E6%95%B0%E9%87%8F">9. 评测：不要只比较“参数量”</a></li>
+<li class="toc-item toc-level-3"><a href="#91-%E8%B4%A8%E9%87%8F%E8%AF%84%E6%B5%8B">9.1 质量评测</a></li>
+<li class="toc-item toc-level-3"><a href="#92-%E6%95%88%E7%8E%87%E8%AF%84%E6%B5%8B">9.2 效率评测</a></li>
+<li class="toc-item toc-level-3"><a href="#93-%E5%85%AC%E5%B9%B3%E5%AF%B9%E6%AF%94%E7%9A%84%E4%B8%A4%E7%A7%8D%E5%8F%A3%E5%BE%84">9.3 公平对比的两种口径</a></li>
+<li class="toc-item toc-level-2"><a href="#10-%E5%B8%B8%E8%A7%81%E8%AF%AF%E5%8C%BA">10. 常见误区</a></li>
+<li class="toc-item toc-level-2"><a href="#11-%E8%90%BD%E5%9C%B0%E6%A3%80%E6%9F%A5%E6%B8%85%E5%8D%95">11. 落地检查清单</a></li>
+<li class="toc-item toc-level-2"><a href="#12-%E6%80%BB%E7%BB%93">12. 总结</a></li>
+<li class="toc-item toc-level-2"><a href="#%E5%8F%82%E8%80%83%E4%B8%8E%E5%BB%B6%E4%BC%B8%E9%98%85%E8%AF%BB">参考与延伸阅读</a></li>
+</ol>
+    </nav>
+  </details>
 
   <article class="post-page">
     <div class="post-meta">
       <a href="/categories/it/llm/" class="post-category">
         it / LLM      </a>
-      <time datetime="2026-11-18">2026-11-18</time>
+      <time datetime="2026-12-04">2026-12-04</time>
       <span aria-hidden="true">/</span>
       <a href="/tags/llm/">#llm</a>
     </div>
 
-    <h1 id="post-title" class="post-title">大模型 MoE 架构资料</h1>
+    <h1 id="post-title" class="post-title">大模型 MoE 架构：稀疏激活、路由与工程落地全景</h1>
 
     <div class="post-body">
-<p><a href="https://zhuanlan.zhihu.com/p/31145348325">一文带你详细了解：大模型MoE架构（含DeepSeek MoE详解） - 知乎</a></p>
-<p><a href="https://blog.csdn.net/Python_cocola/article/details/145214265">万字长文！小白也能懂的混合专家模型（MoE）深度解析-CSDN博客</a></p>
+<h1 id="大模型-moe-架构稀疏激活路由与工程落地全景">大模型 MoE 架构：稀疏激活、路由与工程落地全景</h1>
+<blockquote>
+<p>MoE（Mixture of Experts，混合专家）不是“把模型剪小”，而是“让每个 token 只走一部分专家”。</p>
+<p>它用更大的总参数容量换取更低的单 token 激活计算量，代价是显存、通信、路由和训练复杂度。</p>
+</blockquote>
+<hr>
+<h2 id="0-先给结论">0. 先给结论</h2>
+<p>MoE 的核心不是“参数少”，而是：</p>
+<blockquote>
+<p><strong>总参数可以很大，但每个 token 只激活其中一小部分。</strong></p>
+</blockquote>
+<p>这带来三个直接结果：</p>
+<ol>
+<li><strong>容量大</strong>：模型可以容纳更多专家，理论上能学习更多模式；</li>
+<li><strong>单 token 计算少</strong>：每个 token 只经过 top-k 个专家，而不是全部 FFN；</li>
+<li><strong>系统复杂</strong>：总权重都要存储，路由、负载均衡、专家并行和 all-to-all 通信都变成核心问题。</li>
+</ol>
+<p>一句话选型：</p>
+<ul>
+<li><strong>显存紧张、单用户低延迟</strong>：优先 dense 小模型，MoE 未必划算。</li>
+<li><strong>高吞吐、多卡高速互联、批量较大</strong>：MoE 更容易发挥优势。</li>
+<li><strong>长上下文显存爆炸</strong>：先看注意力和 KV Cache，MoE 不解决这部分。</li>
+<li><strong>想用更少激活计算获得更强能力</strong>：MoE 是候选方案，但必须做公平对比。</li>
+<li><strong>只想减小模型体积</strong>：优先量化、剪枝、蒸馏，不要为了“省参数”上 MoE。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>常见问题</th>
+<th>简短回答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MoE 参数越多越强吗？</td>
+<td>不一定，取决于专家质量、路由、数据和训练稳定性</td>
+</tr>
+<tr>
+<td>MoE 推理一定更快吗？</td>
+<td>不一定，单请求可能被 all-to-all 和专家调度拖慢</td>
+</tr>
+<tr>
+<td>MoE 显存更省吗？</td>
+<td>通常不省，所有专家权重都要存放</td>
+</tr>
+<tr>
+<td>MoE 是模型压缩吗？</td>
+<td>不是严格意义上的压缩，而是条件计算/高效化架构</td>
+</tr>
+<tr>
+<td>MoE 能解决长上下文吗？</td>
+<td>不能单独解决，KV Cache 和注意力机制仍是瓶颈</td>
+</tr>
+<tr>
+<td>专家会自动按领域分工吗？</td>
+<td>不保证，专家可能按 token 位置、语法或其他模式分化</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="1-先把术语和边界说清楚">1. 先把术语和边界说清楚</h2>
+<p>MoE 资料里最容易混用的，不是公式，而是概念层级。先把几个词钉死：</p>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>英文</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>专家</td>
+<td>Expert</td>
+<td>一个独立的子网络，通常是 FFN/MLP；不是完整的大模型</td>
+</tr>
+<tr>
+<td>路由器</td>
+<td>Router / Gate</td>
+<td>根据 token 隐状态计算专家分数并选择 top-k</td>
+</tr>
+<tr>
+<td>Top-k</td>
+<td>Top-k Routing</td>
+<td>每个 token 只选 k 个专家参与计算</td>
+</tr>
+<tr>
+<td>容量因子</td>
+<td>Capacity Factor</td>
+<td>控制每个专家最多接收多少 token 的系数</td>
+</tr>
+<tr>
+<td>负载均衡损失</td>
+<td>Load Balancing Loss</td>
+<td>防止 token 全挤到少数专家的辅助损失</td>
+</tr>
+<tr>
+<td>路由 z-loss</td>
+<td>Router Z-loss</td>
+<td>约束 router logits 规模，提升训练稳定性</td>
+</tr>
+<tr>
+<td>专家并行</td>
+<td>Expert Parallelism, EP</td>
+<td>把不同专家放到不同设备上并行计算</td>
+</tr>
+<tr>
+<td>All-to-All</td>
+<td>All-to-All Communication</td>
+<td>token 被发送到专家所在设备、结果再汇合的通信</td>
+</tr>
+<tr>
+<td>共享专家</td>
+<td>Shared Expert</td>
+<td>所有 token 都会经过的专家，用于承载通用能力</td>
+</tr>
+<tr>
+<td>细粒度专家</td>
+<td>Fine-grained Expert</td>
+<td>把专家切得更小、数量更多，路由组合更灵活</td>
+</tr>
+<tr>
+<td>专家坍缩</td>
+<td>Expert Collapse</td>
+<td>路由长期偏向少数专家，其他专家几乎不训练</td>
+</tr>
+<tr>
+<td>模型上循环</td>
+<td>Upcycling</td>
+<td>把 dense 模型复制/扩展成 MoE，再进行训练</td>
+</tr>
+<tr>
+<td>总参数</td>
+<td>Total Parameters</td>
+<td>所有专家、注意力和其他参数的集合</td>
+</tr>
+<tr>
+<td>激活参数</td>
+<td>Active Parameters</td>
+<td>单个 token 实际参与计算的参数规模，不等同于总参数</td>
+</tr>
+</tbody>
+</table>
+<h3 id="11-moe-不等于这些东西">1.1 MoE 不等于这些东西</h3>
+<ul>
+<li><strong>MoE 不是模型集成（Ensemble）</strong>：专家共享注意力等结构，联合训练，每个 token 只走部分专家；不是多个完整模型各自输出再投票。</li>
+<li><strong>MoE 不是剪枝（Pruning）</strong>：专家权重仍然存在，只是按 token 条件激活；剪枝是把权重或结构删掉。</li>
+<li><strong>MoE 不是量化（Quantization）</strong>：MoE 改变的是计算路径，量化改变的是数值精度；两者可以叠加。</li>
+<li><strong>MoE 不是蒸馏（Distillation）</strong>：蒸馏是把能力迁移到另一个模型；MoE 是一种架构和路由机制。</li>
+<li><strong>MoE 不是多任务学习（Multi-task Learning）</strong>：多任务学习强调共享/任务头，MoE 强调条件计算；专家不一定会按任务语义分工。</li>
+<li><strong>MoE 不是 Mixture-of-Depths</strong>：后者让 token 选择走多少层，不一定有专家池；两者都属于条件计算，但不是同一件事。</li>
+</ul>
+<h3 id="12-稀疏激活不等于稀疏权重">1.2 “稀疏激活”不等于“稀疏权重”</h3>
+<p>这是两个不同维度：</p>
+<ul>
+<li><strong>稀疏激活</strong>：每个 token 只激活部分专家，但被选中的专家内部仍是稠密矩阵；</li>
+<li><strong>稀疏权重</strong>：权重本身被置零或使用稀疏格式，需要稀疏 kernel 才能加速。</li>
+</ul>
+<p>MoE 通常属于前者。它的矩阵乘仍然是稠密矩阵乘，只是每个 token 参与的专家不同。</p>
+<h3 id="13-moe-和省显存的关系">1.3 MoE 和“省显存”的关系</h3>
+<p>MoE 省的是<strong>每个 token 的激活计算</strong>，不是总权重显存。部署时通常要同时计算：</p>
+<div class="math math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>M</mi><mrow><mi mathvariant="normal">w</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">s</mi></mrow></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>≈</mo><msub><mi>P</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>×</mo><mi>b</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>M</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">V</mi></mrow></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>≈</mo><mn>2</mn><mo>×</mo><mi>L</mi><mo>×</mo><msub><mi>H</mi><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">v</mi></mrow></msub><mo>×</mo><msub><mi>d</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mspace width="1em"/><mo>×</mo><mi>S</mi><mo>×</mo><mi>B</mi><mo>×</mo><mi>b</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>M</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi></mrow></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>≈</mo><msub><mi>M</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>+</mo><msub><mi>M</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></msub><mo>+</mo><msub><mi>M</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">k</mi></mrow></msub><mo>+</mo><msub><mi>M</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi></mrow></msub></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+M_{\mathrm{weights}} &amp;\approx P_{\mathrm{total}} \times b \\
+M_{\mathrm{KV}} &amp;\approx 2 \times L \times H_{\mathrm{kv}} \times d_{\mathrm{head}} \\
+&amp;\quad \times S \times B \times b \\
+M_{\mathrm{runtime}} &amp;\approx M_{\mathrm{act}} + M_{\mathrm{comm}} + M_{\mathrm{framework}} + M_{\mathrm{frag}}
+\end{aligned}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:5.7em;vertical-align:-2.6em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:3.1em;"><span style="top:-5.26em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">weights</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.76em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight" style="margin-right:0.0139em;">KV</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-2.26em;"><span class="pstrut" style="height:3em;"></span><span class="mord"></span></span><span style="top:-0.76em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">runtime</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.6em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:3.1em;"><span style="top:-5.26em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">total</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">b</span></span></span><span style="top:-3.76em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight" style="margin-right:0.0139em;">kv</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">head</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-2.26em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">b</span></span></span><span style="top:-0.76em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">act</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">comm</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">framework</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight" style="margin-right:0.0139em;">frag</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.6em;"><span></span></span></span></span></span></span></span></span></span></span></span></div><p>所以一个 MoE 模型可能“每 token 只算 37B”，但权重总量仍是 671B；显存规划必须按总参数和并行方式算，不能按激活参数算。</p>
+<p>粗略估算总参数和激活参数：</p>
+<div class="math math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>P</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>≈</mo><msub><mi>P</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>+</mo><msub><mi>P</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mspace width="1em"/><mo>+</mo><msub><mi>P</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">_</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>+</mo><msub><mi>P</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>P</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi></mrow></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>≈</mo><msub><mi>P</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>+</mo><msub><mi>P</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mspace width="1em"/><mo>+</mo><mfrac><mi>k</mi><mi>E</mi></mfrac><msub><mi>P</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">_</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>+</mo><msub><mi>P</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+P_{\mathrm{total}} &amp;\approx P_{\mathrm{attn}} + P_{\mathrm{embed}} \\
+&amp;\quad + P_{\mathrm{routed\_experts}} + P_{\mathrm{shared}} \\
+P_{\mathrm{active}} &amp;\approx P_{\mathrm{attn}} + P_{\mathrm{embed}} \\
+&amp;\quad + \frac{k}{E} P_{\mathrm{routed\_experts}} + P_{\mathrm{shared}}
+\end{aligned}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:6.5644em;vertical-align:-3.0322em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:3.5322em;"><span style="top:-6.0637em;"><span class="pstrut" style="height:3.3714em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">total</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-4.5637em;"><span class="pstrut" style="height:3.3714em;"></span><span class="mord"></span></span><span style="top:-3.0567em;"><span class="pstrut" style="height:3.3714em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">active</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-1.0252em;"><span class="pstrut" style="height:3.3714em;"></span><span class="mord"></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:3.0322em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:3.5322em;"><span style="top:-6.0637em;"><span class="pstrut" style="height:3.3714em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">attn</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">embed</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-4.5637em;"><span class="pstrut" style="height:3.3714em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">routed_experts</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.367em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">shared</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.0567em;"><span class="pstrut" style="height:3.3714em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">attn</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">embed</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-1.0252em;"><span class="pstrut" style="height:3.3714em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">routed_experts</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.367em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">shared</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:3.0322em;"><span></span></span></span></span></span></span></span></span></span></span></span></div><p>其中 <code>P_routed_experts</code> 是所有路由专家的参数总量，<code>k</code> 是每个 token 选中的专家数，<code>E</code> 是路由专家总数。这个公式只用于建立直觉，不能替代实际 FLOPs、显存和通信测量。</p>
+<hr>
+<h2 id="2-核心结构attention-共享ffn-专家化">2. 核心结构：Attention 共享，FFN 专家化</h2>
+<h3 id="21-标准-transformer-与-moe-transformer">2.1 标准 Transformer 与 MoE Transformer</h3>
+<p>大多数 LLM 的 MoE 只替换 Transformer block 里的 <strong>FFN/MLP</strong>，注意力层通常仍是 dense：</p>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">flowchart TB
+    subgraph Dense[&quot;Dense Transformer Block&quot;]
+        A1[&quot;Token 隐状态&quot;] --&gt; A2[&quot;Self-Attention&quot;]
+        A2 --&gt; A3[&quot;单个 FFN&quot;]
+        A3 --&gt; A4[&quot;输出&quot;]
+    end
+
+    subgraph MoE[&quot;MoE Transformer Block&quot;]
+        B1[&quot;Token 隐状态&quot;] --&gt; B2[&quot;Self-Attention&quot;]
+        B2 --&gt; B3[&quot;Router&quot;]
+        B3 --&gt; B4[&quot;Expert 1&quot;]
+        B3 --&gt; B5[&quot;Expert 2&quot;]
+        B3 --&gt; B6[&quot;Expert N&quot;]
+        B4 --&gt; B7[&quot;按路由权重合并&quot;]
+        B5 --&gt; B7
+        B6 --&gt; B7
+        B7 --&gt; B8[&quot;输出&quot;]
+    end</pre></div>
+<p>这也是为什么 MoE 常被称为“稀疏 FFN”：注意力和 embedding 仍然要完整计算，专家只替换 FFN 部分。</p>
+<h3 id="22-基本公式">2.2 基本公式</h3>
+<p>对一个 token 的隐状态 <code>x</code>，路由器先计算专家分数：</p>
+<div class="math math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mo>=</mo><mi>x</mi><msub><mi>W</mi><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">s = x W_g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord mathnormal">x</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span></div><p>然后取 top-k：</p>
+<div class="math math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="script">I</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi mathvariant="normal">TopK</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>g</mi><mi>i</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>s</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi mathvariant="script">I</mi></mrow></munder><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>s</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow></mfrac><mo separator="true">,</mo><mspace width="1em"/><mi>i</mi><mo>∈</mo><mi mathvariant="script">I</mi></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\mathcal{I} &amp;= \operatorname{TopK}(s, k) \\
+g_i &amp;= \frac{\exp(s_i)}{\sum_{j \in \mathcal{I}} \exp(s_j)}, \quad i \in \mathcal{I}
+\end{aligned}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:4.0488em;vertical-align:-1.7744em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.2744em;"><span style="top:-4.8614em;"><span class="pstrut" style="height:3.427em;"></span><span class="mord"><span class="mord mathcal" style="margin-right:0.0738em;">I</span></span></span><span style="top:-2.7744em;"><span class="pstrut" style="height:3.427em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.7744em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.2744em;"><span style="top:-4.8614em;"><span class="pstrut" style="height:3.427em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mop"><span class="mord mathrm">TopK</span></span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span></span></span><span style="top:-2.7744em;"><span class="pstrut" style="height:3.427em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1786em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mrel mtight">∈</span><span class="mord mathcal mtight" style="margin-right:0.0738em;">I</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4358em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">exp</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop">exp</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.1218em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathcal" style="margin-right:0.0738em;">I</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.7744em;"><span></span></span></span></span></span></span></span></span></span></span></span></div><p>最后对选中的专家输出加权求和：</p>
+<div class="math math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi mathvariant="script">I</mi></mrow></munder><msub><mi>g</mi><mi>i</mi></msub><msub><mi>E</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y = \sum_{i \in \mathcal{I}} g_i E_i(x)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3717em;vertical-align:-1.3217em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8557em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">∈</span><span class="mord mathcal mtight" style="margin-right:0.0738em;">I</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3217em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span></span></div><p>其中：</p>
+<ul>
+<li><code>W_g</code> 是 router 参数；</li>
+<li><code>E_i</code> 是第 i 个专家；</li>
+<li><code>g_i</code> 是归一化后的路由权重；</li>
+<li>未被选中的专家不参与这个 token 的前向计算。</li>
+</ul>
+<p>如果模型有共享专家，可以写成：</p>
+<div class="math math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><msub><mi>E</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi mathvariant="script">I</mi></mrow></munder><msub><mi>g</mi><mi>i</mi></msub><msub><mi>E</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y = E_{\mathrm{shared}}(x) + \sum_{i \in \mathcal{I}} g_i E_i(x)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">shared</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3717em;vertical-align:-1.3217em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8557em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">∈</span><span class="mord mathcal mtight" style="margin-right:0.0738em;">I</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3217em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span></span></div><p>共享专家承载通用能力，路由专家承载更细粒度的条件能力。</p>
+<h3 id="23-dense-与-moe-的对比">2.3 Dense 与 MoE 的对比</h3>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Dense 模型</th>
+<th>MoE 模型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每 token 的 FFN 计算</td>
+<td>全部参数</td>
+<td>只算 top-k 专家</td>
+</tr>
+<tr>
+<td>总参数</td>
+<td>相对小</td>
+<td>通常更大</td>
+</tr>
+<tr>
+<td>单 token 激活参数</td>
+<td>接近总参数</td>
+<td>远小于总参数</td>
+</tr>
+<tr>
+<td>权重显存</td>
+<td>与总参数成正比</td>
+<td>与所有专家总参数成正比</td>
+</tr>
+<tr>
+<td>主要瓶颈</td>
+<td>计算/带宽</td>
+<td>路由、显存、all-to-all 通信</td>
+</tr>
+<tr>
+<td>训练稳定性</td>
+<td>较成熟</td>
+<td>路由和负载均衡更敏感</td>
+</tr>
+<tr>
+<td>适合场景</td>
+<td>单机、低延迟、简单部署</td>
+<td>多卡、大吞吐、大容量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="24-一个-moe-层里到底发生了什么">2.4 一个 MoE 层里到底发生了什么</h3>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">flowchart LR
+    X[&quot;Token 隐状态 x&quot;] --&gt; R[&quot;Router 计算 logits&quot;]
+    R --&gt; T[&quot;选择 Top-k 专家&quot;]
+    T --&gt; P[&quot;softmax 得到路由权重&quot;]
+    P --&gt; D[&quot;按专家所在设备 dispatch&quot;]
+    D --&gt; E1[&quot;Expert A&quot;]
+    D --&gt; E2[&quot;Expert B&quot;]
+    D --&gt; E3[&quot;Expert C&quot;]
+    E1 --&gt; C[&quot;combine 加权求和&quot;]
+    E2 --&gt; C
+    E3 --&gt; C
+    C --&gt; Y[&quot;输出 y&quot;]</pre></div>
+<p>关键点：</p>
+<ol>
+<li>路由是<strong>按 token</strong>发生的，不是按整条序列；</li>
+<li>每个 token 的 top-k 可以不同；</li>
+<li>专家可能分布在不同 GPU 上；</li>
+<li>dispatch/combine 会产生通信，尤其在大规模专家并行时。</li>
+</ol>
+<hr>
+<h2 id="3-路由moe-的调度中枢">3. 路由：MoE 的“调度中枢”</h2>
+<h3 id="31-路由的基本流程">3.1 路由的基本流程</h3>
+<p>一个 token 进入 MoE 层后，通常经历：</p>
+<ol>
+<li><strong>打分</strong>：router 用隐状态计算每个专家的 logits；</li>
+<li><strong>选择</strong>：取 top-k 个专家；</li>
+<li><strong>归一化</strong>：对 top-k 分数做 softmax，得到路由权重；</li>
+<li><strong>分发</strong>：把 token 送到专家所在设备；</li>
+<li><strong>计算</strong>：每个专家只处理分配给自己的 token；</li>
+<li><strong>合并</strong>：按路由权重把专家输出加权求和。</li>
+</ol>
+<p>路由不是“先训练好专家再分配”，而是和专家一起端到端训练。router 学到的是“当前 token 更适合哪些专家”，而不是人工指定的领域标签。</p>
+<h3 id="32-top-k-怎么选">3.2 Top-k 怎么选</h3>
+<table>
+<thead>
+<tr>
+<th>配置</th>
+<th style="text-align:right">每 token 计算</th>
+<th style="text-align:right">通信</th>
+<th>容量</th>
+<th>典型特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>top-1</td>
+<td style="text-align:right">最低</td>
+<td style="text-align:right">最低</td>
+<td>容易负载不均</td>
+<td>快，但路由容错差</td>
+</tr>
+<tr>
+<td>top-2</td>
+<td style="text-align:right">中等</td>
+<td style="text-align:right">中等</td>
+<td>更稳</td>
+<td>最常见的折中</td>
+</tr>
+<tr>
+<td>top-4/8</td>
+<td style="text-align:right">较高</td>
+<td style="text-align:right">较高</td>
+<td>更强组合能力</td>
+<td>质量可能更好，成本更高</td>
+</tr>
+<tr>
+<td>全专家</td>
+<td style="text-align:right">最高</td>
+<td style="text-align:right">无路由收益</td>
+<td>等同 dense</td>
+<td>失去 MoE 的意义</td>
+</tr>
+</tbody>
+</table>
+<p><code>k</code> 不是越大越好。k 增大后：</p>
+<ul>
+<li>每个 token 参与更多专家，表达能力增强；</li>
+<li>计算量和 all-to-all 通信增加；</li>
+<li>路由更容易“平均化”，专家 specialization 可能变弱；</li>
+<li>显存带宽和 kernel 压力更大。</li>
+</ul>
+<p>实际选型要看“每 token 激活参数”与“总参数”的比例，而不是只看专家数量。</p>
+<h3 id="33-token-choice-与-expert-choice">3.3 Token Choice 与 Expert Choice</h3>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>谁做选择</th>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Token Choice</td>
+<td>每个 token 选 top-k 专家</td>
+<td>实现成熟，计算可控</td>
+<td>可能拥塞，需要容量和丢弃</td>
+</tr>
+<tr>
+<td>Expert Choice</td>
+<td>每个专家选 top-k token</td>
+<td>负载更均衡，减少丢弃</td>
+<td>每 token 计算量不固定，batch 内难统一</td>
+</tr>
+<tr>
+<td>Hash Routing</td>
+<td>用哈希固定分配</td>
+<td>无学习路由，简单可复现</td>
+<td>无法根据内容自适应</td>
+</tr>
+<tr>
+<td>Soft MoE</td>
+<td>所有 token 与专家做软加权</td>
+<td>可微、无硬丢弃</td>
+<td>计算不一定稀疏，收益依赖实现</td>
+</tr>
+<tr>
+<td>Hierarchical Routing</td>
+<td>先选专家组，再选专家</td>
+<td>降低路由复杂度</td>
+<td>多级路由增加训练难度</td>
+</tr>
+</tbody>
+</table>
+<p>Token Choice 是当前 LLM 最主流的路线；Expert Choice 更像“专家挑样本”，在负载均衡上有优势，但推理时容易出现每个 token 计算量不一致的问题。</p>
+<h3 id="34-capacity-factor-与-token-dropping">3.4 Capacity Factor 与 Token Dropping</h3>
+<p>每个专家能接收的 token 数通常有上限：</p>
+<div class="math math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mi>e</mi></msub><mo>=</mo><mrow><mo fence="true">⌈</mo><mfrac><mi>T</mi><mi>E</mi></mfrac><mo>⋅</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi><mi mathvariant="normal">_</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi></mrow><mo fence="true">⌉</mo></mrow></mrow><annotation encoding="application/x-tex">C_e = \left\lceil \frac{T}{E} \cdot \mathrm{capacity\_factor} \right\rceil</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">⌈</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathrm">capacity_factor</span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">⌉</span></span></span></span></span></span></span></div><p>其中：</p>
+<ul>
+<li><code>T</code> 是当前 batch 的 token 数；</li>
+<li><code>E</code> 是专家数；</li>
+<li><code>capacity_factor</code> 是容量系数。</li>
+</ul>
+<p>含义：</p>
+<ul>
+<li><span class="math math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi><mi mathvariant="normal">_</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi></mrow><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mathrm{capacity\_factor} &lt; 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0044em;vertical-align:-0.31em;"></span><span class="mord"><span class="mord mathrm">capacity_factor</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span>：每个专家容量更小，省计算，但更多 token 被丢弃或重路由；</li>
+<li><span class="math math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi><mi mathvariant="normal">_</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mathrm{capacity\_factor} = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0044em;vertical-align:-0.31em;"></span><span class="mord"><span class="mord mathrm">capacity_factor</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span>：按平均负载分配；</li>
+<li><span class="math math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi><mi mathvariant="normal">_</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi></mrow><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mathrm{capacity\_factor} &gt; 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0044em;vertical-align:-0.31em;"></span><span class="mord"><span class="mord mathrm">capacity_factor</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span>：容量更宽松，减少丢弃，但增加计算和显存。</li>
+</ul>
+<p>Token dropping 会直接影响质量，尤其是长尾 token、稀有语言和结构化输出。容量因子不能只看训练吞吐，必须和任务质量一起调。</p>
+<h3 id="35-负载均衡损失">3.5 负载均衡损失</h3>
+<p>如果 router 发现“所有 token 都去专家 0”，它短期可能很容易优化，但其他专家得不到训练，最后退化成“一个专家干活，其他专家陪跑”。这就是 <strong>Expert Collapse</strong>。</p>
+<p>常见的辅助负载均衡损失可以写成：</p>
+<div class="math math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>L</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">x</mi></mrow></msub><mo>=</mo><mi>α</mi><mi>E</mi><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>f</mi><mi>i</mi></msub><msub><mi>P</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">L_{\mathrm{aux}} = \alpha E \sum_i f_i P_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">aux</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3277em;vertical-align:-1.2777em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></div><p>其中：</p>
+<ul>
+<li><code>f_i</code> 是实际分配到专家 i 的 token 比例；</li>
+<li><code>P_i</code> 是 router 给专家 i 的平均概率；</li>
+<li><code>E</code> 是专家数；</li>
+<li><span class="math math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span></span> 是辅助损失权重。</li>
+</ul>
+<p>当负载均匀时，<code>f_i</code> 和 <code>P_i</code> 都接近 <span class="math math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>E</mi></mrow><annotation encoding="application/x-tex">1/E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span></span>，损失较小；当 token 挤到少数专家时，损失增大。</p>
+<p>另一个常见稳定项是 router z-loss：</p>
+<div class="math math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>L</mi><mi>z</mi></msub><mo>=</mo><mi>β</mi><msup><mrow><mo fence="true">(</mo><mi mathvariant="normal">logsumexp</mi><mo>⁡</mo><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">_</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">s</mi></mrow><mo stretchy="false">)</mo><mo fence="true">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">L_z = \beta \left(\operatorname{logsumexp}(\mathrm{router\_logits})\right)^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.044em;">z</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.404em;vertical-align:-0.35em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size1">(</span></span><span class="mop"><span class="mord mathrm">logsumexp</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathrm">router_logits</span></span><span class="mclose">)</span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size1">)</span></span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.054em;"><span style="top:-3.3029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></div><p>它约束 router logits 不要无界增长，降低数值不稳定和路由极端化的风险。</p>
+<p>近年的一些模型还会使用 <strong>auxiliary-loss-free load balancing</strong>：不靠辅助损失强行平均，而是给专家 logits 加可调 bias，根据负载动态修正路由。它减少了“质量目标”和“均衡目标”的直接冲突，但实现和调参更复杂。</p>
+<h3 id="36-expert-collapse-怎么判断">3.6 Expert Collapse 怎么判断</h3>
+<p>可观测信号：</p>
+<ul>
+<li>专家负载熵持续下降；</li>
+<li>少数专家承接绝大多数 token；</li>
+<li>大量 token 因容量溢出被丢弃；</li>
+<li>未被选中的专家梯度很小或长期不更新；</li>
+<li>训练损失正常，但验证集能力不稳定。</li>
+</ul>
+<p>常见修复：</p>
+<ol>
+<li>调整 <code>L_aux</code> 权重；</li>
+<li>加 router z-loss；</li>
+<li>使用 noisy top-k / jitter 增加探索；</li>
+<li>提高 capacity factor，先让专家都吃到数据；</li>
+<li>检查 router 初始化、学习率和 warmup；</li>
+<li>使用共享专家或 fine-grained experts；</li>
+<li>监控每层、每个专家的负载，而不是只看全局平均。</li>
+</ol>
+<h3 id="37-路由粒度tokensequence-还是-batch">3.7 路由粒度：Token、Sequence 还是 Batch</h3>
+<table>
+<thead>
+<tr>
+<th>粒度</th>
+<th>说明</th>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Token-level</td>
+<td>每个 token 独立选专家</td>
+<td>最灵活，表达能力强</td>
+<td>路由碎片化，通信开销大</td>
+</tr>
+<tr>
+<td>Sequence-level</td>
+<td>整条序列共享路由</td>
+<td>通信更规整，局部性好</td>
+<td>灵活性下降</td>
+</tr>
+<tr>
+<td>Batch-level</td>
+<td>整个 batch 共享路由</td>
+<td>实现简单，吞吐高</td>
+<td>几乎没有条件计算优势</td>
+</tr>
+<tr>
+<td>Group-level</td>
+<td>按 token 分组路由</td>
+<td>折中通信和灵活性</td>
+<td>分组策略增加复杂度</td>
+</tr>
+</tbody>
+</table>
+<p>LLM 预训练常用 token-level；推理服务会通过 batch、排序和专家缓存来降低碎片化成本。</p>
+<h3 id="38-共享专家与细粒度专家">3.8 共享专家与细粒度专家</h3>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">flowchart TD
+    X[&quot;Token&quot;] --&gt; S[&quot;Shared Expert&lt;br/&gt;所有 token 都经过&quot;]
+    X --&gt; R[&quot;Router&quot;]
+    R --&gt; E1[&quot;Routed Expert 1&quot;]
+    R --&gt; E2[&quot;Routed Expert 2&quot;]
+    R --&gt; E3[&quot;Routed Expert N&quot;]
+    S --&gt; C[&quot;合并&quot;]
+    E1 --&gt; C
+    E2 --&gt; C
+    E3 --&gt; C
+    C --&gt; Y[&quot;输出&quot;]</pre></div>
+<ul>
+<li><strong>Shared Expert</strong>：承载通用知识，所有 token 都经过，减少路由专家被迫学习通用能力的压力；</li>
+<li><strong>Fine-grained Expert</strong>：把专家切小、数量增多，让路由可以组合出更细的能力；</li>
+<li><strong>Hierarchical MoE</strong>：先选专家组，再选组内专家，降低路由和通信复杂度。</li>
+</ul>
+<p>DeepSeekMoE 的两个关键思想就是 <strong>fine-grained expert segmentation</strong> 和 <strong>shared expert isolation</strong>：前者提高专家组合灵活性，后者把通用能力从路由专家中分离出来。</p>
+<p><img src="/assets/images/llm/DeepSeekMoE-architecture.svg" alt="DeepSeekMoE 的三种专家组织方式：传统 top-2、细粒度专家、共享专家隔离（来源：DeepSeekMoE 论文 Figure 2）"></p>
+<blockquote>
+<p>图源：<a href="https://arxiv.org/abs/2401.06066">DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models</a>，Figure 2。原图版权归论文作者，此处仅作学习引用。</p>
+</blockquote>
+<hr>
+<h2 id="4-架构变体与代表路线">4. 架构变体与代表路线</h2>
+<h3 id="41-从稀疏门控到大规模-moe">4.1 从稀疏门控到大规模 MoE</h3>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表工作</th>
+<th>关键贡献</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早期</td>
+<td>Adaptive Mixtures of Local Experts</td>
+<td>提出“局部专家 + 门控”的思想</td>
+</tr>
+<tr>
+<td>稀疏化</td>
+<td>Sparsely-Gated MoE</td>
+<td>用 top-k 稀疏门控把 MoE 扩展到大规模</td>
+</tr>
+<tr>
+<td>分布式</td>
+<td>GShard</td>
+<td>top-2 路由、专家分片和大规模训练</td>
+</tr>
+<tr>
+<td>简化</td>
+<td>Switch Transformer</td>
+<td>top-1 路由，降低通信和实现复杂度</td>
+</tr>
+<tr>
+<td>规模化</td>
+<td>GLaM</td>
+<td>超大总参数、较小激活参数的语言模型</td>
+</tr>
+<tr>
+<td>稳定化</td>
+<td>ST-MoE</td>
+<td>路由稳定性、负载均衡和迁移能力</td>
+</tr>
+<tr>
+<td>现代 LLM</td>
+<td>Mixtral、DeepSeekMoE、DBRX、Qwen MoE</td>
+<td>细粒度、共享专家、工程化推理</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-常见结构">4.2 常见结构</h3>
+<table>
+<thead>
+<tr>
+<th>结构</th>
+<th>路由方式</th>
+<th>特点</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Switch-style</td>
+<td>top-1</td>
+<td>简单、通信低</td>
+<td>追求吞吐、可接受路由波动</td>
+</tr>
+<tr>
+<td>GShard-style</td>
+<td>top-2</td>
+<td>质量与成本折中</td>
+<td>大规模预训练</td>
+</tr>
+<tr>
+<td>Mixtral-style</td>
+<td>top-2 of 8</td>
+<td>专家较多、激活较少</td>
+<td>通用对话与推理</td>
+</tr>
+<tr>
+<td>DeepSeekMoE-style</td>
+<td>细粒度 + 共享专家</td>
+<td>组合灵活、通用能力稳定</td>
+<td>大模型预训练</td>
+</tr>
+<tr>
+<td>DBRX-style</td>
+<td>16 experts, top-4</td>
+<td>更多专家参与</td>
+<td>高质量通用模型</td>
+</tr>
+<tr>
+<td>Expert Choice</td>
+<td>专家选 token</td>
+<td>负载均衡好</td>
+<td>研究、特定训练目标</td>
+</tr>
+<tr>
+<td>Soft MoE</td>
+<td>软加权混合</td>
+<td>可微、无硬丢弃</td>
+<td>研究、视觉/多模态</td>
+</tr>
+</tbody>
+</table>
+<h3 id="43-模型上循环upcycling">4.3 模型上循环（Upcycling）</h3>
+<p>Upcycling 的思路是：</p>
+<ol>
+<li>先训练一个 dense 模型；</li>
+<li>复制 FFN 得到多个专家；</li>
+<li>加 router，改成 MoE；</li>
+<li>继续预训练或微调。</li>
+</ol>
+<p>优点是可以复用 dense 训练成果，降低从零训练 MoE 的风险；缺点是复制出的专家初始相同，需要足够训练让它们分化，否则 router 可能长期没有明显偏好。</p>
+<hr>
+<h2 id="5-训练路由容量和并行一起调">5. 训练：路由、容量和并行一起调</h2>
+<h3 id="51-训练流程">5.1 训练流程</h3>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">flowchart TD
+    A[&quot;Batch tokens&quot;] --&gt; B[&quot;Router 计算 logits&quot;]
+    B --&gt; C[&quot;Top-k 选择专家&quot;]
+    C --&gt; D{&quot;是否超过容量?&quot;}
+    D -- &quot;是&quot; --&gt; E[&quot;丢弃或重路由&quot;]
+    D -- &quot;否&quot; --&gt; F[&quot;All-to-All dispatch&quot;]
+    E --&gt; F
+    F --&gt; G[&quot;专家 FFN 计算&quot;]
+    G --&gt; H[&quot;All-to-All combine&quot;]
+    H --&gt; I[&quot;任务损失&quot;]
+    I --&gt; J[&quot;加负载均衡损失/z-loss&quot;]
+    J --&gt; K[&quot;反向传播与更新&quot;]</pre></div>
+<h3 id="52-预训练要点">5.2 预训练要点</h3>
+<ul>
+<li><strong>大 batch 更友好</strong>：专家需要足够 token 才能形成分工，batch 太小容易负载不均；</li>
+<li><strong>容量因子先宽后紧</strong>：训练早期先保证专家都能收到数据，再逐步压缩计算；</li>
+<li><strong>监控每层路由</strong>：不要只看全局平均，某些层可能已经坍缩；</li>
+<li><strong>路由温度/噪声</strong>：适度探索，但不要破坏收敛；</li>
+<li><strong>混合精度</strong>：router logits 和 softmax 对数值范围敏感，必要时用更高精度；</li>
+<li><strong>梯度裁剪</strong>：MoE 路由和专家梯度可能更不稳定；</li>
+<li><strong>专家并行</strong>：专家放不同设备时，通信和计算要重叠。</li>
+</ul>
+<h3 id="53-微调要点">5.3 微调要点</h3>
+<ul>
+<li>领域数据可能让 router 快速偏向少数专家，需监控负载；</li>
+<li>是否冻结 router 取决于目标：冻结更稳定，放开更适配领域；</li>
+<li>只训练部分专家或加 LoRA，可能进一步加剧负载不均；</li>
+<li>领域微调后要重新测通用能力、长上下文和安全行为；</li>
+<li>如果目标只是部署小模型，可以考虑把 MoE 蒸馏回 dense。</li>
+</ul>
+<h3 id="54-专家并行与-all-to-all">5.4 专家并行与 All-to-All</h3>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">flowchart LR
+    subgraph G0[&quot;GPU 0&quot;]
+        T0[&quot;Tokens&quot;] --&gt; R0[&quot;Router&quot;]
+        R0 --&gt; E0[&quot;Experts 0..a&quot;]
+    end
+
+    subgraph G1[&quot;GPU 1&quot;]
+        E1[&quot;Experts a+1..b&quot;]
+    end
+
+    subgraph G2[&quot;GPU 2&quot;]
+        E2[&quot;Experts b+1..N&quot;]
+    end
+
+    R0 --&gt;|&quot;dispatch all-to-all&quot;| E1
+    R0 --&gt;|&quot;dispatch all-to-all&quot;| E2
+    E1 --&gt;|&quot;combine all-to-all&quot;| C[&quot;Combine&quot;]
+    E2 --&gt;|&quot;combine all-to-all&quot;| C
+    E0 --&gt; C
+    C --&gt; O[&quot;Output&quot;]</pre></div>
+<p>专家并行的关键成本是 all-to-all：</p>
+<ul>
+<li>专家越多、跨节点越多，通信越贵；</li>
+<li>高速互联（NVLink/InfiniBand）比普通以太网更适合；</li>
+<li>token 路由越分散，通信越碎；</li>
+<li>batch 越大，通信越容易摊薄，但尾延迟和显存压力也更大。</li>
+</ul>
+<hr>
+<h2 id="6-推理与部署moe-真正的难点在这里">6. 推理与部署：MoE 真正的难点在这里</h2>
+<h3 id="61-先分清总参数和激活参数">6.1 先分清“总参数”和“激活参数”</h3>
+<p>MoE 推理时同时存在两套账：</p>
+<table>
+<thead>
+<tr>
+<th>口径</th>
+<th>决定什么</th>
+<th>典型误区</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总参数</td>
+<td>权重显存、加载时间、模型分发体积</td>
+<td>以为激活 37B 就只需要 37B 显存</td>
+</tr>
+<tr>
+<td>激活参数</td>
+<td>单 token 的主要矩阵乘计算量</td>
+<td>以为激活少就一定低延迟</td>
+</tr>
+<tr>
+<td>KV Cache</td>
+<td>长上下文显存、并发能力</td>
+<td>把 MoE 当成 KV Cache 优化</td>
+</tr>
+<tr>
+<td>通信量</td>
+<td>多卡 all-to-all、尾延迟</td>
+<td>只测单卡、不测多卡</td>
+</tr>
+</tbody>
+</table>
+<p>一个常见现象是：MoE 的 FLOPs 看起来很低，但单请求延迟并不低，因为每个 token 都要做路由、dispatch、combine，专家还可能分布在多张卡上。</p>
+<h3 id="62-prefill-与-decode-的差异">6.2 Prefill 与 Decode 的差异</h3>
+<ul>
+<li><strong>Prefill</strong>：一次处理整段 prompt，token 多、矩阵大，更容易发挥 GPU 吞吐；专家并行和 all-to-all 可以摊薄。</li>
+<li><strong>Decode</strong>：每步只生成少量 token，计算碎片化，路由和通信延迟占比更高；batch 越大越容易摊薄。</li>
+</ul>
+<p>因此，MoE 在“高并发、长 prompt、较大 batch”的服务里更容易划算；在“单用户、短请求、低延迟”的场景里，dense 模型可能更稳。</p>
+<h3 id="63-专家并行怎么摆">6.3 专家并行怎么摆</h3>
+<p>常见并行组合：</p>
+<ul>
+<li><strong>数据并行（DP）</strong>：不同 batch 副本；</li>
+<li><strong>张量并行（TP）</strong>：单层矩阵切分；</li>
+<li><strong>流水并行（PP）</strong>：按层切分；</li>
+<li><strong>专家并行（EP）</strong>：不同专家放不同设备。</li>
+</ul>
+<p>MoE 通常需要 EP 和 TP/DP 组合。部署时要决定：</p>
+<ol>
+<li>每个 GPU 放几个专家；</li>
+<li>哪些专家是热点，是否需要副本；</li>
+<li>all-to-all 走 NVLink 还是跨节点网络；</li>
+<li>batch 如何切分，避免某张卡专家过载；</li>
+<li>是否把冷专家 offload 到 CPU/NVMe。</li>
+</ol>
+<h3 id="64-推理优化手段">6.4 推理优化手段</h3>
+<table>
+<thead>
+<tr>
+<th>手段</th>
+<th>作用</th>
+<th>注意点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>专家量化</td>
+<td>降低专家权重显存和带宽</td>
+<td>router 和敏感层可能需要更高精度</td>
+</tr>
+<tr>
+<td>KV Cache 量化/压缩</td>
+<td>降低长上下文显存</td>
+<td>与 MoE 正交，不能互相替代</td>
+</tr>
+<tr>
+<td>专家 offload</td>
+<td>冷专家放 CPU/NVMe</td>
+<td>加载延迟高，适合低 QPS 或离线</td>
+</tr>
+<tr>
+<td>热点专家缓存</td>
+<td>把高频专家常驻 GPU</td>
+<td>路由分布变化会导致缓存失效</td>
+</tr>
+<tr>
+<td>专家剪枝/合并</td>
+<td>删除或合并低利用专家</td>
+<td>可能伤长尾能力，需校准</td>
+</tr>
+<tr>
+<td>Continuous Batching</td>
+<td>提高 GPU 利用率</td>
+<td>路由碎片和尾延迟仍需观察</td>
+</tr>
+<tr>
+<td>路由分组/排序</td>
+<td>让同专家 token 连续处理</td>
+<td>增加调度复杂度</td>
+</tr>
+<tr>
+<td>投机解码</td>
+<td>draft 模型加速采样</td>
+<td>与 MoE 可叠加，但验证成本仍在</td>
+</tr>
+</tbody>
+</table>
+<p>MoE 的量化要特别注意：</p>
+<ul>
+<li>不同专家分布可能差异很大，统一 scale 不一定最优；</li>
+<li>router logits 对精度敏感，通常不应和专家权重一样激进量化；</li>
+<li>共享专家被所有 token 使用，精度要求通常更高；</li>
+<li>专家剪枝后再量化，误差会叠加，必须重新评测。</li>
+</ul>
+<h3 id="65-训练与推理的差异">6.5 训练与推理的差异</h3>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>训练</th>
+<th>推理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>专家权重</td>
+<td>全部参与优化器状态</td>
+<td>全部需要驻留或可加载</td>
+</tr>
+<tr>
+<td>计算</td>
+<td>前向 + 反向 + 路由梯度</td>
+<td>只做前向</td>
+</tr>
+<tr>
+<td>负载均衡</td>
+<td>需要 aux loss/z-loss</td>
+<td>路由已固定，主要看调度</td>
+</tr>
+<tr>
+<td>容量因子</td>
+<td>影响梯度覆盖和吞吐</td>
+<td>影响丢弃和尾延迟</td>
+</tr>
+<tr>
+<td>并行</td>
+<td>EP + DP + TP/PP</td>
+<td>EP + TP/DP + 批处理</td>
+</tr>
+<tr>
+<td>主要瓶颈</td>
+<td>稳定性、通信、显存</td>
+<td>显存、all-to-all、尾延迟</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="7-代表模型与参数口径">7. 代表模型与参数口径</h2>
+<p>下面的数字用于建立数量级直觉，具体以论文、模型卡和实际部署配置为准。<strong>激活参数不等于实际显存，也不等于端到端速度</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align:right">总参数（约）</th>
+<th style="text-align:right">激活参数（约）</th>
+<th>结构要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Switch Transformer</td>
+<td style="text-align:right">最高 1.6T</td>
+<td style="text-align:right">随配置变化</td>
+<td>top-1 路由，简化稀疏门控</td>
+</tr>
+<tr>
+<td>GShard</td>
+<td style="text-align:right">600B</td>
+<td style="text-align:right">未强调</td>
+<td>top-2 路由，专家分片与大规模训练</td>
+</tr>
+<tr>
+<td>GLaM</td>
+<td style="text-align:right">1.2T</td>
+<td style="text-align:right">97B</td>
+<td>64 个专家，top-2</td>
+</tr>
+<tr>
+<td>Mixtral 8x7B</td>
+<td style="text-align:right">46.7B</td>
+<td style="text-align:right">12.9B</td>
+<td>8 个专家，每 token 选 2 个</td>
+</tr>
+<tr>
+<td>Mixtral 8x22B</td>
+<td style="text-align:right">141B</td>
+<td style="text-align:right">39B</td>
+<td>8 个专家，每 token 选 2 个</td>
+</tr>
+<tr>
+<td>DBRX</td>
+<td style="text-align:right">132B</td>
+<td style="text-align:right">36B</td>
+<td>16 个专家，top-4</td>
+</tr>
+<tr>
+<td>DeepSeek-V3</td>
+<td style="text-align:right">671B</td>
+<td style="text-align:right">37B</td>
+<td>大量细粒度路由专家 + 共享专家</td>
+</tr>
+<tr>
+<td>Qwen1.5-MoE-A2.7B</td>
+<td style="text-align:right">14.3B</td>
+<td style="text-align:right">2.7B</td>
+<td>较小规模 MoE，便于单机/多卡部署</td>
+</tr>
+</tbody>
+</table>
+<p>从这些模型可以看出两条路线：</p>
+<ol>
+<li><strong>总参数远大于激活参数</strong>：用容量换计算效率；</li>
+<li><strong>专家越来越多、越来越细</strong>：用组合能力换单专家容量。</li>
+</ol>
+<p>但“总参数更大”也意味着更高的显存、通信和运维门槛。MoE 不是免费的容量。</p>
+<hr>
+<h2 id="8-什么场景适合-moe">8. 什么场景适合 MoE</h2>
+<div class="mermaid-figure"><pre class="mermaid" data-processed="skip" tabindex="0">flowchart TD
+    A[&quot;目标与约束&quot;] --&gt; B{&quot;显存是否紧张?&quot;}
+    B -- &quot;是&quot; --&gt; C[&quot;优先 dense + 量化/剪枝&quot;]
+    B -- &quot;否&quot; --&gt; D{&quot;是否追求高吞吐/大容量?&quot;}
+    D -- &quot;否&quot; --&gt; E[&quot;dense 更简单&quot;]
+    D -- &quot;是&quot; --&gt; F{&quot;是否有多卡高速互联?&quot;}
+    F -- &quot;否&quot; --&gt; G[&quot;小 MoE 或专家 offload，谨慎评估&quot;]
+    F -- &quot;是&quot; --&gt; H[&quot;MoE + 专家并行&quot;]
+    H --&gt; I{&quot;长上下文是否是主瓶颈?&quot;}
+    I -- &quot;是&quot; --&gt; J[&quot;同时优化注意力/KV Cache&quot;]
+    I -- &quot;否&quot; --&gt; K[&quot;压测 all-to-all 与尾延迟&quot;]</pre></div>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>是否适合 MoE</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多机高吞吐 API</td>
+<td>适合</td>
+<td>大 batch 能摊薄通信，容量收益明显</td>
+</tr>
+<tr>
+<td>单卡本地部署</td>
+<td>谨慎</td>
+<td>总权重显存高，专家并行收益有限</td>
+</tr>
+<tr>
+<td>手机/边缘</td>
+<td>通常不适合</td>
+<td>显存、功耗、加载和调度都不友好</td>
+</tr>
+<tr>
+<td>低延迟单用户</td>
+<td>谨慎</td>
+<td>all-to-all 和路由开销可能抵消计算收益</td>
+</tr>
+<tr>
+<td>长上下文服务</td>
+<td>可叠加</td>
+<td>仍需 GQA/MLA、KV Cache 量化/驱逐</td>
+</tr>
+<tr>
+<td>领域小模型</td>
+<td>通常 dense 更划算</td>
+<td>数据和训练预算不一定支撑专家分工</td>
+</tr>
+<tr>
+<td>多领域通用模型</td>
+<td>适合</td>
+<td>专家容量和条件计算更有价值</td>
+</tr>
+<tr>
+<td>训练预算有限</td>
+<td>谨慎</td>
+<td>路由、负载均衡和分布式调试成本高</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="9-评测不要只比较参数量">9. 评测：不要只比较“参数量”</h2>
+<h3 id="91-质量评测">9.1 质量评测</h3>
+<ul>
+<li>通用知识、推理、数学、代码；</li>
+<li>业务领域真实请求；</li>
+<li>长上下文、RAG、多轮对话；</li>
+<li>工具调用、JSON/XML 结构化输出；</li>
+<li>多语言、稀有语言和特殊 token；</li>
+<li>安全、拒答、偏见和格式稳定性；</li>
+<li>路由改变后的长尾能力。</li>
+</ul>
+<h3 id="92-效率评测">9.2 效率评测</h3>
+<p>至少记录：</p>
+<ul>
+<li>总参数、激活参数；</li>
+<li>峰值显存/内存；</li>
+<li>TTFT、TPOT、tokens/s；</li>
+<li>单卡/单请求/整机吞吐；</li>
+<li>all-to-all 时间和通信占比；</li>
+<li>每 token 成本、每请求成本；</li>
+<li>专家负载熵、最大/平均负载、丢弃率；</li>
+<li>p50/p95/p99 延迟；</li>
+<li>冷启动、加载和 offload 命中率。</li>
+</ul>
+<h3 id="93-公平对比的两种口径">9.3 公平对比的两种口径</h3>
+<p>MoE 很容易被不公平地比较。至少要选一种口径：</p>
+<ol>
+<li><strong>同等激活计算</strong>：比较相同 active FLOPs 下谁效果更好；</li>
+<li><strong>同等显存/总参数</strong>：比较相同硬件预算下谁更划算。</li>
+</ol>
+<p>如果只拿“MoE 激活参数少”对比 dense 总参数，或者只拿“MoE 总参数大”对比 dense 小模型，结论都会失真。</p>
+<hr>
+<h2 id="10-常见误区">10. 常见误区</h2>
+<table>
+<thead>
+<tr>
+<th>误区</th>
+<th>更准确的理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“MoE 参数少所以省显存”</td>
+<td>总参数通常更多，所有专家都要存</td>
+</tr>
+<tr>
+<td>“激活 37B 就只要 37B 显存”</td>
+<td>还要算全部专家、KV Cache、激活和通信缓冲</td>
+</tr>
+<tr>
+<td>“MoE 单请求一定更快”</td>
+<td>路由和 all-to-all 可能让单请求更慢</td>
+</tr>
+<tr>
+<td>“专家会自动按领域分工”</td>
+<td>不保证，可能按 token 位置、语法或其他模式分化</td>
+</tr>
+<tr>
+<td>“专家越多越好”</td>
+<td>路由、通信、训练难度和过拟合风险都会上升</td>
+</tr>
+<tr>
+<td>“不加负载均衡也能训”</td>
+<td>可能专家坍缩，少数专家吃掉所有 token</td>
+</tr>
+<tr>
+<td>“容量因子越大越安全”</td>
+<td>更少丢弃，但计算和显存更高</td>
+</tr>
+<tr>
+<td>“MoE 能解决长上下文”</td>
+<td>注意力和 KV Cache 仍是独立瓶颈</td>
+</tr>
+<tr>
+<td>“MoE 就是模型集成”</td>
+<td>专家共享结构、联合训练、按 token 路由，不是多模型投票</td>
+</tr>
+<tr>
+<td>“MoE 就是模型压缩”</td>
+<td>它是条件计算/高效化架构，不是简单压缩</td>
+</tr>
+<tr>
+<td>“平均 benchmark 不掉就能上线”</td>
+<td>还要看长尾、专家负载、尾延迟和工具调用</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="11-落地检查清单">11. 落地检查清单</h2>
+<ol>
+<li><strong>先建立 dense baseline</strong>：同数据、同 tokenizer、同训练预算、同评测集。</li>
+<li><strong>确定目标口径</strong>：是省激活计算、提高吞吐，还是增加总容量？</li>
+<li><strong>选择路由</strong>：top-k、共享专家、细粒度专家、capacity factor。</li>
+<li><strong>设计负载均衡</strong>：aux loss、z-loss、噪声/偏置、监控指标。</li>
+<li><strong>验证专家并行</strong>：all-to-all 带宽、跨节点通信、尾延迟。</li>
+<li><strong>做量化/offload 评估</strong>：专家量化、router 精度、KV Cache 优化。</li>
+<li><strong>公平评测</strong>：同激活计算、同显存预算两种口径都跑。</li>
+<li><strong>灰度上线</strong>：监控专家负载、丢弃率、p95 延迟和业务指标。</li>
+<li><strong>准备回滚</strong>：MoE 路由异常时能切回 dense 或旧版本。</li>
+</ol>
+<hr>
+<h2 id="12-总结">12. 总结</h2>
+<p>MoE 的本质是：</p>
+<blockquote>
+<p><strong>用路由把“模型容量”和“每 token 计算量”解耦。</strong></p>
+</blockquote>
+<p>它适合大规模、高吞吐、多卡互联的场景，但不适合把所有问题都寄希望于“稀疏激活”：</p>
+<ul>
+<li>总参数和显存不会因为激活少而消失；</li>
+<li>路由和 all-to-all 会引入新的延迟；</li>
+<li>负载均衡和专家坍缩需要持续监控；</li>
+<li>长上下文仍然要单独优化注意力与 KV Cache；</li>
+<li>公平评测必须同时看激活计算、总显存和端到端吞吐。</li>
+</ul>
+<p>一句话：<strong>MoE 是容量工程，不是免费午餐。</strong></p>
+<hr>
+<h2 id="参考与延伸阅读">参考与延伸阅读</h2>
+<ul>
+<li><a href="https://zhuanlan.zhihu.com/p/31145348325">一文带你详细了解：大模型 MoE 架构（含 DeepSeek MoE 详解） - 知乎</a></li>
+<li><a href="https://blog.csdn.net/Python_cocola/article/details/145214265">万字长文！小白也能懂的混合专家模型（MoE）深度解析 - CSDN</a></li>
+<li>Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer：<a href="https://arxiv.org/abs/1701.06538">https://arxiv.org/abs/1701.06538</a></li>
+<li>GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding：<a href="https://arxiv.org/abs/2006.16668">https://arxiv.org/abs/2006.16668</a></li>
+<li>Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity：<a href="https://arxiv.org/abs/2101.03961">https://arxiv.org/abs/2101.03961</a></li>
+<li>GLaM: Efficient Scaling of Language Models with Mixture-of-Experts：<a href="https://arxiv.org/abs/2112.06905">https://arxiv.org/abs/2112.06905</a></li>
+<li>ST-MoE: Designing Stable and Transferable Sparse Expert Models：<a href="https://arxiv.org/abs/2202.08906">https://arxiv.org/abs/2202.08906</a></li>
+<li>Mixtral of Experts：<a href="https://arxiv.org/abs/2401.04088">https://arxiv.org/abs/2401.04088</a></li>
+<li>DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models：<a href="https://arxiv.org/abs/2401.06066">https://arxiv.org/abs/2401.06066</a></li>
+<li>DeepSeek-V3 Technical Report：<a href="https://arxiv.org/abs/2412.19437">https://arxiv.org/abs/2412.19437</a></li>
+<li>Mixture-of-Experts with Expert Choice Routing：<a href="https://arxiv.org/abs/2202.09368">https://arxiv.org/abs/2202.09368</a></li>
+<li>From Sparse to Soft Mixtures of Experts：<a href="https://arxiv.org/abs/2308.00951">https://arxiv.org/abs/2308.00951</a></li>
+<li>Hash Layers For Large Sparse Models：<a href="https://arxiv.org/abs/2106.04426">https://arxiv.org/abs/2106.04426</a></li>
+</ul>
     </div>
   </article>
 </div>
@@ -120,7 +1275,8 @@
   <div class="footer-inner">
     <div>
       <p class="footer-note">
-        suhan 的个人博客。写技术笔记和随笔，也维护几个手作交互页；本站由 Eleventy 构建为纯静态页面。
+        suhan 的个人博客，写技术笔记和随笔，也维护几个手作交互页。本站由 Eleventy 构建。
+        <a href="https://github.com/suhan42/typora-nocturne-theme" target="_blank" rel="noopener">Nocturne Theme</a> 为本站提供两个主题。
       </p>
       <p class="footer-note">&copy; 2026 suhan42</p>
     </div>

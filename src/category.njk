@@ -21,9 +21,7 @@ eleventyComputed:
           <a href="/categories/{{ category.slug }}/" class="category-tree-link category-tree-parent{% if parentActive and categoryPage.kind == 'parent' %} is-active{% endif %}"{% if parentActive and categoryPage.kind == 'parent' %} aria-current="page"{% endif %}>
             <span class="bi {% if parentActive %}bi-folder2-open{% else %}bi-folder2{% endif %}" aria-hidden="true"></span>
             <span>{{ category.label }}</span>
-            {% if category.postCount %}
             <span class="category-tree-count">{{ category.postCount }}</span>
-            {% endif %}
           </a>
           {% if category.subcategories.length %}
           <ul class="category-tree-children">

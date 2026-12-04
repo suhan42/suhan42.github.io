@@ -282,6 +282,7 @@ html:is([data-theme="night"], [data-theme="nocturne"]) .post-body pre.shiki .lin
 :is([data-theme="nocturne"], [data-theme="nocturne-bright"]) :is(
   .brand-name,
   .hero-title,
+  .hero-feature h2,
   .section-title,
   .post-title,
   .post-body h1,
@@ -296,6 +297,11 @@ html:is([data-theme="night"], [data-theme="nocturne"]) .post-body pre.shiki .lin
 
 :is([data-theme="nocturne"], [data-theme="nocturne-bright"]) .hero-title {
   color: var(--h1-color);
+  font-family: var(--font-display);
+}
+
+:is([data-theme="nocturne"], [data-theme="nocturne-bright"]) .hero-feature h2 {
+  font-family: var(--font-display);
 }
 
 :is([data-theme="nocturne"], [data-theme="nocturne-bright"]) .section-title {

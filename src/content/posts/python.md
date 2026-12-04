@@ -1,6 +1,6 @@
 ---
 title: Python 笔记
-date: 2026-11-18
+date: 2023-11-19
 slug: python-notes
 category: it
 tags:

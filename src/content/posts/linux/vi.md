@@ -1,6 +1,6 @@
 ---
 title: vi 与 vim
-date: 2026-11-18
+date: 2023-01-22
 slug: vi-and-vim
 category: it
 subcategory: linux

@@ -1,6 +1,6 @@
 ---
 title: Function Calling 与工具调用
-date: 2026-11-18
+date: 2026-06-07
 slug: function-calling
 category: it
 subcategory: llm

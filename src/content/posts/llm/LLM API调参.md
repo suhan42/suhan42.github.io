@@ -1,6 +1,6 @@
 ---
 title: LLM API 调参
-date: 2026-11-18
+date: 2026-06-10
 slug: llm-api-tuning
 category: it
 subcategory: llm

@@ -12,7 +12,7 @@ permalink: /works/
   </div>
 
   <h1 class="post-title">Works</h1>
-  <p class="works-intro">这里收集独立于文章流的手作页面：交互实验、节令小玩意，以及未来不适合塞进博客正文的作品。</p>
+  <p class="works-intro">这里收集独立于文章流的手作页面和开源项目：交互实验、节令小玩意，以及为日常工具制作的主题。</p>
 
   <div class="works-grid">
     {% for work in customPages %}
@@ -27,4 +27,26 @@ permalink: /works/
     </a>
     {% endfor %}
   </div>
+
+  {% if projects.length %}
+  <section class="works-projects" aria-labelledby="projects-title">
+    <div class="section-heading works-projects-heading">
+      <h2 class="section-title" id="projects-title">Projects</h2>
+      <p class="section-note">开源与工具</p>
+    </div>
+    <div class="works-grid">
+      {% for project in projects %}
+      <a href="{{ project.url }}" class="work-card" data-accent="{{ project.accent }}" target="_blank" rel="noopener">
+        <span class="work-card-mark" aria-hidden="true">{{ project.mark }}</span>
+        <span class="work-card-copy">
+          <span class="work-card-kind">{{ project.kind }}</span>
+          <span class="work-card-title">{{ project.title }}</span>
+          <span class="work-card-note">{{ project.note }}</span>
+        </span>
+        <span class="work-card-arrow bi bi-arrow-up-right" aria-hidden="true"></span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 </section>

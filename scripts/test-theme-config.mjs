@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const themes = JSON.parse(readFileSync("src/_data/themes.json", "utf8"));
+const site = JSON.parse(readFileSync("src/_data/site.json", "utf8"));
 const css = readFileSync("assets/css/themes.css", "utf8");
 
 function readThemeBackground(themeId) {
@@ -26,4 +27,5 @@ for (const theme of themes) {
 }
 
 assert.equal(failures.length, 0, `主题配置不一致：\n${failures.join("\n")}`);
+assert.ok(!site.defaultTheme || themes.some(theme => theme.id === site.defaultTheme), `默认主题不存在：${site.defaultTheme}`);
 console.log(`主题配置测试通过：${themes.length} 套主题颜色一致。`);

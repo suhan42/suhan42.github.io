@@ -1,6 +1,6 @@
 ---
 title: Docker 自定义安装
-date: 2026-11-11
+date: 2026-03-01
 slug: docker-custom-install
 category: it
 subcategory: docker

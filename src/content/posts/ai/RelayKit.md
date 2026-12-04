@@ -1,6 +1,6 @@
 ---
 title: RelayKit：Go 模块在四种LLM大模型协议间完成请求、响应与流式转换
-date: 2026-12-03
+date: 2026-12-02
 slug: relaykit
 category: it
 subcategory: ai

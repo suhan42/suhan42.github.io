@@ -194,6 +194,12 @@ hr {
   background-color: var(--surface-2);
 }
 
+.icon-x {
+  display: block;
+  width: 15px;
+  height: 15px;
+}
+
 /* 主题选择：暗色主题显示太阳，浅色主题显示月亮，菜单提供四套色板。 */
 .theme-picker {
   position: relative;
@@ -368,35 +374,181 @@ html:is([data-theme="paper"], [data-theme="nocturne-bright"]) .theme-toggle .ico
   background-color: var(--surface-2);
 }
 
-/* 首页 hero：安静标题 + 一行 mono 元数据，不做大渐变背景。 */
 .hero {
-  padding-bottom: 40px;
+  padding: 4px 0 40px;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 384px);
+  align-items: center;
+  gap: 64px;
+}
+
+.hero-intro {
+  min-width: 0;
 }
 
 .hero-eyebrow {
-  margin: 0 0 8px;
+  margin: 0 0 24px;
+  color: var(--text-2);
   font-family: var(--font-mono);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-3);
+  font-size: 13px;
 }
 
-.hero-title {
-  max-width: 720px;
-  margin: 0 0 12px;
-  font-family: var(--font-display);
-  font-size: clamp(32px, 4vw, 44px);
+.hero-eyebrow > span {
+  margin-right: 8px;
+  color: var(--accent);
+}
+
+.hero .hero-title {
+  margin: 0 0 20px;
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: clamp(36px, 4.4vw, 56px);
   font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+
+.hero-title > span {
+  color: var(--accent);
 }
 
 .hero-copy {
-  max-width: 640px;
+  max-width: 580px;
   margin: 0;
-  font-size: 18px;
-  line-height: 1.55;
+  font-size: 16px;
+  line-height: 1.8;
   color: var(--text-2);
+}
+
+.hero-footer {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-stats li span {
+  margin-right: 4px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 24px;
+  font-size: 14px;
+}
+
+.hero-button,
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  border-radius: 4px;
+  transition: color 140ms var(--ease), background-color 140ms var(--ease);
+}
+
+.hero-button {
+  gap: 20px;
+  padding: 8px 20px;
+  background-color: var(--text);
+  color: var(--bg);
+}
+
+.hero-button:hover {
+  background-color: var(--text-2);
+}
+
+.hero-link {
+  color: var(--text-2);
+}
+
+.hero-link:hover {
+  color: var(--accent);
+}
+
+.hero-feature {
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background-color: var(--surface);
+  transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
+}
+
+.hero-feature:hover {
+  border-color: var(--accent);
+  background-color: var(--surface-2);
+}
+
+.hero-feature-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.hero-feature-meta time {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-feature-topic {
+  margin: 28px 0 12px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.hero-feature h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.hero-feature-summary {
+  margin: 16px 0 24px;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.hero-feature-footer {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+  font-size: 13px;
+}
+
+.hero-feature-footer .bi {
+  color: var(--accent);
+}
+
+.hero + .content-rail .posts-section {
+  margin-top: 0;
 }
 
 .section-heading {
@@ -674,6 +826,20 @@ html:is([data-theme="paper"], [data-theme="nocturne-bright"]) .theme-toggle .ico
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+}
+
+.works-projects {
+  margin-top: 40px;
+}
+
+.works-projects-heading {
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+}
+
+.works-projects .works-grid {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 520px;
 }
 
 .work-card {
@@ -1057,6 +1223,25 @@ html:is([data-theme="paper"], [data-theme="nocturne-bright"]) .theme-toggle .ico
   background-color: var(--surface-2);
 }
 
+.rail-links .rail-icon-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rail-icon-link .bi {
+  width: 16px;
+  color: var(--text-3);
+  font-size: 14px;
+  line-height: 1;
+  text-align: center;
+}
+
+.rail-icon-link:hover .bi,
+.rail-icon-link:focus-visible .bi {
+  color: var(--accent);
+}
+
 .rail-tags {
   display: flex;
   flex-wrap: wrap;
@@ -1071,6 +1256,8 @@ html:is([data-theme="paper"], [data-theme="nocturne-bright"]) .theme-toggle .ico
   border: 1px solid var(--hairline);
   border-radius: 6px;
   color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.4;
   transition: color 140ms var(--ease), border-color 130ms var(--ease);
 }
 
@@ -1533,6 +1720,18 @@ html:is([data-theme="paper"], [data-theme="nocturne-bright"]) .theme-toggle .ico
   color: var(--text-3);
 }
 
+.footer-note a {
+  color: var(--text-2);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.footer-note a:hover,
+.footer-note a:focus-visible {
+  color: var(--accent);
+}
+
 .footer-links {
   display: flex;
   gap: 4px;
@@ -1635,6 +1834,11 @@ html:is([data-theme="paper"], [data-theme="nocturne-bright"]) .theme-toggle .ico
 }
 
 @media (max-width: 1024px) {
+  .hero-content {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+    gap: 32px;
+  }
+
   .layout {
     padding-top: 96px;
   }
@@ -1666,6 +1870,40 @@ html:is([data-theme="paper"], [data-theme="nocturne-bright"]) .theme-toggle .ico
 }
 
 @media (max-width: 768px) {
+  .hero {
+    padding-bottom: 32px;
+  }
+
+  .hero-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .hero-feature {
+    padding: 20px;
+  }
+
+  .hero-feature-topic {
+    margin-top: 16px;
+  }
+
+  .hero-feature h2 {
+    font-size: 18px;
+  }
+
+  .hero-feature-summary {
+    margin: 12px 0 16px;
+  }
+
+  .hero-footer {
+    margin-top: 24px;
+  }
+
+  .hero-stats {
+    gap: 12px 20px;
+    font-size: 12px;
+  }
+
   .layout {
     padding: 88px 16px 40px;
   }
@@ -1756,8 +1994,8 @@ html:is([data-theme="paper"], [data-theme="nocturne-bright"]) .theme-toggle .ico
 }
 
 @media (max-width: 480px) {
-  .hero-title {
-    font-size: 30px;
+  .hero .hero-title {
+    font-size: 36px;
   }
 
   .work-card {

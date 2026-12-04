@@ -1,6 +1,6 @@
 ---
 title: Hermes Agent
-date: 2026-11-18
+date: 2026-06-07
 slug: hermes-agent
 category: it
 subcategory: llm

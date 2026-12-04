@@ -37,7 +37,7 @@ npm run serve          # 本地预览，默认 http://localhost:8080
 | `src/content/pages/` | About、Works 等固定页面 |
 | `src/_includes/layouts/` | 布局模板：`base.njk`、`post.njk` |
 | `src/_includes/partials/` | 可复用组件：header、footer、sidebar、文章卡、分页 |
-| `src/_data/` | 站点配置、主题清单 `themes.json`、分类展示名 `category-labels.json` 和特殊页元数据 `custom-pages.json` |
+| `src/_data/` | 站点配置、主题清单 `themes.json`、分类展示名 `category-labels.json`、特殊页元数据 `custom-pages.json` 和外部项目 `projects.json` |
 | `assets/` | 站点静态资源：主题 CSS、主题脚本、图片和 vendor 库 |
 | `site/` | Eleventy 构建产物，提交到仓库；通过 `gh-pages` 分支根目录发布 |
 | `docs/` | 项目文档：现状分析、目标架构、迁移计划、发布清单 |
@@ -102,7 +102,7 @@ npm run build
 
 ## 界面主题
 
-站点使用四套可切换主题：`night` 是夜航深色、`paper` 是纸墨浅色、`nocturne` 是 Nocturne 深色、`nocturne-bright` 是 Nocturne Bright 浅色。Nocturne 两套主题使用各自的标题/正文字体栈和完整正文组件规则，`night` / `paper` 保持原色板和原字体。`base.njk` 在首帧前恢复用户选择，没有保存值时跟随系统配色；`assets/js/theme.js` 负责菜单选择、持久化和无障碍标签更新。
+站点使用四套可切换主题：`night` 是夜航深色、`paper` 是纸墨浅色、`nocturne` 是 Nocturne 深色、`nocturne-bright` 是 Nocturne Bright 浅色。Nocturne 两套主题使用各自的标题/正文字体栈和完整正文组件规则，`night` / `paper` 保持原色板和原字体。`site.json` 的 `defaultTheme` 当前为 `nocturne-bright`；`base.njk` 在首帧前恢复用户选择，没有保存值时使用站点默认主题，未配置时才按系统明暗回退。`assets/js/theme.js` 负责菜单选择、持久化和无障碍标签更新。
 
 页面样式按 `assets/css/themes.css`（主题变量）、`assets/css/main.css`（站点组件）、`assets/css/markdown.css`（正文内容层）三份加载，基础站点不再加载 Bootstrap、jQuery 和 hc-mobile-nav；`assets/vendor/` 只保留实际使用的 `bootstrap-icons`、`katex` 和 `mermaid`。移动导航使用原生 `details`，主题菜单和移动菜单都支持键盘操作。
 

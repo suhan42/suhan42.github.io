@@ -1,6 +1,6 @@
 ---
 title: RAG 检索配置
-date: 2026-11-18
+date: 2026-06-17
 slug: rag-retrieval-config
 category: it
 subcategory: rag

@@ -1,6 +1,6 @@
 ---
 title: Mermaid 画图
-date: 2026-11-18
+date: 2023-03-04
 slug: mermaid-diagrams
 category: it
 subcategory: markdown

@@ -1,6 +1,6 @@
 ---
 title: RAG 评估与回测
-date: 2026-11-18
+date: 2026-06-23
 slug: rag-evaluation
 category: it
 subcategory: rag

@@ -1,6 +1,6 @@
 ---
 title: Prompt Engineering
-date: 2026-11-18
+date: 2026-05-10
 slug: prompt-engineering
 category: it
 subcategory: llm

@@ -1,6 +1,6 @@
 ---
 title: typora 手册
-date: 2026-10-22
+date: 2023-02-24
 slug: typora-index
 category: it
 subcategory: markdown

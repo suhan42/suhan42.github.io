@@ -1,6 +1,6 @@
 ---
 title: Markdown 中数学公式编辑
-date: 2026-11-18
+date: 2023-03-03
 slug: markdown-math
 category: it
 subcategory: markdown

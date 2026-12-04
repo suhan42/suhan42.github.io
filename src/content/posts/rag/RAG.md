@@ -1,6 +1,6 @@
 ---
 title: RAG 基础
-date: 2026-11-18
+date: 2026-06-06
 slug: rag-basics
 category: it
 subcategory: rag

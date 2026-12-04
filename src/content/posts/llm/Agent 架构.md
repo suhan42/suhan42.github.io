@@ -1,6 +1,6 @@
 ---
 title: Agent 架构
-date: 2026-11-18
+date: 2026-06-06
 slug: agent-architecture
 category: it
 subcategory: llm

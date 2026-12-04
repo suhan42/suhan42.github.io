@@ -2,6 +2,28 @@
 
 最新内容放前面；同一天合并写，聚焦具体内容，不记录过多 git 操作。
 
+## 2026-12-04
+
+### 首页介绍区排版
+
+- 仅调整首页顶部介绍区：左侧无衬线短标题与阅读入口、右侧最新文章、底部动态内容统计，移动端按顺序堆叠。
+- 沿用现有四套主题变量，文章列表、侧栏、导航、分页和正文样式保持原布局。
+- `nocturne` / `nocturne-bright` 首页标题和“最近更新”卡片标题改用主题展示衬线字体，其余主题保持无衬线。
+- 侧栏 `Elsewhere` 的 Archive、RSS、Sitemap 增加 Bootstrap Icons 图标，文字和链接行为不变。
+- 顶部社交链接增加 X（Twitter）入口，链接到 `https://x.com/suhan42_`，使用与 GitHub 相同的图标交互样式。
+- `/works/` 增加 `Projects` 区，展示 `Typora Nocturne Theme` 外部项目；项目数据集中在 `src/_data/projects.json`。
+- 页脚增加 `Nocturne Theme` 固定外部链接，主页也能看到主题来源。
+- 站点默认主题改为 `nocturne-bright`，通过 `site.json` 的 `defaultTheme` 配置；用户手动选择仍优先使用本地记忆。
+- 清理模板中的死分支：移除未使用的 `showRail` 布局分支，分类树计数直接渲染；保留空数据的防御判断。
+- √ 构建与输出校验通过：63 篇 published、121 个 HTML 页面；四主题截图、320–1440px 头部宽度、锚点跳转、键盘焦点和移动导航通过检查。
+
+### 文章元数据补齐与内容清点同步
+
+- 为 `llm/大模型MoE架构.md` 和 `llm/量化、蒸馏和剪枝.md` 恢复完整 front matter，保留原 slug `moe-architecture`、`model-compression`，日期统一为 `2026-12-04`。
+- 按 front matter 同步 `docs/content.md` 的 63 篇文章标题、日期、标签和状态，修正 RelayKit 等文章与文档的日期漂移。
+- 两篇重写文章引用的 3 张图片已归档到 `assets/images/llm/`，正文引用改写为 `/assets/images/llm/...`。
+- 重新构建站点：63 篇 published、121 个 HTML 页面。
+
 ## 2026-12-03
 
 ### RSS 与 sitemap XML 声明修复

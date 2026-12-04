@@ -1,6 +1,6 @@
 ---
 title: LLM 基础
-date: 2026-11-18
+date: 2026-06-06
 slug: llm-basics
 category: it
 subcategory: llm
