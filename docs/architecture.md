@@ -1,6 +1,6 @@
 # 站点架构
 
-更新时间：2026-12-04
+更新时间：2026-12-10
 
 本文是当前站点架构、目录职责、内容数据模型、模板体系、构建输出、路由规则和 GitHub Pages 发布边界的唯一事实来源。构建发布流程见 [operations.md](operations.md)，历史迁移计划和阶段证据见 [archive/2026-11-migration/](archive/2026-11-migration/)。
 
@@ -167,7 +167,7 @@ Eleventy 的文章集合通过 `addCollection("publishedPosts")` 从 `src/conten
 
 当前构建配置已接入 Shiki 4.6.0，直接接管 markdown-it 的 `highlight`，使用 `github-light` / `github-dark` 双主题、`bundledLanguages` 全语言集和行号；旧 `assets/vendor/highlight-github.css` 已删除。选择直接接 markdown-it 是为了避免 `@shikijs/markdown-it` 引入 markdown-it 15，完整论证和回退方案见 [markdown代码块渲染分析.md](archive/2026-11-migration/markdown代码块渲染分析.md)。
 
-Mermaid 代码块由 `scripts/markdown-it-mermaid.mjs` 在构建期输出为 `.mermaid` 容器，不参与 Shiki 高亮；页面存在图表时，`assets/js/mermaid.js` 才按需加载 `assets/vendor/mermaid/` 的本地 ESM 运行时，渲染 SVG 并跟随明暗 scheme 切换重绘，没有图表的页面不下载该运行时。
+Mermaid 代码块由 `scripts/markdown-it-mermaid.mjs` 在构建期输出为 `.mermaid` 容器，不参与 Shiki 高亮；页面存在图表时，`assets/js/mermaid.js` 才按需加载 `assets/vendor/mermaid/` 的本地 ESM 运行时，渲染 SVG 并跟随明暗 scheme 切换重绘，没有图表的页面不下载该运行时。渲染成功的图表具备按钮语义，可点击或按 Enter / 空格打开原生 `dialog` 预览层；预览层按可用空间放大图表，并提供 50%–400% 的内部缩放、比例显示和“适应”操作，缩放时保持当前视野中心，超宽或超高内容在层内滚动，关闭按钮、遮罩点击和 `Esc` 均会关闭并把焦点还给原图。
 
 ## 内容模型
 
@@ -336,7 +336,7 @@ npm run publish:pages:check
 npm run publish:pages
 ```
 
-`validate:content` 校验 front matter、必填字段、slug 唯一性、日期格式、图片路径和状态枚举。`test:first-image` 校验首页首图提取规则。`test:markdown` 校验自定义 Markdown 规则和代码保护边界。`test:image-policy` 校验只给已知防盗链图床注入 no-referrer。`test:theme` 校验 `themes.json` 的 theme-color 与 `themes.css` 的主题背景一致。`build` 先清理 `site/`，再执行 Eleventy 构建。`test:mermaid` 用 Playwright Chromium 校验构建后的 Mermaid SVG 和主题切换重绘。`validate:output` 检查输出文件、失效链接、反斜杠路径、对 `node_modules` 的引用和 published 文章数量。
+`validate:content` 校验 front matter、必填字段、slug 唯一性、日期格式、图片路径和状态枚举。`test:first-image` 校验首页首图提取规则。`test:markdown` 校验自定义 Markdown 规则和代码保护边界。`test:image-policy` 校验只给已知防盗链图床注入 no-referrer。`test:theme` 校验 `themes.json` 的 theme-color 与 `themes.css` 的主题背景一致。`build` 先清理 `site/`，再执行 Eleventy 构建。`test:mermaid` 用 Playwright Chromium 校验构建后的 Mermaid SVG、放大预览、内部缩放、键盘关闭和主题切换重绘。`validate:output` 检查输出文件、失效链接、反斜杠路径、对 `node_modules` 的引用和 published 文章数量。
 
 `publish:pages:check` 校验当前分支为 `main`、`site/` 没有未提交改动、发布根目录包含 `index.html` 和 `.nojekyll`，但不会推送。`publish:pages` 只发布已经提交到当前 HEAD 的 `site/` 内容；必须先由项目所有者确认提交并推送 `main`，未提交的本地构建不会自动进入发布分支。
 

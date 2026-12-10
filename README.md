@@ -22,7 +22,7 @@ npm run test:markdown  # 校验自定义 Markdown 规则和代码保护边界
 npm run test:image-policy # 校验防盗链图床 no-referrer 注入范围
 npm run test:theme     # 校验 themes.json 与 themes.css 的主题颜色一致
 npm run build          # 清理 site/ 并执行 Eleventy 构建
-npm run test:mermaid   # 用 Chromium 校验 Mermaid 图表渲染和主题切换
+npm run test:mermaid   # 用 Chromium 校验 Mermaid 渲染、放大与内部缩放和主题切换
 npm run serve          # 本地预览，默认 http://localhost:8080
 ```
 
@@ -74,7 +74,7 @@ status: published                     # 或 draft，draft 不进首页和公开�
 6. 子分类由 front matter 的 `subcategory` 显式声明，目录名必须与它一致：例如 `src/content/posts/git/example.md` 中目录是 `git`，front matter 就写 `subcategory: git`，`category: it` 仍是父分类。根目录文章不写 `subcategory`。目录名和 id 只允许小写英文、数字和连字符；中文只作为展示名配置在 `src/_data/category-labels.json`，例如 `database` 显示“数据库”、`operations-research` 显示“运筹学”。
 7. Markdown 行内高亮使用 `==文字==`，构建后会渲染为 `<mark>文字</mark>`；普通比较表达式请放进代码块或行内代码。
 8. 数学公式使用 `$...$` 行内写法或 `$$...$$` 块级写法，构建期由 KaTeX 渲染；公式不要放在代码块里。
-9. Mermaid 图表使用围栏代码块（语言标记写 `mermaid`），构建后由本地 Mermaid 运行时渲染成 SVG，并跟随明暗主题切换重绘；没有图表的页面不会加载运行时。
+9. Mermaid 图表使用围栏代码块（语言标记写 `mermaid`），构建后由本地 Mermaid 运行时渲染成 SVG，并跟随明暗主题切换重绘；图表可点击或用键盘放大查看，放大层支持 `−/+`、`+/-/0` 快捷键和 `Ctrl/Cmd + 滚轮` 在 50%–400% 内缩放，并支持滚动、关闭按钮、遮罩点击和 `Esc` 关闭，没有图表的页面不会加载运行时。
 10. 上下标使用 `H~2~O` 和 `y^2^=4`；公式内部的上下标请放在 `$...$` 或 `$$...$$` 中。
 11. Callouts 使用 `> [!NOTE]`、`> [!TIP]`、`> [!IMPORTANT]`、`> [!WARNING]`、`> [!CAUTION]`，后接引用正文。
 12. `assets:sync` 按“复制到 `assets/images/<命名空间>/` → 改写正文和 front matter `cover` → 校验写入 → 删除源图”的顺序执行，任一步失败会自动回滚并保留系统临时目录里的迁移日志。日常写作直接运行 `npm run build` 即可；需要单独预览时运行 `npm run assets:sync`，确认后执行 `npm run assets:sync -- --write`。相对图片必须位于当前文章目录内；出现 `../` 或跨文章目录引用时会明确报错，不自动猜测共享图片。
@@ -137,7 +137,7 @@ npm run test:theme		# 校验 themes.json 与 themes.css 的主题颜色一致
 
 npm run assets:sync		# 预览源图片归档计划；build 的 prebuild 会自动执行写入
 npm run build				# 清理 site/ 并执行 Eleventy 构建
-npm run test:mermaid		# 用 Chromium 校验 Mermaid 图表渲染和主题切换
+npm run test:mermaid		# 用 Chromium 校验 Mermaid 渲染、放大与内部缩放和主题切换
 npm run validate:output		# 校验构建后的 site/
 
 # git

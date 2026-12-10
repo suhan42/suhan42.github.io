@@ -107,6 +107,140 @@ try {
     { timeout: 30000 }
   );
 
+  const zoomTriggerState = await page.evaluate(() => {
+    const trigger = document.querySelector(".mermaid");
+    return {
+      role: trigger?.getAttribute("role"),
+      ariaLabel: trigger?.getAttribute("aria-label"),
+      ariaHasPopup: trigger?.getAttribute("aria-haspopup"),
+      title: trigger?.getAttribute("title")
+    };
+  });
+  assert.equal(zoomTriggerState.role, "button", "Mermaid 图表应具备按钮语义");
+  assert.equal(zoomTriggerState.ariaLabel, "放大查看 Mermaid 图表", "Mermaid 图表应提供放大说明");
+  assert.equal(zoomTriggerState.ariaHasPopup, "dialog", "Mermaid 图表应声明打开对话框");
+  assert.equal(zoomTriggerState.title, "点击放大查看", "Mermaid 图表应提供鼠标悬停提示");
+
+  await page.locator(".mermaid").first().click();
+  await page.waitForSelector(".mermaid-lightbox[open]");
+  const zoomPreviewState = await page.evaluate(() => {
+    const trigger = document.querySelector(".mermaid");
+    const sourceSvg = trigger?.querySelector("svg");
+    const dialog = document.querySelector(".mermaid-lightbox");
+    const previewSvg = dialog?.querySelector("svg");
+    const sourceWidth =
+      sourceSvg?.viewBox?.baseVal?.width || sourceSvg?.getBoundingClientRect().width || 0;
+    return {
+      sourceWidth,
+      previewWidth: previewSvg?.getBoundingClientRect().width || 0,
+      previewCount: dialog?.querySelectorAll("svg").length || 0,
+      zoomPercentage: dialog?.querySelector(".mermaid-lightbox-scale")?.textContent.trim() || "",
+      toolbarRole: dialog?.querySelector(".mermaid-lightbox-toolbar")?.getAttribute("role"),
+      zoomOutLabel: dialog?.querySelector("[data-mermaid-zoom-out]")?.getAttribute("aria-label"),
+      zoomInLabel: dialog?.querySelector("[data-mermaid-zoom-in]")?.getAttribute("aria-label"),
+      closeButtonFocused: document.activeElement?.classList.contains("mermaid-lightbox-close"),
+      scrollLocked: document.documentElement.classList.contains("mermaid-lightbox-open")
+    };
+  });
+  assert.ok(zoomPreviewState.sourceWidth > 0, "源图表应有可测量的宽度");
+  assert.equal(zoomPreviewState.previewCount, 1, "放大层应只展示一张图表");
+  assert.ok(
+    zoomPreviewState.previewWidth >= zoomPreviewState.sourceWidth * 1.25 - 1,
+    "放大层中的图表应至少放大到 1.25 倍"
+  );
+  assert.match(zoomPreviewState.zoomPercentage, /^\d+%$/, "放大层应显示当前缩放比例");
+  assert.equal(zoomPreviewState.toolbarRole, "group", "缩放工具栏应具备分组语义");
+  assert.equal(zoomPreviewState.zoomOutLabel, "缩小图表", "缩小按钮应提供无障碍名称");
+  assert.equal(zoomPreviewState.zoomInLabel, "放大图表", "放大按钮应提供无障碍名称");
+  assert.equal(zoomPreviewState.closeButtonFocused, true, "打开放大层后应聚焦关闭按钮");
+  assert.equal(zoomPreviewState.scrollLocked, true, "打开放大层后应锁定背景滚动");
+
+  await page.locator("[data-mermaid-zoom-in]").click();
+  await page.waitForFunction(
+    (previousWidth) =>
+      (document.querySelector(".mermaid-lightbox-stage svg")?.getBoundingClientRect().width || 0) >
+      previousWidth,
+    zoomPreviewState.previewWidth
+  );
+  const zoomedInState = await page.evaluate(() => ({
+    previewWidth:
+      document.querySelector(".mermaid-lightbox-stage svg")?.getBoundingClientRect().width || 0,
+    zoomPercentage:
+      document.querySelector(".mermaid-lightbox-scale")?.textContent.trim() || ""
+  }));
+  assert.ok(
+    Number.parseInt(zoomedInState.zoomPercentage, 10) >
+      Number.parseInt(zoomPreviewState.zoomPercentage, 10),
+    "点击放大按钮后缩放比例应增加"
+  );
+
+  await page.locator("[data-mermaid-zoom-out]").click();
+  await page.waitForFunction(
+    (previousWidth) =>
+      Math.abs(
+        (document.querySelector(".mermaid-lightbox-stage svg")?.getBoundingClientRect().width || 0) -
+          previousWidth
+      ) < 1,
+    zoomPreviewState.previewWidth
+  );
+
+  await page.locator("[data-mermaid-zoom-in]").click();
+  await page.waitForFunction(
+    (previousWidth) =>
+      (document.querySelector(".mermaid-lightbox-stage svg")?.getBoundingClientRect().width || 0) >
+      previousWidth,
+    zoomPreviewState.previewWidth
+  );
+  await page.locator("[data-mermaid-zoom-reset]").click();
+  await page.waitForFunction(
+    (previousWidth) =>
+      Math.abs(
+        (document.querySelector(".mermaid-lightbox-stage svg")?.getBoundingClientRect().width || 0) -
+          previousWidth
+      ) < 1,
+    zoomPreviewState.previewWidth
+  );
+
+  await page.keyboard.press("Shift+Equal");
+  await page.waitForFunction(
+    (previousWidth) =>
+      (document.querySelector(".mermaid-lightbox-stage svg")?.getBoundingClientRect().width || 0) >
+      previousWidth,
+    zoomPreviewState.previewWidth
+  );
+  await page.keyboard.press("0");
+  await page.waitForFunction(
+    (previousWidth) =>
+      Math.abs(
+        (document.querySelector(".mermaid-lightbox-stage svg")?.getBoundingClientRect().width || 0) -
+          previousWidth
+      ) < 1,
+    zoomPreviewState.previewWidth
+  );
+
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(
+    () =>
+      !document.querySelector(".mermaid-lightbox")?.open &&
+      !document.documentElement.classList.contains("mermaid-lightbox-open")
+  );
+  const escapeState = await page.evaluate(() => ({
+    focusRestored: document.activeElement === document.querySelector(".mermaid"),
+    scrollRestored: !document.documentElement.classList.contains("mermaid-lightbox-open")
+  }));
+  assert.equal(escapeState.focusRestored, true, "关闭放大层后应把焦点还给原图表");
+  assert.equal(escapeState.scrollRestored, true, "关闭放大层后应恢复背景滚动");
+
+  await page.locator(".mermaid").first().focus();
+  await page.keyboard.press("Enter");
+  await page.waitForSelector(".mermaid-lightbox[open]");
+  await page.locator(".mermaid-lightbox-close").click();
+  await page.waitForFunction(
+    () =>
+      !document.querySelector(".mermaid-lightbox")?.open &&
+      !document.documentElement.classList.contains("mermaid-lightbox-open")
+  );
+
   const beforeTheme = await page.evaluate(() => document.querySelector(".mermaid svg")?.outerHTML || "");
   const targetTheme = await page.evaluate(() => {
     const config = JSON.parse(document.getElementById("theme-config")?.textContent || "[]");
@@ -164,7 +298,7 @@ try {
   await homeContext.close();
 
   console.log(
-    `Mermaid 渲染测试通过：${mermaidPages.length} 篇文章共 ${totalDiagrams} 个图表，主题切换重绘正常。`
+    `Mermaid 渲染测试通过：${mermaidPages.length} 篇文章共 ${totalDiagrams} 个图表，放大预览、内部缩放、键盘关闭和主题切换重绘正常。`
   );
 } finally {
   await browser.close();

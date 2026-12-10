@@ -150,11 +150,37 @@ html:is([data-theme="paper"], [data-theme="nocturne-bright"]) .post-body pre.shi
 }
 
 .post-body pre.mermaid[data-mermaid-ready="true"] {
+  position: relative;
   padding: 12px;
   font-family: inherit;
   font-size: inherit;
   line-height: normal;
   text-align: center;
+  cursor: zoom-in;
+}
+
+.post-body pre.mermaid[data-mermaid-ready="true"]::after {
+  content: "点击放大";
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  padding: 2px 7px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--surface) 88%, transparent);
+  color: var(--text-3);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  line-height: 1.6;
+  opacity: 0;
+  pointer-events: none;
+  transition: color 140ms var(--ease), opacity 140ms var(--ease);
+}
+
+.post-body pre.mermaid[data-mermaid-ready="true"]:hover::after,
+.post-body pre.mermaid[data-mermaid-ready="true"]:focus-visible::after {
+  color: var(--text-2);
+  opacity: 1;
 }
 
 .post-body pre.mermaid svg {
@@ -162,6 +188,182 @@ html:is([data-theme="paper"], [data-theme="nocturne-bright"]) .post-body pre.shi
   max-width: none;
   height: auto;
   margin: 0 auto;
+}
+
+/* Mermaid 预览层：使用原生 dialog 获得焦点约束，图表按可用空间放大并允许滚动查看细节。 */
+html.mermaid-lightbox-open {
+  overflow: hidden;
+}
+
+.mermaid-lightbox {
+  width: min(1400px, calc(100dvw - 32px));
+  height: min(980px, calc(100dvh - 32px));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  background-color: var(--surface);
+  color: var(--text);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+  overflow: hidden;
+}
+
+.mermaid-lightbox[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.mermaid-lightbox::backdrop {
+  background-color: rgba(5, 7, 12, 0.8);
+  backdrop-filter: blur(4px);
+}
+
+.mermaid-lightbox-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px 10px 18px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.mermaid-lightbox-title {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.mermaid-lightbox-hint {
+  margin-left: 6px;
+  color: var(--text-3);
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+
+.mermaid-lightbox-close {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  background-color: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: color 140ms var(--ease), background-color 140ms var(--ease), border-color 140ms var(--ease);
+}
+
+.mermaid-lightbox-close:hover,
+.mermaid-lightbox-close:focus-visible {
+  border-color: var(--ring);
+  background-color: var(--surface-2);
+  color: var(--text);
+}
+
+.mermaid-lightbox-close .bi {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.mermaid-lightbox-canvas {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: clamp(16px, 3vw, 32px);
+  background-color: var(--surface-2);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.mermaid-lightbox-stage {
+  display: grid;
+  width: max-content;
+  min-width: 100%;
+  min-height: 100%;
+  place-items: center;
+}
+
+.mermaid-lightbox-stage svg {
+  display: block;
+  max-width: none;
+  height: auto;
+  margin: 0;
+}
+
+.mermaid-lightbox-toolbar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--hairline);
+  background-color: var(--surface);
+}
+
+.mermaid-lightbox-toolbar button {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 9px;
+  border: 1px solid var(--hairline);
+  border-radius: 9px;
+  background-color: transparent;
+  color: var(--text-2);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: color 140ms var(--ease), background-color 140ms var(--ease), border-color 140ms var(--ease);
+}
+
+.mermaid-lightbox-toolbar button:hover,
+.mermaid-lightbox-toolbar button:focus-visible {
+  border-color: var(--ring);
+  background-color: var(--surface-2);
+  color: var(--text);
+}
+
+.mermaid-lightbox-toolbar .bi {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.mermaid-lightbox-scale {
+  min-width: 58px;
+  color: var(--text-2);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: center;
+}
+
+.mermaid-lightbox-fit {
+  padding-inline: 12px;
+}
+
+@media (hover: none) {
+  .post-body pre.mermaid[data-mermaid-ready="true"]::after {
+    opacity: 0.72;
+  }
+}
+
+@media (max-width: 640px) {
+  .mermaid-lightbox {
+    width: calc(100dvw - 16px);
+    height: calc(100dvh - 16px);
+    border-radius: 12px;
+  }
+
+  .mermaid-lightbox-canvas {
+    padding: 12px;
+  }
 }
 
 .post-body .math-display {
