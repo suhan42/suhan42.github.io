@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0d14">
+  <meta name="description" content="suhan 的个人博客，收录技术笔记、随笔和交互作品。">
+  <title>AI 不同层次的框架：从训练框架到 Agent 工程栈 - Suhan</title>
+
+  <script type="application/json" id="theme-config" data-default-theme="nocturne-bright">[{"id":"night","label":"夜航深色","color":"#0b0d14","scheme":"dark","default":true},{"id":"paper","label":"纸墨浅色","color":"#f7f4ee","scheme":"light","default":true},{"id":"nocturne","label":"Nocturne 深色","color":"#211d25","scheme":"dark"},{"id":"nocturne-bright","label":"Nocturne Bright","color":"#fbf8ff","scheme":"light"}]</script>
+  <script>
+    // 在首帧前恢复主题，优先使用站点默认主题；未配置时再按系统明暗回退。
+    (() => {
+      let stored = null;
+      try {
+        stored = localStorage.getItem("site-theme");
+      } catch (error) {
+        stored = null;
+      }
+      const themeConfigElement = document.getElementById("theme-config");
+      const themeConfig = themeConfigElement ? JSON.parse(themeConfigElement.textContent) : [];
+      const configuredDefault = themeConfigElement?.dataset.defaultTheme || "";
+      const systemScheme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      const defaultTheme = themeConfig.some(item => item.id === configuredDefault)
+        ? configuredDefault
+        : themeConfig.find(item => item.scheme === systemScheme && item.default)?.id || themeConfig[0]?.id || "night";
+      const theme = themeConfig.some(item => item.id === stored) ? stored : defaultTheme;
+      document.documentElement.dataset.theme = theme;
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      if (themeColor) themeColor.content = themeConfig.find(item => item.id === theme)?.color || "#0b0d14";
+    })();
+  </script>
+
+  <link href="/assets/images/suhan.png" rel="icon">
+  <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/assets/css/themes.css?v=d6154c3ce2" rel="stylesheet">
+  <link href="/assets/css/main.css?v=d6154c3ce2" rel="stylesheet">
+  <link href="/assets/css/markdown.css?v=d6154c3ce2" rel="stylesheet">
+  <link href="/assets/vendor/katex/katex.min.css" rel="stylesheet">
+</head>
+<body>
+  <a class="visually-hidden" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="brand" aria-label="Suhan 首页">
+      <img src="/assets/images/suhan.png" alt="" class="brand-mark" width="28" height="28" aria-hidden="true">
+      <span class="brand-name">Suhan</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      <ul class="nav-links">
+        <li><a href="/" class="nav-link">Home</a></li>
+        <li><a href="/categories/essay/" class="nav-link">Essay</a></li>
+        <li><a href="/categories/it/" class="nav-link is-active" aria-current="page">IT</a></li>
+        <li><a href="/categories/acgn/" class="nav-link">ACGN</a></li>
+        <li class="nav-group-start"><a href="/works/" class="nav-link">Works</a></li>
+        <li><a href="/about/" class="nav-link">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a href="https://github.com/suhan42" class="icon-link" target="_blank" rel="noopener" aria-label="GitHub">
+        <span class="bi bi-github" aria-hidden="true"></span>
+      </a>
+      <a href="https://x.com/suhan42_" class="icon-link" target="_blank" rel="noopener" aria-label="X (Twitter)">
+        <svg class="icon-x" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" fill="currentColor"/>
+        </svg>
+      </a>
+
+      <details class="theme-picker" data-theme-picker>
+        <summary class="theme-toggle" data-theme-toggle aria-label="选择主题" title="选择主题">
+          <span class="icon-sun bi bi-brightness-high" aria-hidden="true"></span>
+          <span class="icon-moon bi bi-moon-stars" aria-hidden="true"></span>
+        </summary>
+        <div class="theme-menu" role="group" aria-label="主题选择">
+          <button type="button" class="theme-option" data-theme-option="night" aria-pressed="false"><span class="theme-swatch" style="--swatch: #0b0d14" aria-hidden="true"></span>夜航深色</button>
+          <button type="button" class="theme-option" data-theme-option="paper" aria-pressed="false"><span class="theme-swatch" style="--swatch: #f7f4ee" aria-hidden="true"></span>纸墨浅色</button>
+          <button type="button" class="theme-option" data-theme-option="nocturne" aria-pressed="false"><span class="theme-swatch" style="--swatch: #211d25" aria-hidden="true"></span>Nocturne 深色</button>
+          <button type="button" class="theme-option" data-theme-option="nocturne-bright" aria-pressed="false"><span class="theme-swatch" style="--swatch: #fbf8ff" aria-hidden="true"></span>Nocturne Bright</button>
+        </div>
+      </details>
+
+      <details class="mobile-nav">
+        <summary class="icon-link" aria-label="打开导航菜单">
+          <span class="bi bi-list" aria-hidden="true"></span>
+        </summary>
+        <nav class="mobile-menu" aria-label="移动导航">
+          <a href="/">Home</a>
+          <a href="/categories/essay/">Essay</a>
+          <a href="/categories/it/" class="is-active" aria-current="page">IT</a>
+          <a href="/categories/acgn/">ACGN</a>
+          <a href="/works/" class="nav-group-start">Works</a>
+          <a href="/about/">About</a>
+          <a href="/archive/">Archive</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+  <main id="main" class="layout post-layout-shell" tabindex="-1">
+<div class="post-layout">
+  <details class="post-toc" open>
+    <summary aria-label="收起文章目录">
+      <span>目录</span>
+      <span class="bi bi-chevron-double-left toc-toggle-glyph" aria-hidden="true"></span>
+    </summary>
+    <nav aria-label="文章目录">
+      <ol class="toc-list">
+<li class="toc-item toc-level-1"><a href="#ai-%E4%B8%8D%E5%90%8C%E5%B1%82%E6%AC%A1%E7%9A%84%E6%A1%86%E6%9E%B6%E4%BB%8E%E8%AE%AD%E7%BB%83%E6%A1%86%E6%9E%B6%E5%88%B0-agent-%E5%B7%A5%E7%A8%8B%E6%A0%88">AI 不同层次的框架：从训练框架到 Agent 工程栈</a></li>
+<li class="toc-item toc-level-2"><a href="#0-%E7%BB%93%E8%AE%BA%E5%85%88%E8%A1%8C">0. 结论先行</a></li>
+<li class="toc-item toc-level-2"><a href="#1-%E4%B8%80%E5%BC%A0%E5%9B%BE%E7%9C%8B%E6%87%82%E5%AE%8C%E6%95%B4%E6%8A%80%E6%9C%AF%E6%A0%88">1. 一张图看懂完整技术栈</a></li>
+<li class="toc-item toc-level-3"><a href="#11-%E4%BF%AE%E8%AE%A2%E5%90%8E%E7%9A%84%E5%B1%82%E6%AC%A1%E5%9B%BE">1.1 修订后的层次图</a></li>
+<li class="toc-item toc-level-3"><a href="#12-%E5%8E%9F%E5%A7%8B%E4%B8%89%E5%B1%82%E5%A6%82%E4%BD%95%E6%98%A0%E5%B0%84%E5%88%B0%E6%96%B0%E5%9B%BE">1.2 原始三层如何映射到新图</a></li>
+<li class="toc-item toc-level-2"><a href="#2-%E4%B8%A4%E7%BB%84%E6%A1%86%E6%9E%B6%E4%B8%8D%E6%98%AF%E7%AB%9E%E5%93%81%E8%80%8C%E6%98%AF%E4%B8%8A%E4%B8%8B%E6%B8%B8%E5%85%B3%E7%B3%BB">2. 两组框架不是竞品，而是上下游关系</a></li>
+<li class="toc-item toc-level-3"><a href="#21-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6">2.1 深度学习框架</a></li>
+<li class="toc-item toc-level-3"><a href="#22-llm-%E5%BA%94%E7%94%A8%E6%A1%86%E6%9E%B6">2.2 LLM 应用框架</a></li>
+<li class="toc-item toc-level-2"><a href="#3-%E7%AC%AC%E4%B8%80%E7%BB%84%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6">3. 第一组：深度学习框架</a></li>
+<li class="toc-item toc-level-3"><a href="#31-%E7%BC%96%E7%A8%8B%E6%A8%A1%E5%9E%8B%E4%B8%8D%E5%90%8C">3.1 编程模型不同</a></li>
+<li class="toc-item toc-level-3"><a href="#32-%E7%94%9F%E6%80%81%E4%B8%8E%E8%B6%8B%E5%8A%BF">3.2 生态与趋势</a></li>
+<li class="toc-item toc-level-3"><a href="#33-%E9%80%89%E5%9E%8B%E7%9B%B4%E8%A7%89">3.3 选型直觉</a></li>
+<li class="toc-item toc-level-2"><a href="#4-%E7%AC%AC%E4%BA%8C%E7%BB%84llm-%E5%BA%94%E7%94%A8%E6%A1%86%E6%9E%B6">4. 第二组：LLM 应用框架</a></li>
+<li class="toc-item toc-level-3"><a href="#41-langchain%E4%BB%8E%E7%BB%84%E4%BB%B6%E5%BA%93%E5%88%B0-agent-%E7%94%9F%E6%80%81">4.1 LangChain：从组件库到 Agent 生态</a></li>
+<li class="toc-item toc-level-3"><a href="#42-llamaindex%E4%BB%A5%E6%95%B0%E6%8D%AE%E6%8E%A5%E5%85%A5%E5%92%8C-rag-%E4%B8%BA%E5%BC%BA%E9%A1%B9">4.2 LlamaIndex：以数据接入和 RAG 为强项</a></li>
+<li class="toc-item toc-level-3"><a href="#43-autogen%E5%A4%9A-agent-%E5%8D%8F%E4%BD%9C%E7%9A%84%E5%8E%86%E5%8F%B2%E4%BB%A3%E8%A1%A8">4.3 AutoGen：多 Agent 协作的历史代表</a></li>
+<li class="toc-item toc-level-3"><a href="#44-%E5%8E%9F%E5%A7%8B%E5%85%AD%E6%A1%86%E6%9E%B6%E5%AE%9A%E4%BD%8D%E8%A1%A8">4.4 原始六框架定位表</a></li>
+<li class="toc-item toc-level-2"><a href="#5-%E5%BD%93%E5%89%8D-agent-%E6%A1%86%E6%9E%B6%E7%9A%84%E4%B8%BB%E8%A6%81%E7%B1%BB%E5%9E%8B">5. 当前 Agent 框架的主要类型</a></li>
+<li class="toc-item toc-level-3"><a href="#51-%E4%BB%A3%E8%A1%A8%E6%A1%86%E6%9E%B6%E7%9A%84%E5%AE%9A%E4%BD%8D%E5%B7%AE%E5%BC%82">5.1 代表框架的定位差异</a></li>
+<li class="toc-item toc-level-2"><a href="#6-2026-%E5%B9%B4-agent-%E6%A1%86%E6%9E%B6%E7%9A%84%E5%9B%9B%E4%B8%AA%E8%B6%8B%E5%8A%BF">6. 2026 年 Agent 框架的四个趋势</a></li>
+<li class="toc-item toc-level-3"><a href="#61-%E6%A1%86%E6%9E%B6%E5%9C%A8%E5%90%88%E5%B9%B6%E5%8D%95%E7%82%B9%E5%BA%93%E5%9C%A8%E5%90%91%E5%B9%B3%E5%8F%B0%E9%9D%A0%E6%8B%A2">6.1 框架在合并，单点库在向平台靠拢</a></li>
+<li class="toc-item toc-level-3"><a href="#62-%E4%BB%8E%E4%BC%9A%E8%B0%83%E7%94%A8%E5%B7%A5%E5%85%B7%E8%BD%AC%E5%90%91%E8%83%BD%E5%8F%AF%E9%9D%A0%E8%BF%90%E8%A1%8C">6.2 从“会调用工具”转向“能可靠运行”</a></li>
+<li class="toc-item toc-level-3"><a href="#63-%E5%8D%8F%E8%AE%AE%E5%B1%82%E6%88%90%E4%B8%BA%E8%B7%A8%E6%A1%86%E6%9E%B6%E7%9A%84%E5%85%AC%E5%85%B1%E5%BA%95%E5%BA%A7">6.3 协议层成为跨框架的公共底座</a></li>
+<li class="toc-item toc-level-3"><a href="#64-%E5%A4%9A-agent-%E4%BB%8D%E7%84%B6%E4%B8%8D%E6%98%AF%E9%BB%98%E8%AE%A4%E7%AD%94%E6%A1%88">6.4 多 Agent 仍然不是默认答案</a></li>
+<li class="toc-item toc-level-2"><a href="#7-%E6%80%8E%E4%B9%88%E9%80%89%E6%8C%89%E9%97%AE%E9%A2%98%E9%80%89%E4%B8%8D%E6%8C%89%E7%83%AD%E5%BA%A6%E9%80%89">7. 怎么选：按问题选，不按热度选</a></li>
+<li class="toc-item toc-level-3"><a href="#71-%E5%BF%AB%E9%80%9F%E5%88%A4%E6%96%AD">7.1 快速判断</a></li>
+<li class="toc-item toc-level-3"><a href="#72-%E4%B8%80%E4%B8%AA%E5%AE%9E%E7%94%A8%E5%8E%9F%E5%88%99">7.2 一个实用原则</a></li>
+<li class="toc-item toc-level-2"><a href="#8-%E5%AF%B9%E5%8E%9F%E5%A7%8B%E4%B8%89%E5%B1%82%E5%9B%BE%E7%9A%84%E5%85%B7%E4%BD%93%E4%BF%AE%E8%AE%A2">8. 对原始三层图的具体修订</a></li>
+<li class="toc-item toc-level-3"><a href="#81-%E5%BA%94%E7%94%A8%E5%B1%82%E8%A6%81%E6%8B%86%E6%88%90%E4%B8%A4%E5%B1%82">8.1 应用层要拆成两层</a></li>
+<li class="toc-item toc-level-3"><a href="#82-%E6%A8%A1%E5%9E%8B%E5%B1%82%E8%A6%81%E6%8B%86%E6%88%90%E6%A8%A1%E5%9E%8B%E6%8E%A8%E7%90%86%E8%AE%AD%E7%BB%83">8.2 模型层要拆成“模型、推理、训练”</a></li>
+<li class="toc-item toc-level-3"><a href="#83-%E7%A1%AC%E4%BB%B6%E5%B1%82%E8%A6%81%E8%A1%A5%E5%85%A8">8.3 硬件层要补全</a></li>
+<li class="toc-item toc-level-3"><a href="#84-%E6%96%B0%E5%A2%9E%E4%B8%A4%E4%B8%AA%E6%A8%AA%E5%88%87%E5%B1%82">8.4 新增两个横切层</a></li>
+<li class="toc-item toc-level-2"><a href="#9-%E6%9C%80%E7%BB%88%E6%80%BB%E7%BB%93">9. 最终总结</a></li>
+<li class="toc-item toc-level-2"><a href="#10-%E5%8F%82%E8%80%83%E6%9D%A5%E6%BA%90">10. 参考来源</a></li>
+</ol>
+    </nav>
+  </details>
+
+  <article class="post-page">
+    <div class="post-meta">
+      <a href="/categories/it/ai/" class="post-category">
+        it / AI      </a>
+      <time datetime="2026-12-08">2026-12-08</time>
+      <span aria-hidden="true">/</span>
+      <a href="/tags/llm/">#llm</a>
+      <a href="/tags/agent/">#agent</a>
+      <a href="/tags/workflow/">#workflow</a>
+    </div>
+
+    <h1 id="post-title" class="post-title">AI 不同层次的框架：从训练框架到 Agent 工程栈</h1>
+
+    <div class="post-body">
+<h1 id="ai-不同层次的框架从训练框架到-agent-工程栈">AI 不同层次的框架：从训练框架到 Agent 工程栈</h1>
+<blockquote>
+<p>更新时间：2026-12-08</p>
+<p>说明：本文保留原始六项框架对比，同时修正“应用层、模型层、硬件层”的粗粒度划分，并补充当前 Agent 框架的协议、运行时和工程化能力。具体产品和版本变化较快，本文优先描述稳定定位，不把小版本号当成结论。</p>
+</blockquote>
+<h2 id="0-结论先行">0. 结论先行</h2>
+<p>三层图可以作为“最粗粒度”的认知骨架：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>应用层 → 模型层 → 硬件层</span></span></code></pre>
+<p>但如果要分析当前的 Agent 框架，这个划分不够用，因为：</p>
+<ul>
+<li><strong>LangChain、LlamaIndex、AutoGen 不是用户直接使用的产品</strong>，而是开发框架或 SDK。</li>
+<li><strong>PyTorch、TensorFlow、JAX 不是模型层</strong>，而是训练、数值计算和推理开发工具。</li>
+<li>当前 Agent 系统能否落地，很大程度取决于 <strong>协议层</strong> 和 <strong>运行时工程层</strong>，而不只是选哪个框架。</li>
+</ul>
+<p>因此，更准确的表述是：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>3 个主体层 + 2 个横切层</span></span>
+<span class="line"><span class="line-number">2</span><span>应用/产品层</span></span>
+<span class="line"><span class="line-number">3</span><span>Agent 开发与编排层</span></span>
+<span class="line"><span class="line-number">4</span><span>模型、训练与推理层</span></span>
+<span class="line"><span class="line-number">5</span><span>算力层</span></span>
+<span class="line"><span class="line-number">6</span><span>────────────────────────</span></span>
+<span class="line"><span class="line-number">7</span><span>横切：协议与上下文层</span></span>
+<span class="line"><span class="line-number">8</span><span>横切：运行时与工程化层</span></span></code></pre>
+<p>一句话收束：<strong>框架不是按“谁更先进”选，而是按它在系统里解决哪一层的问题来选；六者不互斥，混搭才是常态。</strong></p>
+<h2 id="1-一张图看懂完整技术栈">1. 一张图看懂完整技术栈</h2>
+<h3 id="11-修订后的层次图">1.1 修订后的层次图</h3>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>① 产品/交互层</span></span>
+<span class="line"><span class="line-number">2</span><span>   ChatGPT / Claude / Copilot / Codex / Dify / Coze / n8n</span></span>
+<span class="line"><span class="line-number">3</span><span>   面向最终用户，负责交互、业务入口和产品体验</span></span>
+<span class="line"><span class="line-number">4</span><span>────────────────────────────────────────────</span></span>
+<span class="line"><span class="line-number">5</span><span>② Agent 开发与编排层</span></span>
+<span class="line"><span class="line-number">6</span><span>   通用编排：LangGraph / OpenAI Agents SDK /</span></span>
+<span class="line"><span class="line-number">7</span><span>             Microsoft Agent Framework / Google ADK</span></span>
+<span class="line"><span class="line-number">8</span><span>   角色协作：CrewAI</span></span>
+<span class="line"><span class="line-number">9</span><span>   类型安全：PydanticAI</span></span>
+<span class="line"><span class="line-number">10</span><span>   数据与 RAG：LlamaIndex Workflows</span></span>
+<span class="line"><span class="line-number">11</span><span>   TypeScript：Vercel AI SDK / Mastra</span></span>
+<span class="line"><span class="line-number">12</span><span>   编码型 Agent：Claude Agent SDK</span></span>
+<span class="line"><span class="line-number">13</span><span>────────────────────────────────────────────</span></span>
+<span class="line"><span class="line-number">14</span><span>③ 协议与上下文层（横切）</span></span>
+<span class="line"><span class="line-number">15</span><span>   MCP：Agent ↔ 工具、数据源</span></span>
+<span class="line"><span class="line-number">16</span><span>   A2A：Agent ↔ Agent</span></span>
+<span class="line"><span class="line-number">17</span><span>   AG-UI：Agent ↔ 用户界面</span></span>
+<span class="line"><span class="line-number">18</span><span>   RAG / Memory / Agent Skills / OpenAPI</span></span>
+<span class="line"><span class="line-number">19</span><span>────────────────────────────────────────────</span></span>
+<span class="line"><span class="line-number">20</span><span>④ 运行时与工程化层（横切）</span></span>
+<span class="line"><span class="line-number">21</span><span>   持久化执行 / checkpoint / 人工审批</span></span>
+<span class="line"><span class="line-number">22</span><span>   沙箱 / 权限 / 安全</span></span>
+<span class="line"><span class="line-number">23</span><span>   可观测性 / 评测 / 成本控制</span></span>
+<span class="line"><span class="line-number">24</span><span>────────────────────────────────────────────</span></span>
+<span class="line"><span class="line-number">25</span><span>⑤ 模型、训练与推理层</span></span>
+<span class="line"><span class="line-number">26</span><span>   模型：GPT / Claude / Gemini / Qwen / DeepSeek ...</span></span>
+<span class="line"><span class="line-number">27</span><span>   推理：vLLM / SGLang / Ollama / TensorRT-LLM</span></span>
+<span class="line"><span class="line-number">28</span><span>   训练：PyTorch / JAX / TensorFlow</span></span>
+<span class="line"><span class="line-number">29</span><span>────────────────────────────────────────────</span></span>
+<span class="line"><span class="line-number">30</span><span>⑥ 算力层</span></span>
+<span class="line"><span class="line-number">31</span><span>   GPU / TPU / NPU / CPU + HBM / 互联 / 存储</span></span></code></pre>
+<h3 id="12-原始三层如何映射到新图">1.2 原始三层如何映射到新图</h3>
+<table>
+<thead>
+<tr>
+<th>原始层级</th>
+<th>原始内容</th>
+<th>修订后的理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>应用层</td>
+<td>LangChain、LlamaIndex、AutoGen</td>
+<td>拆成“Agent 开发框架”和“最终产品”；框架不是产品</td>
+</tr>
+<tr>
+<td>模型层</td>
+<td>PyTorch、TensorFlow、JAX</td>
+<td>拆成“模型与推理”和“训练框架”；PyTorch/TF/JAX 本身不是模型</td>
+</tr>
+<tr>
+<td>硬件层</td>
+<td>GPU、TPU、CPU</td>
+<td>增加 NPU、AI ASIC、HBM、互联和存储</td>
+</tr>
+<tr>
+<td>未单独列出</td>
+<td>无</td>
+<td>增加协议与上下文层、运行时与工程化层</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-两组框架不是竞品而是上下游关系">2. 两组框架不是竞品，而是上下游关系</h2>
+<h3 id="21-深度学习框架">2.1 深度学习框架</h3>
+<p>PyTorch、TensorFlow、JAX 解决的是：</p>
+<ul>
+<li>如何表示张量和神经网络；</li>
+<li>如何自动求导、分布式训练和编译加速；</li>
+<li>如何训练、微调或部署模型。</li>
+</ul>
+<p>它们位于模型生命周期的底层，不负责“给 Agent 写提示词”或“连接业务工具”。</p>
+<h3 id="22-llm-应用框架">2.2 LLM 应用框架</h3>
+<p>LangChain、LlamaIndex、AutoGen 解决的是：</p>
+<ul>
+<li>如何调用现成模型；</li>
+<li>如何编排工具、记忆、检索和多 Agent；</li>
+<li>如何把模型能力接入业务流程。</li>
+</ul>
+<p>它们不训练模型，而是建立在模型 API 或本地推理服务之上。用一句更容易理解的话说：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>PyTorch / TF / JAX：造发动机</span></span>
+<span class="line"><span class="line-number">2</span><span>LLM 应用框架：造整车和控制系统</span></span>
+<span class="line"><span class="line-number">3</span><span>最终产品：卖给用户的车</span></span></code></pre>
+<h2 id="3-第一组深度学习框架">3. 第一组：深度学习框架</h2>
+<h3 id="31-编程模型不同">3.1 编程模型不同</h3>
+<ul>
+<li><strong>PyTorch</strong>：动态图优先，写起来接近普通 Python，直观、好调试，适合研究和快速迭代。</li>
+<li><strong>TensorFlow</strong>：传统上以静态计算图著称，TF2 默认使用 eager execution，必要时通过 <code>tf.function</code> 编译计算图；工业部署和端侧工具链积累深。</li>
+<li><strong>JAX</strong>：要求写纯函数，再通过函数变换叠加能力：<code>grad</code> 自动求导、<code>jit</code> 编译加速、<code>vmap</code> 自动向量化、<code>pmap</code> 多设备并行，这是它最有辨识度的设计。</li>
+</ul>
+<h3 id="32-生态与趋势">3.2 生态与趋势</h3>
+<ul>
+<li><strong>PyTorch</strong>：研究界和开源大模型生态的主流选择，Hugging Face 及大量训练、微调项目都围绕它展开。</li>
+<li><strong>TensorFlow</strong>：工业部署历史深，TF Serving、TFLite 等工具成熟，但新项目和新模型生态的热度明显不如 PyTorch。</li>
+<li><strong>JAX</strong>：在 Google 系、TPU 集群和需要高性能函数变换的前沿研究中很有吸引力，但学习和工程门槛更高。</li>
+</ul>
+<h3 id="33-选型直觉">3.3 选型直觉</h3>
+<ul>
+<li>入门、研究、训练或微调模型：优先 <strong>PyTorch</strong>。</li>
+<li>维护既有 TensorFlow 系统，或强依赖 TFLite 端侧部署：继续使用 <strong>TensorFlow</strong>。</li>
+<li>做 TPU 大规模实验、追求函数变换和编译优化：评估 <strong>JAX</strong>。</li>
+</ul>
+<h2 id="4-第二组llm-应用框架">4. 第二组：LLM 应用框架</h2>
+<h3 id="41-langchain从组件库到-agent-生态">4.1 LangChain：从组件库到 Agent 生态</h3>
+<p>LangChain 的核心价值是把模型、工具、提示词、检索器和记忆连接起来。</p>
+<p>现在需要把 LangChain 生态拆成三个层次看：</p>
+<ul>
+<li><strong>LangChain</strong>：组件、集成和高层抽象。</li>
+<li><strong>LangGraph</strong>：用图结构编排有状态、可分支、可暂停恢复的 Agent 工作流。</li>
+<li><strong>LangSmith</strong>：观测、调试和评测。</li>
+</ul>
+<p>因此，复杂生产系统不要只说“我用了 LangChain”，而要说清楚到底用了哪一层。短流程可以用高层抽象快速开发，复杂流程则更适合 LangGraph 这类显式状态机。</p>
+<h3 id="42-llamaindex以数据接入和-rag-为强项">4.2 LlamaIndex：以数据接入和 RAG 为强项</h3>
+<p>LlamaIndex 最初最容易被认为是“RAG 框架”，核心能力包括：</p>
+<ul>
+<li>文档加载和切分；</li>
+<li>索引构建；</li>
+<li>检索器和查询引擎；</li>
+<li>将检索结果交给模型生成答案。</li>
+</ul>
+<p>当前它也在补齐 Workflows 和 Agent 编排能力，但在私有文档、知识库接入和检索链路上仍然最有辨识度。RAG 很重的项目可以把它和 LangGraph、Microsoft Agent Framework 等编排层组合使用，不需要二选一。</p>
+<h3 id="43-autogen多-agent-协作的历史代表">4.3 AutoGen：多 Agent 协作的历史代表</h3>
+<p>AutoGen 的经典模型是：</p>
+<ul>
+<li>多个 Agent 分别扮演不同角色；</li>
+<li>通过对话分工和传递结果；</li>
+<li>支持人在环路和工具调用；</li>
+<li>适合研究多 Agent 协作和任务分解。</li>
+</ul>
+<p>但当前需要特别说明：<strong>微软已经把 AutoGen 与 Semantic Kernel 的能力汇入 Microsoft Agent Framework</strong>。AutoGen 仍可作为理解多 Agent 对话架构的参考，但新项目应优先评估 Microsoft Agent Framework。</p>
+<h3 id="44-原始六框架定位表">4.4 原始六框架定位表</h3>
+<table>
+<thead>
+<tr>
+<th>框架</th>
+<th>定位</th>
+<th>核心抽象</th>
+<th>典型场景</th>
+<th>一句话人设</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PyTorch</strong></td>
+<td>深度学习框架（动态图优先）</td>
+<td>张量 + 自动求导 + <code>nn.Module</code></td>
+<td>研究、训练、微调模型本体</td>
+<td>搬砖工头，学术界和开源圈的默认选择</td>
+</tr>
+<tr>
+<td><strong>TensorFlow</strong></td>
+<td>深度学习框架（谷歌出品）</td>
+<td>计算图 + <code>tf.keras</code> 高层 API</td>
+<td>工业部署、移动端/嵌入式推理、TPU 训练</td>
+<td>老牌工厂，部署管线齐全但新项目势头被 PyTorch 压过</td>
+</tr>
+<tr>
+<td><strong>JAX</strong></td>
+<td>高性能数值计算库（谷歌出品）</td>
+<td>纯函数 + 函数变换（<code>jit</code>/<code>grad</code>/<code>vmap</code>/<code>pmap</code>）</td>
+<td>大规模科研实验、TPU 集群训练、前沿模型</td>
+<td>数学家的乐高，把“写函数、编译加速”玩到极致</td>
+</tr>
+<tr>
+<td><strong>LangChain</strong></td>
+<td>LLM 应用编排框架</td>
+<td>Chain、Agent、Tool、Prompt、Memory</td>
+<td>通用 LLM 应用、Agent + 工具调用</td>
+<td>全能管家</td>
+</tr>
+<tr>
+<td><strong>LlamaIndex</strong></td>
+<td>数据接入与检索框架（RAG 专精）</td>
+<td>Document、Index、Retriever、Query Engine</td>
+<td>私有文档问答、知识库检索</td>
+<td>数据采购专家</td>
+</tr>
+<tr>
+<td><strong>AutoGen</strong></td>
+<td>多智能体协作框架（微软出品）</td>
+<td>多 Agent 对话、人在环路</td>
+<td>让多个 Agent 分工协作完成任务</td>
+<td>多 Agent 协作的早期代表；当前关注其继任者 MAF</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-当前-agent-框架的主要类型">5. 当前 Agent 框架的主要类型</h2>
+<p>“Agent 框架”不是一个统一品类。按职责可以分成下面几类。</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>代表框架/产品</th>
+<th>强项</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>图/状态编排</td>
+<td><strong>LangGraph</strong>、<strong>Microsoft Agent Framework</strong></td>
+<td>状态图、checkpoint、持久化、人工介入</td>
+<td>长流程、复杂分支、生产级 Agent</td>
+</tr>
+<tr>
+<td>轻量 Agent SDK</td>
+<td><strong>OpenAI Agents SDK</strong>、<strong>PydanticAI</strong></td>
+<td>抽象少、handoff、guardrail、类型安全</td>
+<td>API 型助手、工具调用、快速落地</td>
+</tr>
+<tr>
+<td>云厂商 Agent 平台</td>
+<td><strong>Google ADK</strong>、<strong>Microsoft Agent Framework</strong></td>
+<td>与 Gemini/Azure 集成，多 Agent、MCP/A2A</td>
+<td>云原生、企业多 Agent</td>
+</tr>
+<tr>
+<td>角色协作</td>
+<td><strong>CrewAI</strong></td>
+<td>角色、任务、团队式协作，上手快</td>
+<td>多 Agent PoC、流程型任务</td>
+</tr>
+<tr>
+<td>数据/RAG</td>
+<td><strong>LlamaIndex</strong></td>
+<td>文档接入、索引、检索、Workflows</td>
+<td>私有知识库、RAG 为主的应用</td>
+</tr>
+<tr>
+<td>TypeScript/前端</td>
+<td><strong>Vercel AI SDK</strong>、<strong>Mastra</strong></td>
+<td>流式输出、前端集成、工作流</td>
+<td>React/Next.js、AI 产品前端</td>
+</tr>
+<tr>
+<td>编码型 Agent</td>
+<td><strong>Claude Agent SDK</strong></td>
+<td>文件、Shell、子 Agent、权限、MCP</td>
+<td>代码助手、终端自动化</td>
+</tr>
+<tr>
+<td>低代码平台</td>
+<td><strong>Dify、Coze、n8n</strong></td>
+<td>可视化编排、连接器、快速交付</td>
+<td>业务自动化、非技术团队</td>
+</tr>
+</tbody>
+</table>
+<h3 id="51-代表框架的定位差异">5.1 代表框架的定位差异</h3>
+<ul>
+<li><strong>LangGraph</strong>：重点不是“调用模型”，而是把 Agent 流程表达成状态图，支持暂停、恢复、分支和人工审批。适合复杂、长流程系统。</li>
+<li><strong>OpenAI Agents SDK</strong>：提供轻量的 Agent、工具、handoff、guardrail 和 tracing 抽象，适合 OpenAI 生态和工具型助手。</li>
+<li><strong>Google ADK</strong>：面向 Gemini/Google Cloud 生态的 Agent 开发框架，支持多 Agent 和协议集成。</li>
+<li><strong>Microsoft Agent Framework</strong>：承接 AutoGen 和 Semantic Kernel，面向 Python/.NET 企业应用，重点是多 Agent、工作流和企业治理。</li>
+<li><strong>CrewAI</strong>：用“角色 + 任务 + 团队”建模，适合快速验证多个 Agent 分工，但生产系统仍需补齐持久化、评测和权限。</li>
+<li><strong>PydanticAI</strong>：偏 Python 工程化，强调类型安全、结构化输出和可测试性，适合对可靠性要求较高的业务 Agent。</li>
+<li><strong>Vercel AI SDK</strong>：偏 TypeScript/前端，擅长流式响应、工具调用循环和 UI 集成。</li>
+<li><strong>Mastra</strong>：TypeScript Agent/Workflow 框架，适合前端团队构建带工作流的 AI 产品。</li>
+<li><strong>Claude Agent SDK</strong>：把 Claude Code 式的能力封装进应用，适合需要文件、Shell、子 Agent、权限控制和 MCP 的编码型任务。</li>
+<li><strong>LlamaIndex</strong>：数据接入和检索能力最突出，适合知识库和文档型 Agent。</li>
+</ul>
+<h2 id="6-2026-年-agent-框架的四个趋势">6. 2026 年 Agent 框架的四个趋势</h2>
+<h3 id="61-框架在合并单点库在向平台靠拢">6.1 框架在合并，单点库在向平台靠拢</h3>
+<p>AutoGen 与 Semantic Kernel 汇入 Microsoft Agent Framework，说明“多 Agent 对话实验框架”正在转向“可部署、可治理的 Agent 平台”。选型时不能只看 GitHub star，还要看维护主体、路线和迁移路径。</p>
+<h3 id="62-从会调用工具转向能可靠运行">6.2 从“会调用工具”转向“能可靠运行”</h3>
+<p>Demo 阶段只看模型能不能调工具；生产阶段要看：</p>
+<ul>
+<li>任务失败后能否恢复；</li>
+<li>长流程能否 checkpoint；</li>
+<li>人工审批如何插入；</li>
+<li>工具调用是否可审计；</li>
+<li>成本和延迟是否可控。</li>
+</ul>
+<p>这就是 LangGraph、持久化执行、沙箱和可观测性工具越来越重要的原因。</p>
+<h3 id="63-协议层成为跨框架的公共底座">6.3 协议层成为跨框架的公共底座</h3>
+<ul>
+<li><strong>MCP</strong>：统一 Agent 与工具、数据源的连接方式。</li>
+<li><strong>A2A</strong>：统一 Agent 与 Agent 之间的发现和协作方式。</li>
+<li><strong>AG-UI</strong>：统一 Agent 与前端界面的交互方式。</li>
+</ul>
+<p>这些协议不是 Agent 框架的替代品，而是框架之间的连接层。一个框架是否支持 MCP/A2A，正在成为企业选型的重要指标。</p>
+<h3 id="64-多-agent-仍然不是默认答案">6.4 多 Agent 仍然不是默认答案</h3>
+<p>多 Agent 适合任务可以明确分工、角色边界稳定、结果可以验证的场景。很多业务只需要：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>一个模型 + 一组工具 + 一个明确工作流</span></span></code></pre>
+<p>先上多 Agent，往往会增加上下文传递、错误传播、调试和成本控制的难度。生产系统通常应先做单 Agent 工作流，再在确有必要的节点拆分子 Agent。</p>
+<h2 id="7-怎么选按问题选不按热度选">7. 怎么选：按问题选，不按热度选</h2>
+<h3 id="71-快速判断">7.1 快速判断</h3>
+<table>
+<thead>
+<tr>
+<th>你的问题</th>
+<th>优先选择</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只有 2～3 个工具，流程线性</td>
+<td>原始 SDK + Function Calling + MCP，不必上重框架</td>
+</tr>
+<tr>
+<td>复杂、长流程、需要暂停恢复</td>
+<td>LangGraph、Microsoft Agent Framework</td>
+</tr>
+<tr>
+<td>OpenAI 生态、工具型助手</td>
+<td>OpenAI Agents SDK</td>
+</tr>
+<tr>
+<td>Google Cloud/Gemini 生态</td>
+<td>Google ADK</td>
+</tr>
+<tr>
+<td>RAG 是核心</td>
+<td>LlamaIndex + 编排框架</td>
+</tr>
+<tr>
+<td>TypeScript/React 产品</td>
+<td>Vercel AI SDK、Mastra</td>
+</tr>
+<tr>
+<td>需要文件、Shell、子 Agent</td>
+<td>Claude Agent SDK</td>
+</tr>
+<tr>
+<td>业务人员可视化搭建</td>
+<td>Dify、Coze、n8n，但要评估自托管、锁定和权限</td>
+</tr>
+</tbody>
+</table>
+<h3 id="72-一个实用原则">7.2 一个实用原则</h3>
+<p>先画清楚系统的四件事：</p>
+<ol>
+<li><strong>模型在哪里运行</strong>：API 还是本地推理；</li>
+<li><strong>工具如何暴露</strong>：MCP、OpenAPI 还是自定义函数；</li>
+<li><strong>状态如何保存</strong>：内存、数据库还是工作流引擎；</li>
+<li><strong>失败如何恢复</strong>：重试、checkpoint 还是人工接管。</li>
+</ol>
+<p>这四件事确定后，框架选择通常会变得很清楚。反过来，只比较框架功能表，很容易选到一个“Demo 很好看、生产不好维护”的方案。</p>
+<h2 id="8-对原始三层图的具体修订">8. 对原始三层图的具体修订</h2>
+<h3 id="81-应用层要拆成两层">8.1 应用层要拆成两层</h3>
+<p>原始写法：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>应用层（你直接用的产品）</span></span>
+<span class="line"><span class="line-number">2</span><span>  ├─ LangChain</span></span>
+<span class="line"><span class="line-number">3</span><span>  ├─ LlamaIndex</span></span>
+<span class="line"><span class="line-number">4</span><span>  └─ AutoGen</span></span></code></pre>
+<p>问题是：LangChain、LlamaIndex、AutoGen 是开发框架，不是最终产品。更准确的是：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>产品/交互层</span></span>
+<span class="line"><span class="line-number">2</span><span>  ├─ ChatGPT、Claude、Copilot、Codex</span></span>
+<span class="line"><span class="line-number">3</span><span>  ├─ Dify、Coze、n8n</span></span>
+<span class="line"><span class="line-number">4</span><span>  └─ 企业自建 AI 应用</span></span>
+<span class="line"><span class="line-number">5</span><span>────────────────────────</span></span>
+<span class="line"><span class="line-number">6</span><span>Agent 开发与编排层</span></span>
+<span class="line"><span class="line-number">7</span><span>  ├─ LangGraph、OpenAI Agents SDK</span></span>
+<span class="line"><span class="line-number">8</span><span>  ├─ Google ADK、Microsoft Agent Framework</span></span>
+<span class="line"><span class="line-number">9</span><span>  ├─ CrewAI、PydanticAI</span></span>
+<span class="line"><span class="line-number">10</span><span>  ├─ LlamaIndex、Vercel AI SDK、Mastra</span></span>
+<span class="line"><span class="line-number">11</span><span>  └─ Claude Agent SDK</span></span></code></pre>
+<h3 id="82-模型层要拆成模型推理训练">8.2 模型层要拆成“模型、推理、训练”</h3>
+<p>PyTorch、TensorFlow、JAX 是训练/数值计算框架，不是模型本身。更准确的是：</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>模型与推理层</span></span>
+<span class="line"><span class="line-number">2</span><span>  ├─ GPT、Claude、Gemini、Qwen、DeepSeek</span></span>
+<span class="line"><span class="line-number">3</span><span>  ├─ vLLM、SGLang、Ollama、TensorRT-LLM</span></span>
+<span class="line"><span class="line-number">4</span><span>  └─ 微调、量化、蒸馏后的模型</span></span>
+<span class="line"><span class="line-number">5</span><span>────────────────────────</span></span>
+<span class="line"><span class="line-number">6</span><span>训练框架层</span></span>
+<span class="line"><span class="line-number">7</span><span>  ├─ PyTorch</span></span>
+<span class="line"><span class="line-number">8</span><span>  ├─ JAX</span></span>
+<span class="line"><span class="line-number">9</span><span>  └─ TensorFlow</span></span></code></pre>
+<h3 id="83-硬件层要补全">8.3 硬件层要补全</h3>
+<p>除了 GPU、TPU、CPU，还应考虑：</p>
+<ul>
+<li>NPU、AI ASIC；</li>
+<li>HBM 和显存带宽；</li>
+<li>GPU 互联和集群网络；</li>
+<li>存储与数据吞吐；</li>
+<li>推理卡和端侧芯片。</li>
+</ul>
+<h3 id="84-新增两个横切层">8.4 新增两个横切层</h3>
+<ul>
+<li><strong>协议与上下文层</strong>：MCP、A2A、AG-UI、RAG、Memory、Agent Skills。</li>
+<li><strong>运行时与工程化层</strong>：持久化执行、沙箱、权限、安全、观测、评测、成本和部署。</li>
+</ul>
+<p>这两层不直接决定“用哪个框架”，但决定 Agent 能否从 Demo 走到生产。</p>
+<h2 id="9-最终总结">9. 最终总结</h2>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span class="line-number">1</span><span>训练框架负责“把模型造出来”</span></span>
+<span class="line"><span class="line-number">2</span><span>模型与推理层负责“把模型跑起来”</span></span>
+<span class="line"><span class="line-number">3</span><span>Agent 框架负责“把模型、工具和流程组织起来”</span></span>
+<span class="line"><span class="line-number">4</span><span>协议层负责“让工具、Agent 和界面互相说同一种语言”</span></span>
+<span class="line"><span class="line-number">5</span><span>运行时工程层负责“让它稳定、可控、可观测地运行”</span></span>
+<span class="line"><span class="line-number">6</span><span>产品层负责“让用户真正用起来”</span></span>
+<span class="line"><span class="line-number">7</span><span>硬件层负责“提供算力和带宽”</span></span></code></pre>
+<p>原始文档的六项对比仍然有价值，但当前分析 Agent 框架时，建议采用“<strong>三层主体 + 两个横切层</strong>”的视角。这样既不会把训练框架和应用框架混为一谈，也不会漏掉 MCP、A2A、持久化执行和可观测性这些真正决定落地质量的部分。</p>
+<h2 id="10-参考来源">10. 参考来源</h2>
+<p>以下资料用于核对框架定位和当前演进，具体版本与功能以官方文档为准：</p>
+<ul>
+<li><a href="https://www.langchain.com/resources/ai-agent-frameworks">LangChain：AI Agent 框架指南</a></li>
+<li><a href="https://docs.langchain.com/oss/python/langgraph/overview">LangGraph 官方文档</a></li>
+<li><a href="https://openai.github.io/openai-agents-python">OpenAI Agents SDK</a></li>
+<li><a href="https://adk.dev">Google ADK</a></li>
+<li><a href="https://learn.microsoft.com/en-us/agent-framework">Microsoft Agent Framework</a></li>
+<li><a href="https://pydantic.dev/articles/best-python-ai-agent-frameworks">PydanticAI：Python Agent 框架对比</a></li>
+<li><a href="https://www.speakeasy.com/blog/ai-agent-framework-comparison">Speakeasy：Agent 框架选型对比</a></li>
+<li><a href="https://code.claude.com/docs/en/agent-sdk/overview">Claude Agent SDK</a></li>
+<li><a href="https://modelcontextprotocol.io">MCP 官方文档</a></li>
+<li><a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation">Linux Foundation：Agentic AI Foundation</a></li>
+<li><a href="https://www.copilotkit.ai/ag-ui">AG-UI</a></li>
+</ul>
+    </div>
+  </article>
+</div>
+  </main>
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <p class="footer-note">
+        suhan 的个人博客，写技术笔记和随笔，也维护几个手作交互页。本站由 Eleventy 构建。
+        <a href="https://github.com/suhan42/typora-nocturne-theme" target="_blank" rel="noopener">Nocturne Theme</a> 为本站提供两个主题。
+      </p>
+      <p class="footer-note">&copy; 2026 suhan</p>
+    </div>
+
+    <nav class="footer-links" aria-label="页脚链接">
+      <a href="/archive/">Archive</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="https://github.com/suhan42" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+  <script src="/assets/js/theme.js"></script>
+  <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/mermaid.js" defer></script>
+</body>
+</html>
