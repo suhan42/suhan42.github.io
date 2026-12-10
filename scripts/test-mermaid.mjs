@@ -4,6 +4,9 @@ import { createReadStream, existsSync, readdirSync, readFileSync, statSync } fro
 import { createServer } from "node:http";
 import { extname, join, resolve } from "node:path";
 import { chromium } from "playwright";
+import { reportTestFailureOnNonZeroExit, reportTestSuccess } from "./test-reporter.mjs";
+
+reportTestFailureOnNonZeroExit("Mermaid 渲染测试");
 
 const root = resolve(".");
 const siteRoot = resolve("site");
@@ -297,7 +300,7 @@ try {
   assert.equal(homeMermaidRequests.length, 0, "无图表页面不应加载 Mermaid 运行时");
   await homeContext.close();
 
-  console.log(
+  reportTestSuccess(
     `Mermaid 渲染测试通过：${mermaidPages.length} 篇文章共 ${totalDiagrams} 个图表，放大预览、内部缩放、键盘关闭和主题切换重绘正常。`
   );
 } finally {

@@ -4,6 +4,7 @@
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { parseFrontMatter } from './front-matter.mjs';
+import { reportTestSuccess } from './test-reporter.mjs';
 
 const SITE_DIR = 'site';
 const errors = [];
@@ -151,9 +152,9 @@ if (unknownPosts.length > 0) {
 }
 
 if (errors.length > 0) {
-  console.error(`输出校验失败，共 ${errors.length} 个错误：`);
+  console.error(`❌ 输出校验失败，共 ${errors.length} 个错误：`);
   for (const err of errors) console.error(`  - ${err}`);
   process.exit(1);
 }
 
-console.log(`输出校验通过：${htmlFiles.length} 个 HTML 页面，${published.size} 篇 published，${shikiPageCount} 个页面包含 Shiki 代码块，链接和资源完整，无 node_modules 引用，无反斜杠路径。`);
+reportTestSuccess(`输出校验通过：${htmlFiles.length} 个 HTML 页面，${published.size} 篇 published，${shikiPageCount} 个页面包含 Shiki 代码块，链接和资源完整，无 node_modules 引用，无反斜杠路径。`);

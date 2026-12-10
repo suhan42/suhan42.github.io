@@ -13,6 +13,12 @@
 - `npm run test:mermaid` 扩展到 9 篇文章共 59 个图表，覆盖放大比例、内部缩放、适应恢复、按钮语义、点击与键盘打开、`Esc` 和关闭按钮关闭、焦点恢复、滚动锁恢复及主题切换重绘。
 - √ `npm run build` 与 `npm run test:mermaid` 通过；桌面 1280px 和移动 390px 的放大层及连续缩放截图完成视觉验收。
 
+### 验证输出状态前缀
+
+- 新增 `scripts/test-reporter.mjs`，为核心内容、图片、Markdown、图片策略、主题、Mermaid 和输出校验脚本提供统一的 `✅` 成功前缀。
+- 使用共享注册函数让依赖断言抛错的测试在非零退出时输出 `❌` 失败前缀，并保留 Node 原始错误堆栈。
+- 已运行 `validate:content`、`test:first-image`、`test:post-assets`、`test:markdown`、`test:image-policy`、`test:theme` 和 `test:mermaid`，确认成功输出均带 `✅`；模拟非零退出确认失败输出带 `❌`。
+
 ## 2026-12-04
 
 ### 首页介绍区排版

@@ -1,6 +1,7 @@
 // 首图提取回归测试：覆盖正常图片、注释、代码文本、data/blob 和属性边界。
 import assert from "node:assert/strict";
 import { firstImage } from "./first-image.mjs";
+import { reportTestSuccess } from "./test-reporter.mjs";
 
 const cases = [
   ["双引号首图", '<p>正文</p><img src="/assets/images/a.png" alt="A">', "/assets/images/a.png"],
@@ -19,11 +20,11 @@ for (const [name, source, expected] of cases) {
   const actual = firstImage(source);
   if (actual !== expected) {
     failed += 1;
-    console.error(`FAIL ${name}: 期望 "${expected}"，实际 "${actual}"`);
+    console.error(`❌ FAIL ${name}: 期望 "${expected}"，实际 "${actual}"`);
   } else {
-    console.log(`PASS ${name}`);
+    console.log(`✅ PASS ${name}`);
   }
 }
 
 assert.equal(failed, 0, `首图提取测试失败 ${failed} 项`);
-console.log(`首图提取测试通过：${cases.length} 项。`);
+reportTestSuccess(`首图提取测试通过：${cases.length} 项。`);

@@ -6,6 +6,7 @@ import markdownItKatex from "./markdown-it-katex.mjs";
 import markdownItSubSup from "./markdown-it-subsup.mjs";
 import markdownItGithubAlerts from "./markdown-it-github-alerts.mjs";
 import markdownItMermaid from "./markdown-it-mermaid.mjs";
+import { reportTestSuccess } from "./test-reporter.mjs";
 
 const md = MarkdownIt({ html: true })
   .use(markPlugin)
@@ -46,11 +47,11 @@ for (const [name, source, includes, excludes] of cases) {
   }
   if (problems.length > 0) {
     failed += 1;
-    console.error(`FAIL ${name}: ${problems.join("；")}`);
+    console.error(`❌ FAIL ${name}: ${problems.join("；")}`);
   } else {
-    console.log(`PASS ${name}`);
+    console.log(`✅ PASS ${name}`);
   }
 }
 
 assert.equal(failed, 0, `Markdown 规则测试失败 ${failed} 项`);
-console.log(`Markdown 规则测试通过：${cases.length} 项。`);
+reportTestSuccess(`Markdown 规则测试通过：${cases.length} 项。`);

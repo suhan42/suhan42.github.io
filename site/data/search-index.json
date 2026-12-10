@@ -1,6 +1,20 @@
 
 [
   {
+    "title": "Prompt Engineering 完整指南",
+    "url": "/posts/prompt-engineering-guide/",
+    "date": "2026-12-10",
+    "category": "it",
+    "tags": ["llm","prompt"],
+    "summary": "基于 Prompt Engineering 白皮书整理的完整指南，覆盖提示词组成、模型参数、提示方法、可靠性、工程实践与发布模板。"
+  },  {
+    "title": "AI 不同层次的框架：从训练框架到 Agent 工程栈",
+    "url": "/posts/ai-framework-stack/",
+    "date": "2026-12-08",
+    "category": "it",
+    "tags": ["llm","agent","workflow"],
+    "summary": "从应用、Agent 编排、模型训练与算力等层次梳理 AI 框架，并补充协议层和运行时工程层的选型边界。"
+  },  {
     "title": "大模型 MoE 架构：稀疏激活、路由与工程落地全景",
     "url": "/posts/moe-architecture/",
     "date": "2026-12-04",

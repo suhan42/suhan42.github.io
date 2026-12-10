@@ -1,6 +1,9 @@
 // 主题配置一致性测试：确保 themes.json 的 theme-color 与 CSS 主题背景一致。
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { reportTestFailureOnNonZeroExit, reportTestSuccess } from "./test-reporter.mjs";
+
+reportTestFailureOnNonZeroExit("主题配置测试");
 
 const themes = JSON.parse(readFileSync("src/_data/themes.json", "utf8"));
 const site = JSON.parse(readFileSync("src/_data/site.json", "utf8"));
@@ -28,4 +31,4 @@ for (const theme of themes) {
 
 assert.equal(failures.length, 0, `主题配置不一致：\n${failures.join("\n")}`);
 assert.ok(!site.defaultTheme || themes.some(theme => theme.id === site.defaultTheme), `默认主题不存在：${site.defaultTheme}`);
-console.log(`主题配置测试通过：${themes.length} 套主题颜色一致。`);
+reportTestSuccess(`主题配置测试通过：${themes.length} 套主题颜色一致。`);

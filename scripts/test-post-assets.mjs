@@ -11,6 +11,9 @@ import {
   getPostSubcategory,
   rewritePostImageReferences
 } from "./post-assets.mjs";
+import { reportTestFailureOnNonZeroExit, reportTestSuccess } from "./test-reporter.mjs";
+
+reportTestFailureOnNonZeroExit("文章图片规划与迁移测试");
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -247,7 +250,7 @@ try {
     rmSync(crossRoot, { recursive: true, force: true });
   }
 
-  console.log("文章图片规划与迁移测试通过。");
+  reportTestSuccess("文章图片规划与迁移测试通过。");
 } finally {
   rmSync(tempRoot, { recursive: true, force: true });
 }

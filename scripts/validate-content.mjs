@@ -5,6 +5,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { parseFrontMatter } from './front-matter.mjs';
 import { SUBCATEGORY_PATTERN, isInside } from './post-assets.mjs';
+import { reportTestSuccess } from './test-reporter.mjs';
 import {
   IMAGE_FILE_PATTERN,
   collectImageReferences,
@@ -99,7 +100,7 @@ function walkDirectory(dir) {
 
 const files = walkDirectory(POSTS_DIR);
 if (files.length === 0) {
-  console.error('未找到任何文章源文件。');
+  console.error('❌ 未找到任何文章源文件。');
   process.exit(1);
 }
 
@@ -196,9 +197,9 @@ for (const filePath of files) {
 }
 
 if (errors.length > 0) {
-  console.error(`校验失败，共 ${errors.length} 个错误：`);
+  console.error(`❌ 校验失败，共 ${errors.length} 个错误：`);
   for (const err of errors) console.error(`  - ${err}`);
   process.exit(1);
 }
 
-console.log(`校验通过：${files.length} 个文件，slug 全部唯一，核心字段完整；subcategory 与目录一致。`);
+reportTestSuccess(`校验通过：${files.length} 个文件，slug 全部唯一，核心字段完整；subcategory 与目录一致。`);
